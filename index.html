@@ -433,6 +433,44 @@ body{background:#070706}
 .skill-name{margin-top:.25rem}
 .case-visual{background:rgba(7,7,6,.32)}
 .nav-cta:hover,.project-link:hover,.btn:hover{box-shadow:none}
+
+/* Visible CSS cloud: reliable even when canvas animation is unavailable */
+#canvas-3d{opacity:.52}
+.ambient-cloud{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient-cloud::before{
+  content:'';position:absolute;width:118vw;height:118vh;left:2vw;top:-12vh;
+  background-image:radial-gradient(circle,rgba(219,94,37,.52) 0 .75px,transparent 1.35px);
+  background-size:4px 4px;
+  opacity:.42;
+  -webkit-mask-image:radial-gradient(ellipse 58% 68% at 58% 50%,#000 0%,rgba(0,0,0,.96) 38%,rgba(0,0,0,.48) 61%,transparent 82%);
+  mask-image:radial-gradient(ellipse 58% 68% at 58% 50%,#000 0%,rgba(0,0,0,.96) 38%,rgba(0,0,0,.48) 61%,transparent 82%);
+  transform-origin:58% 50%;will-change:transform;
+  animation:matte-cloud-flow 24s cubic-bezier(.45,.05,.55,.95) infinite alternate
+}
+.ambient-cloud::after{
+  content:'';position:absolute;inset:-18%;
+  background:
+    radial-gradient(ellipse 30% 46% at 66% 42%,rgba(132,47,12,.19),transparent 72%),
+    radial-gradient(ellipse 42% 30% at 44% 68%,rgba(91,31,9,.14),transparent 75%);
+  filter:blur(38px);will-change:transform;
+  animation:matte-haze-flow 18s ease-in-out infinite alternate
+}
+@keyframes matte-cloud-flow{
+  0%{transform:translate3d(-7%,-3%,0) rotate(-4deg) scale(1.02)}
+  48%{transform:translate3d(2%,2%,0) rotate(1.5deg) scale(1.08)}
+  100%{transform:translate3d(7%,-1%,0) rotate(5deg) scale(1.03)}
+}
+@keyframes matte-haze-flow{
+  0%{transform:translate3d(-5%,2%,0) scale(1)}
+  100%{transform:translate3d(6%,-4%,0) scale(1.12)}
+}
+@media(max-width:720px){
+  .ambient-cloud::before{width:170vw;height:115vh;left:-35vw;opacity:.34;background-size:5px 5px}
+  .ambient-cloud::after{opacity:.75}
+}
+@media(prefers-reduced-motion:reduce){
+  .ambient-cloud::before,.ambient-cloud::after{animation:none}
+}
 </style>
 
 </head>
@@ -444,6 +482,7 @@ body{background:#070706}
 
 <!-- 3D Background Canvas -->
 <canvas id="canvas-3d" aria-hidden="true"></canvas>
+<div class="ambient-cloud" aria-hidden="true"></div>
 
 <!-- Custom cursor -->
 <div class="cursor-dot" id="cursor-dot"></div>
