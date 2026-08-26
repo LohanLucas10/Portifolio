@@ -937,16 +937,16 @@ body{background:#070706}
     canvas.style.height = fieldHeight + 'px';
     ctx.setTransform(fieldDpr, 0, 0, fieldDpr, 0, 0);
 
-    const amount = fieldWidth < 720 ? 420 : 1180;
+    const amount = fieldWidth < 720 ? 700 : 2100;
     motes = Array.from({length: amount}, (_, index) => ({
       angle: Math.random() * Math.PI * 2,
       radius: Math.pow(Math.random(), .72),
       offset: gaussian(),
       phase: Math.random() * Math.PI * 2,
       speed: .000018 + Math.random() * .000038,
-      size: .35 + Math.random() * 1.2,
-      alpha: .028 + Math.random() * .13,
-      warm: index % 5 === 0
+      size: .45 + Math.random() * 1.55,
+      alpha: .045 + Math.random() * .20,
+      warm: index % 4 === 0
     }));
   }
 
@@ -963,8 +963,8 @@ body{background:#070706}
       centerX, centerY, 0,
       centerX, centerY, Math.max(fieldWidth, fieldHeight) * .62
     );
-    haze.addColorStop(0, 'rgba(119,48,15,.075)');
-    haze.addColorStop(.42, 'rgba(76,29,10,.045)');
+    haze.addColorStop(0, 'rgba(119,48,15,.12)');
+    haze.addColorStop(.42, 'rgba(76,29,10,.07)');
     haze.addColorStop(1, 'rgba(7,7,6,0)');
     ctx.fillStyle = haze;
     ctx.fillRect(0, 0, fieldWidth, fieldHeight);
