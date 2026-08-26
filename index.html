@@ -896,7 +896,13 @@ footer{border-top-color:var(--border-mid)}
     canvas.style.display = 'none';
     return;
   }
-  const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
+  } catch (error) {
+    canvas.style.display = 'none';
+    return;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.25 : 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
