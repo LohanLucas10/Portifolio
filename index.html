@@ -434,71 +434,95 @@ body{background:#070706}
 .case-visual{background:rgba(7,7,6,.32)}
 .nav-cta:hover,.project-link:hover,.btn:hover{box-shadow:none}
 
-/* High-resolution cyberpunk fog: gradient layers, no rasterized blur */
+/* Perceptible high-resolution cyberpunk fog — gradients only, no blur rasterization */
 #canvas-3d{display:none!important}
-.grain{opacity:.009}
+.grain{opacity:.007}
 .grain::before{animation:none!important;transform:none!important}
 .motion-field{
   --follow-x:0px;--follow-y:0px;
-  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  position:fixed;inset:-5vh -5vw;z-index:0;pointer-events:none;overflow:hidden;
   transform:translate3d(var(--follow-x),var(--follow-y),0);
   will-change:transform;isolation:isolate;
   background:
-    radial-gradient(ellipse 70% 52% at 50% 45%,rgba(80,25,10,.055) 0%,transparent 70%),
+    radial-gradient(ellipse 62% 50% at 48% 44%,rgba(92,27,9,.075) 0%,transparent 72%),
     #070706;
 }
-.fog-plane{
-  position:absolute;inset:-34%;display:block;
-  background-repeat:no-repeat;
-  will-change:transform,opacity;
-  transform-origin:center;
+.fog-plane,.fog-stream{
+  position:absolute;display:block;background-repeat:no-repeat;
+  will-change:transform,opacity;transform-origin:center;
 }
+.fog-plane{inset:-22%}
 .fog-plane-a{
-  opacity:.9;
+  opacity:1;
   background-image:
-    radial-gradient(ellipse 40% 18% at 18% 42%,rgba(195,66,18,.22) 0%,rgba(121,37,12,.12) 34%,rgba(52,19,10,.045) 62%,transparent 79%),
-    radial-gradient(ellipse 34% 27% at 53% 28%,rgba(151,47,14,.14) 0%,rgba(91,28,11,.07) 43%,transparent 76%),
-    radial-gradient(ellipse 43% 20% at 78% 64%,rgba(176,57,16,.17) 0%,rgba(99,31,12,.08) 42%,transparent 78%);
-  animation:fog-float-a 24s cubic-bezier(.45,.05,.55,.95) infinite alternate;
+    radial-gradient(ellipse 31% 16% at 14% 40%,rgba(218,73,18,.31) 0%,rgba(139,41,11,.17) 37%,rgba(61,20,9,.06) 64%,transparent 80%),
+    radial-gradient(ellipse 29% 23% at 52% 25%,rgba(174,51,13,.22) 0%,rgba(103,30,10,.105) 43%,transparent 77%),
+    radial-gradient(ellipse 35% 17% at 84% 67%,rgba(201,62,15,.25) 0%,rgba(111,32,10,.12) 43%,transparent 80%);
+  animation:fog-float-a 13s cubic-bezier(.42,0,.58,1) infinite alternate;
 }
 .fog-plane-b{
-  opacity:.72;
+  opacity:.88;
   background-image:
-    radial-gradient(ellipse 47% 16% at 28% 69%,rgba(207,71,18,.17) 0%,rgba(116,36,12,.085) 38%,transparent 77%),
-    radial-gradient(ellipse 28% 38% at 70% 30%,rgba(135,40,13,.14) 0%,rgba(74,25,11,.065) 44%,transparent 78%),
-    radial-gradient(ellipse 36% 19% at 88% 82%,rgba(193,61,16,.12) 0%,rgba(90,29,12,.055) 46%,transparent 80%);
-  animation:fog-float-b 31s cubic-bezier(.37,0,.63,1) infinite alternate;
+    radial-gradient(ellipse 38% 13% at 22% 72%,rgba(229,78,19,.24) 0%,rgba(133,39,11,.12) 40%,transparent 78%),
+    radial-gradient(ellipse 23% 34% at 72% 29%,rgba(165,48,13,.2) 0%,rgba(88,27,10,.09) 45%,transparent 79%),
+    radial-gradient(ellipse 30% 15% at 91% 84%,rgba(211,65,16,.19) 0%,rgba(101,30,10,.08) 46%,transparent 80%);
+  animation:fog-float-b 17s cubic-bezier(.37,0,.63,1) infinite alternate;
 }
 .fog-plane-c{
-  opacity:.55;
+  opacity:.72;
   background-image:
-    radial-gradient(ellipse 54% 12% at 45% 48%,rgba(222,78,20,.14) 0%,rgba(126,39,12,.07) 40%,transparent 78%),
-    radial-gradient(ellipse 22% 43% at 62% 55%,rgba(151,45,14,.1) 0%,rgba(78,25,11,.045) 48%,transparent 79%);
-  animation:fog-pulse 18s ease-in-out infinite;
+    radial-gradient(ellipse 44% 10% at 42% 50%,rgba(235,80,20,.2) 0%,rgba(137,40,11,.095) 42%,transparent 79%),
+    radial-gradient(ellipse 18% 37% at 64% 56%,rgba(177,50,13,.16) 0%,rgba(89,26,10,.07) 48%,transparent 80%);
+  animation:fog-pulse 10s ease-in-out infinite;
+}
+.fog-stream{
+  width:128vw;height:48vh;left:-14vw;top:14vh;opacity:.92;
+  background:
+    radial-gradient(ellipse 35% 46% at 48% 50%,rgba(238,82,20,.2) 0%,rgba(143,42,11,.105) 38%,rgba(61,20,9,.035) 62%,transparent 78%),
+    linear-gradient(102deg,transparent 8%,rgba(96,29,10,.02) 27%,rgba(196,58,14,.105) 49%,rgba(96,29,10,.025) 70%,transparent 91%);
+  animation:fog-stream-cross 11s cubic-bezier(.45,.05,.55,.95) infinite alternate;
+}
+.fog-stream-b{
+  top:auto;bottom:7vh;height:38vh;opacity:.56;
+  transform-origin:60% 50%;
+  background:
+    radial-gradient(ellipse 30% 40% at 57% 50%,rgba(210,67,16,.17) 0%,rgba(119,35,10,.08) 41%,transparent 78%),
+    linear-gradient(76deg,transparent 14%,rgba(176,51,13,.075) 48%,transparent 84%);
+  animation:fog-stream-return 15s cubic-bezier(.4,0,.6,1) infinite alternate;
 }
 .fog-vignette{
   position:absolute;inset:0;
   background:
-    linear-gradient(90deg,rgba(7,7,6,.38),transparent 24%,transparent 78%,rgba(7,7,6,.32)),
-    radial-gradient(ellipse at center,transparent 25%,rgba(7,7,6,.14) 72%,rgba(7,7,6,.4) 100%);
+    linear-gradient(90deg,rgba(7,7,6,.42),transparent 21%,transparent 80%,rgba(7,7,6,.36)),
+    radial-gradient(ellipse at center,transparent 24%,rgba(7,7,6,.09) 68%,rgba(7,7,6,.42) 100%);
 }
 @keyframes fog-float-a{
-  0%{transform:translate3d(-5%,-2%,0) rotate(-2deg) scale(1.02)}
-  45%{transform:translate3d(4%,3%,0) rotate(1deg) scale(1.07)}
-  100%{transform:translate3d(8%,-4%,0) rotate(3deg) scale(1.03)}
+  0%{transform:translate3d(-13%,-4%,0) rotate(-2deg) scale(1.01)}
+  48%{transform:translate3d(4%,5%,0) rotate(1deg) scale(1.06)}
+  100%{transform:translate3d(15%,-5%,0) rotate(3deg) scale(1.02)}
 }
 @keyframes fog-float-b{
-  0%{transform:translate3d(7%,4%,0) rotate(2deg) scale(1.04)}
-  52%{transform:translate3d(-3%,-3%,0) rotate(-1deg) scale(1.09)}
-  100%{transform:translate3d(-8%,5%,0) rotate(-3deg) scale(1.02)}
+  0%{transform:translate3d(14%,5%,0) rotate(2deg) scale(1.03)}
+  52%{transform:translate3d(-2%,-4%,0) rotate(-1deg) scale(1.08)}
+  100%{transform:translate3d(-15%,6%,0) rotate(-3deg) scale(1.01)}
 }
 @keyframes fog-pulse{
-  0%,100%{transform:translate3d(-2%,1%,0) scale(.98);opacity:.38}
-  50%{transform:translate3d(4%,-2%,0) scale(1.1);opacity:.68}
+  0%,100%{transform:translate3d(-9%,2%,0) scale(.96);opacity:.34}
+  50%{transform:translate3d(10%,-3%,0) scale(1.12);opacity:.78}
+}
+@keyframes fog-stream-cross{
+  0%{transform:translate3d(-22vw,-4vh,0) rotate(-8deg) scale(.96);opacity:.42}
+  50%{transform:translate3d(2vw,4vh,0) rotate(-3deg) scale(1.06);opacity:.94}
+  100%{transform:translate3d(24vw,-1vh,0) rotate(4deg) scale(1);opacity:.58}
+}
+@keyframes fog-stream-return{
+  0%{transform:translate3d(21vw,5vh,0) rotate(7deg) scale(1.03);opacity:.32}
+  100%{transform:translate3d(-20vw,-3vh,0) rotate(-5deg) scale(.97);opacity:.68}
 }
 @media(max-width:720px){
-  .fog-plane{inset:-42% -70%}
-  .motion-field{background:radial-gradient(ellipse 95% 56% at 50% 38%,rgba(80,25,10,.06),transparent 72%),#070706}
+  .fog-plane{inset:-32% -65%}
+  .fog-stream{width:180vw;left:-40vw}
+  .motion-field{background:radial-gradient(ellipse 95% 56% at 50% 38%,rgba(92,27,9,.08),transparent 72%),#070706}
 }
 
 </style>
@@ -515,6 +539,8 @@ body{background:#070706}
   <span class="fog-plane fog-plane-a"></span>
   <span class="fog-plane fog-plane-b"></span>
   <span class="fog-plane fog-plane-c"></span>
+  <span class="fog-stream"></span>
+  <span class="fog-stream fog-stream-b"></span>
   <span class="fog-vignette"></span>
 </div>
 
