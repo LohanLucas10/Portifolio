@@ -434,6 +434,66 @@ body{background:#070706}
 .case-visual{background:rgba(7,7,6,.32)}
 .nav-cta:hover,.project-link:hover,.btn:hover{box-shadow:none}
 
+/* Reliable animated matte-orange background: DOM/CSS first, JS only adds pointer parallax */
+#canvas-3d{display:none!important}
+.motion-field{
+  --follow-x:0px;--follow-y:0px;--scroll-y:0px;
+  position:fixed;inset:-18vh -14vw;z-index:0;pointer-events:none;overflow:hidden;
+  transform:translate3d(var(--follow-x),var(--follow-y),0);
+  contain:strict;isolation:isolate;
+}
+.motion-blob{
+  position:absolute;display:block;border-radius:50%;opacity:.9;
+  filter:blur(82px);will-change:transform;
+  mix-blend-mode:screen;
+}
+.motion-blob-a{
+  width:min(66vw,1050px);height:min(58vw,820px);left:-12vw;top:-12vh;
+  background:radial-gradient(ellipse at 52% 48%,rgba(157,57,18,.38) 0%,rgba(116,38,13,.25) 31%,rgba(69,24,12,.12) 58%,transparent 75%);
+  animation:matte-drift-a 9s ease-in-out infinite alternate;
+}
+.motion-blob-b{
+  width:min(61vw,930px);height:min(64vw,960px);right:-9vw;top:12vh;
+  background:radial-gradient(ellipse at 48% 46%,rgba(183,67,20,.3) 0%,rgba(120,40,15,.2) 36%,rgba(67,23,12,.1) 61%,transparent 76%);
+  animation:matte-drift-b 11s ease-in-out infinite alternate;
+}
+.motion-blob-c{
+  width:min(74vw,1120px);height:min(43vw,650px);left:20vw;bottom:-20vh;
+  background:radial-gradient(ellipse at 50% 54%,rgba(135,46,17,.3) 0%,rgba(93,30,13,.18) 39%,rgba(60,22,12,.08) 63%,transparent 78%);
+  animation:matte-drift-c 8s ease-in-out infinite alternate;
+}
+.motion-blob-d{
+  width:42vw;height:42vw;min-width:420px;min-height:420px;left:34vw;top:22vh;
+  background:radial-gradient(circle,rgba(215,82,25,.14) 0%,rgba(112,36,14,.09) 42%,transparent 72%);
+  filter:blur(105px);animation:matte-breathe 7s ease-in-out infinite;
+}
+@keyframes matte-drift-a{
+  0%{transform:translate3d(-7vw,-5vh,0) scale(.88) rotate(-8deg)}
+  48%{transform:translate3d(16vw,10vh,0) scale(1.13) rotate(9deg)}
+  100%{transform:translate3d(7vw,25vh,0) scale(.96) rotate(18deg)}
+}
+@keyframes matte-drift-b{
+  0%{transform:translate3d(9vw,-8vh,0) scale(.92) rotate(7deg)}
+  52%{transform:translate3d(-16vw,11vh,0) scale(1.12) rotate(-10deg)}
+  100%{transform:translate3d(-5vw,-18vh,0) scale(.98) rotate(-18deg)}
+}
+@keyframes matte-drift-c{
+  0%{transform:translate3d(-14vw,9vh,0) scale(.9)}
+  50%{transform:translate3d(12vw,-18vh,0) scale(1.16)}
+  100%{transform:translate3d(24vw,2vh,0) scale(.98)}
+}
+@keyframes matte-breathe{
+  0%,100%{transform:translate3d(-10vw,-5vh,0) scale(.72);opacity:.42}
+  50%{transform:translate3d(12vw,12vh,0) scale(1.32);opacity:.9}
+}
+@media(max-width:720px){
+  .motion-field{inset:-12vh -38vw}
+  .motion-blob{filter:blur(58px)}
+  .motion-blob-a{width:115vw;height:100vw}
+  .motion-blob-b{width:105vw;height:120vw}
+  .motion-blob-c{width:130vw;height:82vw}
+}
+
 </style>
 
 </head>
@@ -443,8 +503,13 @@ body{background:#070706}
 <div class="grain" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar" id="scroll-progress-bar"></span></div>
 
-<!-- 3D Background Canvas -->
-<canvas id="canvas-3d" aria-hidden="true"></canvas>
+<!-- Animated matte background -->
+<div class="motion-field" id="motion-field" aria-hidden="true">
+  <span class="motion-blob motion-blob-a"></span>
+  <span class="motion-blob motion-blob-b"></span>
+  <span class="motion-blob motion-blob-c"></span>
+  <span class="motion-blob motion-blob-d"></span>
+</div>
 
 <!-- Custom cursor -->
 <div class="cursor-dot" id="cursor-dot"></div>
@@ -825,6 +890,30 @@ body{background:#070706}
 </footer>
 
 <!-- Three.js CDN -->
+<script id="motion-field-controller">
+(function(){
+  const field=document.getElementById('motion-field');
+  if(!field)return;
+  let x=0,y=0,targetX=0,targetY=0,scrollTarget=0;
+  const setTarget=(clientX,clientY)=>{
+    targetX=((clientX/window.innerWidth)-.5)*150;
+    targetY=((clientY/window.innerHeight)-.5)*110;
+  };
+  window.addEventListener('pointermove',event=>setTarget(event.clientX,event.clientY),{passive:true});
+  window.addEventListener('mousemove',event=>setTarget(event.clientX,event.clientY),{passive:true});
+  window.addEventListener('scroll',()=>{scrollTarget=Math.min(window.scrollY*.025,70)},{passive:true});
+  document.documentElement.addEventListener('mouseleave',()=>{targetX=0;targetY=0});
+  function followPointer(){
+    x+=(targetX-x)*.085;
+    y+=(targetY+scrollTarget-y)*.085;
+    field.style.setProperty('--follow-x',x.toFixed(2)+'px');
+    field.style.setProperty('--follow-y',y.toFixed(2)+'px');
+    requestAnimationFrame(followPointer);
+  }
+  requestAnimationFrame(followPointer);
+}());
+</script>
+
 <script>
 (function(){
   // Custom cursor
@@ -907,166 +996,6 @@ body{background:#070706}
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   }
 
-  // Interactive matte-orange flow field
-  const canvas = document.getElementById('canvas-3d');
-  const ctx = canvas.getContext('2d', {alpha:true});
-  if(!ctx){
-    canvas.style.display = 'none';
-    return;
-  }
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const motionScale = reducedMotion ? .45 : 1;
-  const pointer = {
-    x: window.innerWidth * .58,
-    y: window.innerHeight * .5,
-    targetX: window.innerWidth * .58,
-    targetY: window.innerHeight * .5,
-    velocityX: 0,
-    velocityY: 0,
-    active: false
-  };
-
-  let fieldWidth = 0;
-  let fieldHeight = 0;
-  let fieldDpr = 1;
-  let particles = [];
-
-  function buildFlowField(){
-    fieldWidth = window.innerWidth;
-    fieldHeight = window.innerHeight;
-    fieldDpr = Math.min(window.devicePixelRatio || 1, 1.6);
-
-    canvas.width = Math.round(fieldWidth * fieldDpr);
-    canvas.height = Math.round(fieldHeight * fieldDpr);
-    canvas.style.width = fieldWidth + 'px';
-    canvas.style.height = fieldHeight + 'px';
-    ctx.setTransform(fieldDpr,0,0,fieldDpr,0,0);
-
-    const count = fieldWidth < 720 ? 620 : 1550;
-    particles = Array.from({length:count},(_,index)=>{
-      const angle = Math.random() * Math.PI * 2;
-      const radius = Math.pow(Math.random(),.68);
-      return {
-        angle,
-        radius,
-        phase:Math.random() * Math.PI * 2,
-        speed:.00016 + Math.random() * .00032,
-        size:.7 + Math.random() * 2.1,
-        alpha:.085 + Math.random() * .24,
-        offsetX:0,
-        offsetY:0,
-        x:fieldWidth * .58 + Math.cos(angle) * fieldWidth * .5 * radius,
-        y:fieldHeight * .5 + Math.sin(angle) * fieldHeight * .43 * radius,
-        color:index % 7 === 0 ? '211,91,37' : index % 3 === 0 ? '173,70,29' : '139,57,25'
-      };
-    });
-  }
-
-  window.addEventListener('pointermove',event=>{
-    const nextX = event.clientX;
-    const nextY = event.clientY;
-    pointer.velocityX = nextX - pointer.targetX;
-    pointer.velocityY = nextY - pointer.targetY;
-    pointer.targetX = nextX;
-    pointer.targetY = nextY;
-    pointer.active = true;
-  },{passive:true});
-
-  document.documentElement.addEventListener('mouseleave',()=>{
-    pointer.active = false;
-    pointer.targetX = fieldWidth * .58;
-    pointer.targetY = fieldHeight * .5;
-  });
-
-  function renderFlowField(now){
-    ctx.clearRect(0,0,fieldWidth,fieldHeight);
-
-    pointer.x += (pointer.targetX - pointer.x) * .065;
-    pointer.y += (pointer.targetY - pointer.y) * .065;
-    pointer.velocityX *= .9;
-    pointer.velocityY *= .9;
-
-    const followX = (pointer.x - fieldWidth * .5) * .18;
-    const followY = (pointer.y - fieldHeight * .5) * .18;
-    const centerX = fieldWidth * .57 + followX + Math.sin(now * .00038) * fieldWidth * .055 * motionScale;
-    const centerY = fieldHeight * .5 + followY + Math.cos(now * .00031) * fieldHeight * .06 * motionScale;
-    const radiusX = Math.max(fieldWidth * .53,470);
-    const radiusY = Math.max(fieldHeight * .44,300);
-
-    const haze = ctx.createRadialGradient(centerX,centerY,0,centerX,centerY,Math.max(fieldWidth,fieldHeight) * .56);
-    haze.addColorStop(0,'rgba(124,47,15,.22)');
-    haze.addColorStop(.42,'rgba(82,30,10,.13)');
-    haze.addColorStop(1,'rgba(7,7,6,0)');
-    ctx.fillStyle = haze;
-    ctx.fillRect(0,0,fieldWidth,fieldHeight);
-
-
-    // Large blurred masses make the motion readable even while scrolling.
-    ctx.save();
-    ctx.filter = 'blur(58px)';
-    for(let blobIndex=0;blobIndex<6;blobIndex++){
-      const blobPhase = blobIndex * 1.047;
-      const blobX = centerX
-        + Math.cos(now * (.00022 + blobIndex * .000012) * motionScale + blobPhase) * radiusX * (.22 + blobIndex * .025)
-        + (pointer.x - fieldWidth * .5) * (.035 + blobIndex * .006);
-      const blobY = centerY
-        + Math.sin(now * (.00027 + blobIndex * .00001) * motionScale + blobPhase * 1.3) * radiusY * (.25 + blobIndex * .022)
-        + (pointer.y - fieldHeight * .5) * (.025 + blobIndex * .005);
-      const blobRadius = Math.min(fieldWidth,fieldHeight) * (.105 + blobIndex * .008);
-      const blobGradient = ctx.createRadialGradient(blobX,blobY,0,blobX,blobY,blobRadius);
-      blobGradient.addColorStop(0,'rgba(157,58,20,' + (.105 - blobIndex * .006) + ')');
-      blobGradient.addColorStop(.58,'rgba(112,39,14,' + (.065 - blobIndex * .004) + ')');
-      blobGradient.addColorStop(1,'rgba(7,7,6,0)');
-      ctx.fillStyle = blobGradient;
-      ctx.beginPath();
-      ctx.arc(blobX,blobY,blobRadius,0,Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-
-    const influenceRadius = Math.min(340,fieldWidth * .3);
-
-    for(const particle of particles){
-      const theta = particle.angle + now * particle.speed * motionScale;
-      const pulse = 1 + Math.sin(now * .00034 * motionScale + particle.phase) * .085;
-      const radius = (.08 + particle.radius * .92) * pulse;
-      const curlX = Math.sin(theta * 2.7 + particle.phase + now * .00019 * motionScale) * fieldWidth * .035;
-      const curlY = Math.cos(theta * 2.1 - particle.phase + now * .00016 * motionScale) * fieldHeight * .06;
-      const targetX = centerX + Math.cos(theta) * radiusX * radius + curlX;
-      const targetY = centerY + Math.sin(theta * 1.08) * radiusY * radius + curlY;
-
-      particle.offsetX *= .925;
-      particle.offsetY *= .925;
-      particle.x += (targetX + particle.offsetX - particle.x) * .09;
-      particle.y += (targetY + particle.offsetY - particle.y) * .09;
-
-      if(pointer.active){
-        const dx = particle.x - pointer.x;
-        const dy = particle.y - pointer.y;
-        const distance = Math.hypot(dx,dy) || 1;
-        if(distance < influenceRadius){
-          const force = Math.pow(1 - distance / influenceRadius,2) * 58;
-          particle.offsetX += dx / distance * force + pointer.velocityX * .18;
-          particle.offsetY += dy / distance * force + pointer.velocityY * .18;
-        }
-      }
-
-      const depthFade = Math.max(.22,1 - particle.radius * .46);
-      const shimmer = .82 + Math.sin(now * .00055 + particle.phase) * .18;
-      const alpha = particle.alpha * depthFade * shimmer;
-      ctx.beginPath();
-      ctx.fillStyle = 'rgba(' + particle.color + ',' + alpha + ')';
-      ctx.arc(particle.x,particle.y,particle.size,0,Math.PI * 2);
-      ctx.fill();
-    }
-
-    requestAnimationFrame(renderFlowField);
-  }
-
-  buildFlowField();
-  window.addEventListener('resize',buildFlowField,{passive:true});
-  requestAnimationFrame(renderFlowField);
 
 }());
 </script>
