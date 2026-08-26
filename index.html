@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lohan Borges · Engenharia de Software</title>
-<meta name="description" content="Estudante de Engenharia de Software na UVA, desenvolvedor à frente da KRON AI e Help Desk na MedGrupo. Rio de Janeiro, RJ.">
+<title>Lohan Borges · Desenvolvedor Backend e Fundador da KRON AI</title>
+<meta name="description" content="Portfólio de Lohan Borges, estudante de Engenharia de Software, profissional de suporte técnico e fundador da KRON AI. Projetos em backend, automação e produto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,7 @@
   --radius:10px;--radius-lg:16px;--radius-xl:24px;
   --ease:cubic-bezier(0.22,1,0.36,1);--ease-bounce:cubic-bezier(0.34,1.56,0.64,1)
 }
-html{scroll-behavior:smooth;font-size:16px;scrollbar-width:thin;scrollbar-color:var(--text-tertiary) transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px;font-size:16px;scrollbar-width:thin;scrollbar-color:var(--text-tertiary) transparent}
 body{background:var(--bg);color:var(--text);font-family:var(--ff-display);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--accent);color:#000}
@@ -46,7 +46,8 @@ nav.scrolled{border-color:var(--border);background:rgba(6,8,11,0.88)}
 .nav-links a{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);transition:color .25s;position:relative}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--accent);transition:width .3s var(--ease)}
 .nav-links a:hover{color:var(--text)}
-.nav-links a:hover::after{width:100%}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.active{color:var(--text)}
 .nav-cta{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#000;background:var(--accent);padding:.5rem 1.2rem;border-radius:var(--radius);transition:transform .2s,box-shadow .2s}
 .nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(242,100,25,0.3)}
 .nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
@@ -69,7 +70,8 @@ nav.scrolled{border-color:var(--border);background:rgba(6,8,11,0.88)}
 .hero-actions{display:flex;gap:.875rem;flex-wrap:wrap}
 .hero-photo-wrap{position:relative;display:flex;justify-content:center;align-items:center;padding:4rem 0}
 .hero-photo-container{position:relative;width:min(380px,80vw);aspect-ratio:3/4;overflow:hidden;border-radius:var(--radius-xl)}
-.hero-photo-container img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:contrast(1.05) brightness(1.02)}
+.hero-photo-container img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:contrast(1.05) brightness(1.02);transition:transform 1.1s var(--ease),filter .6s var(--ease)}
+.hero-photo-container:hover img{transform:scale(1.035);filter:contrast(1.08) brightness(1.04)}
 .hero-photo-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(6,8,11,0.85) 100%);pointer-events:none}
 .hero-photo-border{position:absolute;inset:0;border-radius:var(--radius-xl);border:1px solid rgba(255,255,255,0.08);pointer-events:none}
 .hero-photo-glow{position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);width:80%;height:80px;background:radial-gradient(ellipse,rgba(242,100,25,0.12) 0%,transparent 70%);filter:blur(30px);pointer-events:none}
@@ -88,6 +90,8 @@ nav.scrolled{border-color:var(--border);background:rgba(6,8,11,0.88)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(242,100,25,0.25)}
 .btn-ghost{background:transparent;color:var(--text-secondary);border:1px solid var(--border-mid)}
 .btn-ghost:hover{color:var(--text);border-color:var(--border-high);background:var(--surface)}
+.btn:active,.project-link:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .arrow{display:inline-block;transition:transform .25s var(--ease)}
 a:hover .arrow,.btn:hover .arrow{transform:translateX(4px)}
 
@@ -137,38 +141,65 @@ a:hover .arrow,.btn:hover .arrow{transform:translateX(4px)}
 .skill-tag{font-family:var(--ff-mono);font-size:.58rem;letter-spacing:.05em;color:var(--text-tertiary);background:rgba(255,255,255,0.02);border:1px solid var(--border);padding:3px 8px;border-radius:4px;transition:all .3s var(--ease)}
 .skill-card:hover .skill-tag{color:var(--text-secondary);border-color:rgba(242,100,25,0.15)}
 
+.credentials{margin-top:2rem;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg)}
+.credentials-head{padding:1.35rem 1.6rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.credentials-title{font-size:.86rem;font-weight:700;color:var(--text)}
+.credentials-note{font-family:var(--ff-mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary)}
+.credentials-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.credential{padding:1.5rem 1.6rem;border-right:1px solid var(--border);transition:background .35s var(--ease),transform .35s var(--ease)}
+.credential:last-child{border-right:none}
+.credential:hover{background:var(--surface);transform:translateY(-2px)}
+.credential-school{font-family:var(--ff-mono);font-size:.58rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem}
+.credential-name{font-size:.82rem;font-weight:700;color:var(--text);line-height:1.45}
+.credential-detail{font-size:.7rem;color:var(--text-tertiary);margin-top:.35rem}
+
 .projects-header{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:3.5rem;flex-wrap:wrap}
-.projects-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
-
-/* Featured project */
-.project-featured{background:var(--surface);display:grid;grid-template-columns:1fr 1fr;min-height:420px}
-.project-featured-content{padding:3rem;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--border)}
-.project-featured-visual{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:3rem;position:relative;overflow:hidden}
-.project-featured-visual canvas{position:absolute;inset:0;width:100%;height:100%}
-.kron-logotype{font-family:var(--ff-display);font-size:3.8rem;font-weight:800;letter-spacing:-.06em;color:#fff;user-select:none;position:relative;z-index:1;text-shadow:0 0 60px rgba(242,100,25,0.2)}
-.kron-logotype span{background:linear-gradient(135deg,var(--accent),#ff8a50);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.kron-sub{font-family:var(--ff-mono);font-size:.6rem;color:var(--text-tertiary);letter-spacing:.14em;text-transform:uppercase;margin-top:8px;text-align:center;position:relative;z-index:1}
-
-/* Project rows */
-.project-row{background:var(--bg);display:grid;grid-template-columns:1fr auto;gap:2rem;padding:2.25rem 3rem;align-items:center;transition:all .35s var(--ease)}
-.project-row:hover{background:var(--surface)}
-.project-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:.8rem}
-.project-status.live{color:var(--green)}
-.project-status.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(62,207,142,0.4);animation:pulse-status 2.5s infinite}
-.project-status.done::before,.project-status.wip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--text-tertiary)}
-@keyframes pulse-status{0%,100%{opacity:1}50%{opacity:.3}}
-.project-title{font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--text);margin-bottom:.5rem}
-.project-desc{font-size:.86rem;color:var(--text-secondary);line-height:1.8;max-width:56ch;margin-bottom:1.1rem}
-.project-meta{display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:.8rem}
-.project-meta-label{font-family:var(--ff-mono);font-size:.58rem;color:var(--text-tertiary);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
-.project-meta-value{font-size:.78rem;color:var(--text-secondary)}
+.projects-intro{font-size:.86rem;color:var(--text-secondary);line-height:1.8;max-width:46ch}
+.case-studies{display:flex;flex-direction:column;gap:1rem}
+.case-study{position:relative;border:1px solid var(--border);border-radius:var(--radius-xl);background:linear-gradient(145deg,rgba(16,20,28,.96),rgba(8,11,16,.96));overflow:hidden;padding:clamp(1.6rem,4vw,3rem);transition:transform .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease)}
+.case-study::before{content:'';position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,var(--accent),transparent 72%);transform:scaleY(.22);transform-origin:top;transition:transform .6s var(--ease)}
+.case-study:hover{transform:translateY(-5px);border-color:rgba(242,100,25,.22);box-shadow:0 28px 70px rgba(0,0,0,.28)}
+.case-study:hover::before{transform:scaleY(1)}
+.case-study--featured{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.case-visual{min-height:280px;border:1px solid var(--border);border-radius:var(--radius-lg);display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(242,100,25,.14),transparent 62%),var(--bg)}
+.case-visual::before{content:'';position:absolute;width:190px;height:190px;border:1px solid rgba(242,100,25,.16);border-radius:50%;animation:case-orbit 12s linear infinite}
+.case-visual::after{content:'';position:absolute;width:260px;height:260px;border:1px dashed rgba(255,255,255,.06);border-radius:50%;animation:case-orbit 22s linear reverse infinite}
+.case-visual img{width:min(240px,68%);height:auto;object-fit:contain;mix-blend-mode:lighten;position:relative;z-index:2;transition:transform .8s var(--ease)}
+.case-study:hover .case-visual img{transform:scale(1.045)}
+@keyframes case-orbit{to{transform:rotate(360deg)}}
+.case-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+.case-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+.case-status::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.case-status.neutral{color:var(--text-tertiary)}
+.case-number{font-family:var(--ff-mono);font-size:.62rem;color:var(--text-tertiary);letter-spacing:.08em}
+.case-title{font-size:clamp(1.65rem,3.2vw,2.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--text);margin-bottom:.85rem}
+.case-summary{font-size:.9rem;color:var(--text-secondary);line-height:1.85;max-width:66ch}
+.case-points{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin:2rem 0}
+.case-point{background:rgba(6,8,11,.78);padding:1.25rem}
+.case-label{font-family:var(--ff-mono);font-size:.57rem;color:var(--accent);letter-spacing:.11em;text-transform:uppercase;margin-bottom:.55rem}
+.case-copy{font-size:.76rem;color:var(--text-secondary);line-height:1.65}
+.case-footer{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.case-role{font-family:var(--ff-mono);font-size:.62rem;color:var(--text-tertiary);letter-spacing:.04em}
 .project-stack{display:flex;flex-wrap:wrap;gap:5px}
-.project-tech{font-family:var(--ff-mono);font-size:.6rem;color:var(--text-tertiary);background:rgba(255,255,255,0.03);border:1px solid var(--border);padding:3px 9px;border-radius:4px;transition:all .3s}
-.project-row:hover .project-tech{border-color:var(--border-mid)}
-.project-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--ff-mono);font-size:.72rem;color:var(--text-secondary);letter-spacing:.04em;border:1px solid var(--border-mid);padding:8px 16px;border-radius:var(--radius);transition:all .25s var(--ease);white-space:nowrap;flex-shrink:0}
-.project-link:hover{color:var(--text);border-color:var(--border-high);background:var(--surface-2)}
-.project-link.accent{color:var(--accent);border-color:rgba(242,100,25,0.25)}
-.project-link.accent:hover{background:rgba(242,100,25,0.08);border-color:rgba(242,100,25,0.45)}
+.project-tech{font-family:var(--ff-mono);font-size:.6rem;color:var(--text-tertiary);background:rgba(255,255,255,.03);border:1px solid var(--border);padding:4px 9px;border-radius:4px;transition:border-color .3s,color .3s}
+.case-study:hover .project-tech{border-color:var(--border-mid);color:var(--text-secondary)}
+.project-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--ff-mono);font-size:.7rem;color:var(--text-secondary);letter-spacing:.04em;border:1px solid var(--border-mid);padding:9px 16px;border-radius:var(--radius);transition:all .25s var(--ease);white-space:nowrap}
+.project-link:hover{color:var(--accent);border-color:rgba(242,100,25,.38);background:rgba(242,100,25,.06)}
+.scroll-progress{position:fixed;top:63px;left:0;width:100%;height:2px;z-index:120;pointer-events:none;background:transparent}
+.scroll-progress-bar{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--accent),#ff9a62);transform:scaleX(0);transform-origin:left;will-change:transform}
+
+@media(max-width:1024px){
+  .case-study--featured{grid-template-columns:1fr}
+  .case-visual{min-height:210px}
+}
+@media(max-width:760px){
+  .credentials-grid,.case-points{grid-template-columns:1fr}
+  .credential{border-right:none;border-bottom:1px solid var(--border)}
+  .credential:last-child{border-bottom:none}
+  .case-study{border-radius:var(--radius-lg)}
+  .case-eyebrow{align-items:flex-start}
+  .case-footer{align-items:flex-start}
+}
 
 #contato .contact-inner{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;max-width:640px}
 .contact-heading{font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.06;color:var(--text);margin:1.5rem 0 1.5rem}
@@ -182,8 +213,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
 .footer-links a{font-family:var(--ff-mono);font-size:.65rem;color:var(--text-tertiary);letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
 .footer-links a:hover{color:var(--text-secondary)}
 
-.reveal{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.will-animate{opacity:0;transform:translateY(24px)}
+.reveal{opacity:1;transform:none;filter:none;transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease)}
+.will-animate{opacity:0;transform:translateY(28px);filter:blur(7px)}
 .reveal.visible{opacity:1;transform:none}
 .reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}.reveal-d4{transition-delay:.4s}.reveal-d5{transition-delay:.5s}
 
@@ -233,12 +264,20 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
   .contact-heading{font-size:clamp(1.8rem,9vw,2.8rem)}
   footer{flex-direction:column;align-items:flex-start;gap:.75rem}
 }
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .will-animate{opacity:1;transform:none;filter:none}
+  #canvas-3d,.grain{display:none}
+}
 </style>
 </head>
 <body>
 
 <!-- Grain texture overlay -->
 <div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar" id="scroll-progress-bar"></span></div>
 
 <!-- 3D Background Canvas -->
 <canvas id="canvas-3d" aria-hidden="true"></canvas>
@@ -259,7 +298,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
       <li><a href="#abordagem">Abordagem</a></li>
       <li><a href="#projetos">Projetos</a></li>
     </ul>
-    <a href="mailto:lohan.lbs@gmail.com" class="nav-cta">Contato</a>
+    <a href="mailto:lohanborges80@gmail.com" class="nav-cta">Contato</a>
     <button class="nav-hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -271,39 +310,38 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
   <div class="hero-content">
     <div class="hero-badge">
       <span class="hero-badge-dot"></span>
-      <span class="hero-badge-text">Disponível para estágio · Rio de Janeiro</span>
+      <span class="hero-badge-text">Disponível para estágio em desenvolvimento · Rio de Janeiro</span>
     </div>
     <h1 class="hero-headline">
-      Construo<br>
-      <em>software que</em><br>
-      <span class="accent-word">funciona.</span>
+      Backend que<br>
+      <em>entende o</em><br>
+      <span class="accent-word">produto.</span>
     </h1>
     <p class="hero-body">
-      Estudo Engenharia de Software na <strong>UVA</strong> e trabalho com Help Desk na <strong>MedGrupo</strong>.
-      Programo em <strong>Python, Java e C</strong>. Em paralelo, estou construindo a <strong>KRON AI</strong>,
-      uma plataforma SaaS para farmácias que já está em produção. Ainda tenho muito a aprender,
-      mas já entrego software de verdade.
+      Sou estudante do <strong>3º semestre de Engenharia de Software na UVA</strong>, atuo no suporte técnico do
+      <strong>MEDGRUPO</strong> e sou fundador e desenvolvedor da <strong>KRON AI</strong>. Transformo problemas
+      de operação em sistemas, automações e produtos que podem ser usados de verdade.
     </p>
     <div class="hero-actions">
-      <a href="#projetos" class="btn btn-primary">Ver projetos <span class="arrow">→</span></a>
-      <a href="#sobre" class="btn btn-ghost">Sobre mim</a>
+      <a href="#projetos" class="btn btn-primary">Conhecer projetos <span class="arrow">→</span></a>
+      <a href="#sobre" class="btn btn-ghost">Minha trajetória</a>
     </div>
   </div>
   <div class="hero-photo-wrap">
     <div class="hero-photo-container">
-      <img src="foto.jpg" alt="Lohan Borges" loading="eager">
+      <img src="foto.jpg" alt="Retrato de Lohan Borges" loading="eager">
       <div class="hero-photo-overlay"></div>
       <div class="hero-photo-border"></div>
       <div class="hero-photo-tag">
         <div class="hero-photo-tag-name">Lohan Borges</div>
-        <div class="hero-photo-tag-role">Software Engineer</div>
+        <div class="hero-photo-tag-role">Backend · Automação · Produto</div>
       </div>
     </div>
     <div class="hero-photo-glow"></div>
   </div>
   <div class="hero-scroll-indicator">
     <div class="hero-scroll-line"></div>
-    <span class="hero-scroll-text">Scroll</span>
+    <span class="hero-scroll-text">Explore</span>
   </div>
 </section>
 
@@ -311,86 +349,84 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
 <div class="marquee-section" aria-hidden="true">
   <div class="marquee-track">
     <span class="marquee-item">Python</span>
+    <span class="marquee-item">FastAPI</span>
+    <span class="marquee-item">PostgreSQL</span>
+    <span class="marquee-item">JavaScript</span>
+    <span class="marquee-item">Google Apps Script</span>
+    <span class="marquee-item">React</span>
     <span class="marquee-item">Java</span>
     <span class="marquee-item">C</span>
-    <span class="marquee-item">SQL</span>
-    <span class="marquee-item">FastAPI</span>
-    <span class="marquee-item">React (aprendendo)</span>
-    <span class="marquee-item">Git</span>
-    <span class="marquee-item">MediaPipe</span>
-    <span class="marquee-item">SDL2</span>
     <span class="marquee-item">Python</span>
+    <span class="marquee-item">FastAPI</span>
+    <span class="marquee-item">PostgreSQL</span>
+    <span class="marquee-item">JavaScript</span>
+    <span class="marquee-item">Google Apps Script</span>
+    <span class="marquee-item">React</span>
     <span class="marquee-item">Java</span>
     <span class="marquee-item">C</span>
-    <span class="marquee-item">SQL</span>
-    <span class="marquee-item">FastAPI</span>
-    <span class="marquee-item">React (aprendendo)</span>
-    <span class="marquee-item">Git</span>
-    <span class="marquee-item">MediaPipe</span>
-    <span class="marquee-item">SDL2</span>
   </div>
 </div>
 
 <!-- About -->
 <section class="section" id="sobre">
   <div class="reveal">
-    <div class="section-label">Sobre</div>
-    <h2 class="section-heading">Mais interesse <em>em fazer</em><br>do que em aparentar</h2>
+    <div class="section-label">Trajetória</div>
+    <h2 class="section-heading">Da operação <em>ao produto</em></h2>
   </div>
   <div class="about-grid">
     <div class="about-text reveal reveal-d1">
-      <p>Estou no segundo semestre de Engenharia de Software na <strong>UVA, campus Barra da Tijuca</strong>. Mas minha postura não é de quem espera o diploma para começar a trabalhar com software de verdade.</p>
-      <div class="about-quote">Eu sempre fui uma pessoa curiosa, e sempre quis fazer a diferença no mundo. Encontrei a ferramenta para isso: a tecnologia.</div>
-      <p>Durante o dia, atuo com <strong>Help Desk na MedGrupo</strong>: diagnóstico de incidentes, suporte a sistemas, análise de problemas em ambiente corporativo. Isso me deu familiaridade com operação real, infraestrutura e o tipo de pressão que não aparece nos tutoriais.</p>
-      <p>À noite, lidero o desenvolvimento da <strong>KRON AI</strong>, uma plataforma SaaS para farmácias de bairro com foco em controle de estoque, alertas de validade e automação de rotinas operacionais. O projeto está em produção e me colocou diante de decisões que vão de arquitetura a experiência do usuário.</p>
-      <p>Programo em <strong>Python, Java e C</strong>. Tenho familiaridade com FastAPI, SQL e JavaScript, e estou começando a aprender React. Não domino tudo, mas o que sei, sei usar. E o que ainda não sei, vou atrás.</p>
+      <p>Curso o <strong>3º semestre de Engenharia de Software na Universidade Veiga de Almeida</strong>, no campus Barra da Tijuca. Meu foco é desenvolvimento backend, sistemas web e automação de processos.</p>
+      <div class="about-quote">Meu trabalho começa antes do código: entender o problema, as restrições e o que precisa funcionar para quem vai usar.</div>
+      <p>No <strong>MEDGRUPO</strong>, atuo com suporte técnico, diagnóstico de incidentes e validação de falhas. A partir dessa rotina, desenvolvi um chatbot para preparar novos profissionais do suporte com personas e situações inspiradas no comportamento dos usuários. O projeto começou em Python e foi adaptado para <strong>JavaScript e Google Apps Script</strong> por exigência do ambiente interno; está concluído, mas ainda não foi implantado.</p>
+      <p>Em paralelo, sou <strong>fundador e desenvolvedor da KRON AI</strong>. A ideia nasceu em setembro de 2025 e o desenvolvimento começou em novembro. Construímos um produto para apoiar a operação de farmácias de bairro; o software está pronto e a equipe entra agora na fase de posicionamento comercial e busca pelos primeiros clientes.</p>
+      <p>Essa combinação entre atendimento, desenvolvimento e produto me ensinou a considerar não só a implementação, mas também clareza, confiabilidade e experiência de uso.</p>
     </div>
     <div class="about-sidebar reveal reveal-d2">
       <div class="about-stats">
         <div class="stat-card">
-          <div class="stat-number">1<span class="accent">+</span></div>
-          <div class="stat-label">Produto em prod.</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">4<span class="accent">+</span></div>
-          <div class="stat-label">Projetos ativos</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">6<span class="accent">+</span></div>
-          <div class="stat-label">Tecnologias</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">2º</div>
+          <div class="stat-number">3º</div>
           <div class="stat-label">Semestre</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Projetos funcionais</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Produto pronto</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Formações complementares</div>
         </div>
       </div>
       <div class="timeline">
         <div class="timeline-item">
-          <span class="timeline-year">2025</span>
+          <span class="timeline-year">Fev 2026</span>
           <div class="timeline-content">
-            <div class="timeline-title">Desenvolvedor · KRON AI</div>
-            <div class="timeline-sub">Plataforma SaaS para farmácias. Em produção.</div>
+            <div class="timeline-title">Help Desk · MEDGRUPO</div>
+            <div class="timeline-sub">Suporte técnico, diagnóstico de incidentes e automação voltada ao treinamento.</div>
           </div>
         </div>
         <div class="timeline-item">
-          <span class="timeline-year">2025</span>
+          <span class="timeline-year">Nov 2025</span>
           <div class="timeline-content">
-            <div class="timeline-title">Help Desk · MedGrupo</div>
-            <div class="timeline-sub">Suporte técnico, diagnóstico de incidentes e infraestrutura.</div>
+            <div class="timeline-title">Fundador e Desenvolvedor · KRON AI</div>
+            <div class="timeline-sub">Desenvolvimento do produto, backend, interface e decisões técnicas.</div>
           </div>
         </div>
         <div class="timeline-item">
-          <span class="timeline-year">2024</span>
+          <span class="timeline-year">Ago 2025</span>
           <div class="timeline-content">
             <div class="timeline-title">Engenharia de Software · UVA</div>
-            <div class="timeline-sub">Graduação em curso. Barra da Tijuca, RJ.</div>
+            <div class="timeline-sub">Graduação em curso, com conclusão prevista para agosto de 2029.</div>
           </div>
         </div>
         <div class="timeline-item">
           <span class="timeline-year">Foco</span>
           <div class="timeline-content">
-            <div class="timeline-title">Backend · Produto · Automação</div>
-            <div class="timeline-sub">Python, Java, C, SQL. Familiaridade com FastAPI e JavaScript. React em aprendizado.</div>
+            <div class="timeline-title">Backend · Automação · Produto</div>
+            <div class="timeline-sub">Software orientado a problemas reais, com atenção à experiência de quem utiliza.</div>
           </div>
         </div>
       </div>
@@ -403,35 +439,58 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
   <div class="inner">
     <div class="approach-header">
       <div class="reveal">
-        <div class="section-label">Abordagem</div>
-        <h2 class="section-heading">Como trabalho<br><em>e onde atuo</em></h2>
+        <div class="section-label">Competências</div>
+        <h2 class="section-heading">Base técnica<br><em>com contexto</em></h2>
       </div>
-      <p class="approach-desc reveal reveal-d1">Meu foco principal é backend, mas gosto de entender o sistema por inteiro. Ainda estou aprendendo, e cada projeto me coloca diante de algo novo. O que me diferencia não é o que já domino, é a velocidade com que absorvo o que ainda não sei.</p>
+      <p class="approach-desc reveal reveal-d1">Minha prioridade é backend, mas gosto de acompanhar o caminho inteiro entre regra de negócio, banco de dados, interface e operação. Isso me ajuda a tomar decisões técnicas que fazem sentido para o produto — não apenas para o código.</p>
     </div>
     <div class="skills-grid">
       <div class="skill-card reveal reveal-d1">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
         <div class="skill-name">Backend e APIs</div>
-        <div class="skill-desc">Onde me sinto mais confortável. Construo lógica de negócio, APIs REST e trabalho com banco de dados no dia a dia.</div>
-        <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">Java</span><span class="skill-tag">C</span><span class="skill-tag">FastAPI</span><span class="skill-tag">SQL</span></div>
+        <div class="skill-desc">Regras de negócio, APIs REST, modelagem de dados e integração entre serviços.</div>
+        <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">FastAPI</span><span class="skill-tag">SQL</span><span class="skill-tag">PostgreSQL</span></div>
       </div>
       <div class="skill-card reveal reveal-d2">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-        <div class="skill-name">Frontend e Interface</div>
-        <div class="skill-desc">Estou aprendendo. Consigo montar interfaces funcionais com HTML, CSS e JavaScript. React é o próximo passo, já em andamento.</div>
-        <div class="skill-tags"><span class="skill-tag">HTML/CSS</span><span class="skill-tag">React (iniciante)</span></div>
+        <div class="skill-name">Web e Interface</div>
+        <div class="skill-desc">Interfaces responsivas e integração entre frontend e backend, sempre considerando clareza e fluidez.</div>
+        <div class="skill-tags"><span class="skill-tag">JavaScript</span><span class="skill-tag">React</span><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span></div>
       </div>
       <div class="skill-card reveal reveal-d3">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
-        <div class="skill-name">IA Aplicada</div>
-        <div class="skill-desc">Já integrei modelos de linguagem e visão computacional em projetos reais. Não sou especialista, mas sei usar essas ferramentas quando o problema pede.</div>
-        <div class="skill-tags"><span class="skill-tag">LLMs</span><span class="skill-tag">MediaPipe</span></div>
+        <div class="skill-name">Automação Aplicada</div>
+        <div class="skill-desc">Transformação de rotinas manuais em ferramentas ajustadas às restrições do ambiente real.</div>
+        <div class="skill-tags"><span class="skill-tag">Apps Script</span><span class="skill-tag">Python</span><span class="skill-tag">JavaScript</span></div>
       </div>
       <div class="skill-card reveal reveal-d4">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
-        <div class="skill-name">Infraestrutura e Suporte</div>
-        <div class="skill-desc">Diagnóstico e resolução de problemas em ambientes reais. Vivência diária com incidentes, redes e sistemas corporativos.</div>
-        <div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">Redes</span><span class="skill-tag">Render</span></div>
+        <div class="skill-name">Fundamentos e Sistemas</div>
+        <div class="skill-desc">Estruturas, orientação a objetos, depuração e desenvolvimento modular.</div>
+        <div class="skill-tags"><span class="skill-tag">Java</span><span class="skill-tag">C</span><span class="skill-tag">Git</span><span class="skill-tag">Debugging</span></div>
+      </div>
+    </div>
+    <div class="credentials reveal">
+      <div class="credentials-head">
+        <div class="credentials-title">Formação complementar</div>
+        <div class="credentials-note">Aprendizado contínuo</div>
+      </div>
+      <div class="credentials-grid">
+        <div class="credential">
+          <div class="credential-school">Harvard</div>
+          <div class="credential-name">CS50 · Introduction to Computer Science</div>
+          <div class="credential-detail">Fundamentos de ciência da computação</div>
+        </div>
+        <div class="credential">
+          <div class="credential-school">FIAP</div>
+          <div class="credential-name">Python Development</div>
+          <div class="credential-detail">Formação NANO · 80 horas</div>
+        </div>
+        <div class="credential">
+          <div class="credential-school">Alura</div>
+          <div class="credential-name">Back-end Java</div>
+          <div class="credential-detail">Desenvolvimento orientado a objetos e backend</div>
+        </div>
       </div>
     </div>
   </div>
@@ -441,80 +500,151 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
 <section class="section" id="projetos">
   <div class="projects-header">
     <div class="reveal">
-      <div class="section-label">Projetos</div>
-      <h2 class="section-heading">O que <em>já construí</em></h2>
+      <div class="section-label">Estudos de caso</div>
+      <h2 class="section-heading">Projetos como<br><em>decisões de engenharia</em></h2>
     </div>
+    <p class="projects-intro reveal reveal-d1">Mais do que listar tecnologias, estes casos mostram o problema, as escolhas feitas e o que já funciona em cada solução.</p>
   </div>
-  <div class="projects-list">
-    <!-- KRON AI Featured -->
-    <div class="project-featured reveal">
-      <div class="project-featured-content">
-        <div>
-          <div class="project-status live">Em produção</div>
-          <div class="project-title">KRON AI</div>
-          <div class="project-desc">Plataforma SaaS para farmácias de bairro. O problema central: donos de pequenas farmácias gerenciam estoque, validade e rotinas operacionais sem ferramentas adequadas. A KRON oferece um sistema integrado com automação de alertas, controle de validade e acompanhamento de estoque, com IA assistindo decisões operacionais.</div>
-          <div class="project-meta">
-            <div><div class="project-meta-label">Meu papel</div><div class="project-meta-value">Desenvolvedor à frente do produto</div></div>
-            <div><div class="project-meta-label">Status</div><div class="project-meta-value">Em produção</div></div>
-          </div>
-          <div class="project-stack"><span class="project-tech">React</span><span class="project-tech">FastAPI</span><span class="project-tech">Python</span><span class="project-tech">LLM</span><span class="project-tech">Render</span></div>
+
+  <div class="case-studies">
+    <article class="case-study case-study--featured reveal">
+      <div>
+        <div class="case-eyebrow">
+          <div class="case-status">Produto pronto · entrada no mercado</div>
+          <div class="case-number">01 / 04</div>
         </div>
-        <div style="margin-top:1.5rem"><a href="https://kronai.onrender.com" target="_blank" rel="noopener" class="project-link accent">Acessar plataforma <span class="arrow">→</span></a></div>
+        <h3 class="case-title">KRON AI</h3>
+        <p class="case-summary">Produto de automação para farmácias de bairro, criado para organizar rotinas operacionais e transformar dados de estoque em uma visão mais clara para a tomada de decisão.</p>
+        <div class="case-points">
+          <div class="case-point">
+            <div class="case-label">Problema</div>
+            <div class="case-copy">Processos fragmentados e pouca visibilidade sobre estoque, validade e alertas importantes.</div>
+          </div>
+          <div class="case-point">
+            <div class="case-label">Construção</div>
+            <div class="case-copy">Desenvolvimento do produto com backend em Python, interface web híbrida e banco PostgreSQL.</div>
+          </div>
+          <div class="case-point">
+            <div class="case-label">Fase atual</div>
+            <div class="case-copy">Software concluído; equipe iniciando posicionamento comercial e prospecção dos primeiros clientes.</div>
+          </div>
+        </div>
+        <div class="case-footer">
+          <div>
+            <div class="case-role">Fundador e desenvolvedor do produto</div>
+            <div class="project-stack" style="margin-top:.7rem"><span class="project-tech">Python</span><span class="project-tech">React</span><span class="project-tech">HTML/CSS</span><span class="project-tech">PostgreSQL</span></div>
+          </div>
+          <a href="https://landing-page-kron.onrender.com/#como" target="_blank" rel="noopener" class="project-link">Conhecer a KRON <span class="arrow">→</span></a>
+        </div>
       </div>
-      <div class="project-featured-visual" aria-hidden="true">
-        <img src="kron-logo.webp" alt="KRON AI" style="width:min(260px,70%);height:auto;object-fit:contain;mix-blend-mode:lighten;">
+      <div class="case-visual" aria-hidden="true">
+        <img src="kron-logo.webp" alt="">
       </div>
-    </div>
+    </article>
 
-    <!-- Olho de Águia -->
-    <div class="project-row reveal">
-      <div>
-        <div class="project-status done">Concluído</div>
-        <div class="project-title">Olho de Águia</div>
-        <div class="project-desc">Sistema de detecção de sonolência em tempo real para motoristas. O algoritmo rastreia landmarks faciais via câmera, calcula o Eye Aspect Ratio quadro a quadro e emite alerta sonoro ao detectar fechamento prolongado dos olhos.</div>
-        <div class="project-meta"><div><div class="project-meta-label">Contexto</div><div class="project-meta-value">Projeto individual · Visão computacional</div></div></div>
-        <div class="skill-tags"><span class="project-tech">Python</span><span class="project-tech">MediaPipe</span></div>
+    <article class="case-study reveal">
+      <div class="case-eyebrow">
+        <div class="case-status">Concluído</div>
+        <div class="case-number">02 / 04</div>
       </div>
-      <a href="https://github.com/Lohanlucas10" target="_blank" rel="noopener" class="project-link">GitHub <span class="arrow">→</span></a>
-    </div>
+      <h3 class="case-title">Olho de Águia</h3>
+      <p class="case-summary">Sistema de detecção de fadiga em tempo real que transforma sinais faciais capturados pela webcam em alertas objetivos para o motorista.</p>
+      <div class="case-points">
+        <div class="case-point">
+          <div class="case-label">Problema</div>
+          <div class="case-copy">Sinais de sonolência podem surgir de formas diferentes e precisam ser avaliados ao longo do tempo.</div>
+        </div>
+        <div class="case-point">
+          <div class="case-label">Engenharia</div>
+          <div class="case-copy">EAR, MAR, piscadas, bocejo e inclinação da cabeça combinados em um índice contínuo de fadiga.</div>
+        </div>
+        <div class="case-point">
+          <div class="case-label">Entrega</div>
+          <div class="case-copy">Aplicação modular em Python com HUD ao vivo, persistência temporal e alerta sonoro de perigo.</div>
+        </div>
+      </div>
+      <div class="case-footer">
+        <div>
+          <div class="case-role">Projeto individual · visão computacional</div>
+          <div class="project-stack" style="margin-top:.7rem"><span class="project-tech">Python</span><span class="project-tech">MediaPipe</span><span class="project-tech">OpenCV</span></div>
+        </div>
+        <a href="https://github.com/LohanLucas10/OLHO-DE-GUIA" target="_blank" rel="noopener" class="project-link">Ver código <span class="arrow">→</span></a>
+      </div>
+    </article>
 
-    <!-- Ruído -->
-    <div class="project-row reveal">
-      <div>
-        <div class="project-status wip">Em desenvolvimento</div>
-        <div class="project-title">Ruído</div>
-        <div class="project-desc">Jogo medieval em pixel art desenvolvido em C com SDL2. Responsável pela lógica de jogo: loop de simulação com timestep fixo, colisão AABB, comportamento de inimigos e sistema de combate.</div>
-        <div class="project-meta"><div><div class="project-meta-label">Meu papel</div><div class="project-meta-value">Lógica e sistemas do jogo</div></div></div>
-        <div class="project-stack"><span class="project-tech">C</span><span class="project-tech">SDL2</span></div>
+    <article class="case-study reveal">
+      <div class="case-eyebrow">
+        <div class="case-status neutral">MVP funcional · em desenvolvimento</div>
+        <div class="case-number">03 / 04</div>
       </div>
-      <a href="https://github.com/Lohanlucas10" target="_blank" rel="noopener" class="project-link">GitHub <span class="arrow">→</span></a>
-    </div>
+      <h3 class="case-title">GuardaEla</h3>
+      <p class="case-summary">Aplicativo complementar de segurança para mulheres que reduz o tempo entre perceber uma situação de risco e informar pessoas de confiança.</p>
+      <div class="case-points">
+        <div class="case-point">
+          <div class="case-label">Experiência crítica</div>
+          <div class="case-copy">Acionamento por toque longo, sem etapas desnecessárias, pensado para uso sob pressão.</div>
+        </div>
+        <div class="case-point">
+          <div class="case-label">Fluxo completo</div>
+          <div class="case-copy">Contatos de confiança, localização, checkpoints, escalonamento e registro de evidências.</div>
+        </div>
+        <div class="case-point">
+          <div class="case-label">Privacidade</div>
+          <div class="case-copy">Autenticação JWT e exclusão dos pontos de localização ao encerrar uma emergência.</div>
+        </div>
+      </div>
+      <div class="case-footer">
+        <div>
+          <div class="case-role">Projeto individual · impacto social</div>
+          <div class="project-stack" style="margin-top:.7rem"><span class="project-tech">FastAPI</span><span class="project-tech">React Native</span><span class="project-tech">TypeScript</span><span class="project-tech">SQLAlchemy</span></div>
+        </div>
+        <a href="https://github.com/LohanLucas10/GuardaEla" target="_blank" rel="noopener" class="project-link">Ver código <span class="arrow">→</span></a>
+      </div>
+    </article>
 
-    <!-- GuardaEla -->
-    <div class="project-row reveal">
-      <div>
-        <div class="project-status wip">Projeto conceitual</div>
-        <div class="project-title">GuardaEla</div>
-        <div class="project-desc">Aplicativo mobile de segurança para mulheres. Alerta de emergência discreto, rede de contatos de confiança e rastreamento em segundo plano. Motivação direta em impacto social.</div>
-        <div class="project-meta"><div><div class="project-meta-label">Contexto</div><div class="project-meta-value">Projeto individual · Impacto social</div></div></div>
-        <div class="project-stack"><span class="project-tech">React Native</span><span class="project-tech">FastAPI</span><span class="project-tech">Python</span></div>
+    <article class="case-study reveal">
+      <div class="case-eyebrow">
+        <div class="case-status">Concluído</div>
+        <div class="case-number">04 / 04</div>
       </div>
-      <span class="project-link" style="cursor:default;opacity:.4">Em breve</span>
-    </div>
+      <h3 class="case-title">PitWall</h3>
+      <p class="case-summary">Motor de simulação de telemetria de Fórmula 1 em C, com corrida em tempo real, estratégia baseada em regras e detecção de anomalias.</p>
+      <div class="case-points">
+        <div class="case-point">
+          <div class="case-label">Simulação</div>
+          <div class="case-copy">Oito pilotos, trinta voltas e atualização contínua de ritmo, combustível, pneus e temperatura.</div>
+        </div>
+        <div class="case-point">
+          <div class="case-label">Arquitetura</div>
+          <div class="case-copy">Módulos separados para corrida, telemetria, eventos, estratégia, alertas, dashboard e logs.</div>
+        </div>
+        <div class="case-point">
+          <div class="case-label">Entrega</div>
+          <div class="case-copy">Dashboard de terminal em tempo real com eventos de corrida, recomendações e alertas mecânicos.</div>
+        </div>
+      </div>
+      <div class="case-footer">
+        <div>
+          <div class="case-role">Projeto individual · sistemas e simulação</div>
+          <div class="project-stack" style="margin-top:.7rem"><span class="project-tech">C</span><span class="project-tech">Makefile</span><span class="project-tech">Arquitetura modular</span></div>
+        </div>
+        <a href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1" target="_blank" rel="noopener" class="project-link">Ver código <span class="arrow">→</span></a>
+      </div>
+    </article>
   </div>
 </section>
 
 <!-- Contact -->
 <section class="section" id="contato">
   <div class="contact-inner">
-    <div class="reveal" style="max-width:600px">
+    <div class="reveal" style="max-width:640px">
       <div class="section-label">Contato</div>
-      <h2 class="contact-heading">Tem um problema<br><em>técnico real?</em></h2>
-      <p class="contact-body">Estou disponível para estágio, trainee ou colaboração em projetos de produto. Se você precisa de alguém comprometido com resultado, que entende o contexto além da tarefa, faz sentido conversar.</p>
+      <h2 class="contact-heading">Procuro uma oportunidade<br><em>para construir de verdade.</em></h2>
+      <p class="contact-body">Estou disponível para estágio em desenvolvimento, especialmente em backend, sistemas web e automação. Levo para a equipe experiência com suporte, visão de produto e a responsabilidade de quem já construiu soluções do zero.</p>
       <div class="contact-links">
-        <a href="mailto:lohan.lbs@gmail.com" class="btn btn-primary">Mandar e-mail <span class="arrow">→</span></a>
+        <a href="mailto:lohanborges80@gmail.com" class="btn btn-primary">Mandar e-mail <span class="arrow">→</span></a>
         <a href="https://linkedin.com/in/lohan-lucas-a60a152a9" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-        <a href="https://github.com/Lohanlucas10" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+        <a href="https://github.com/LohanLucas10" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
       </div>
     </div>
   </div>
@@ -522,11 +652,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
 
 <!-- Footer -->
 <footer>
-  <div class="footer-copy">&copy; 2025 Lohan Lucas Borges de Souza &middot; Rio de Janeiro, RJ</div>
+  <div class="footer-copy">&copy; 2026 Lohan Lucas Borges de Souza &middot; Rio de Janeiro, RJ</div>
   <div class="footer-links">
     <a href="#hero">Início</a>
     <a href="#projetos">Projetos</a>
-    <a href="mailto:lohan.lbs@gmail.com">E-mail</a>
+    <a href="mailto:lohanborges80@gmail.com">E-mail</a>
   </div>
 </footer>
 
@@ -554,7 +684,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
     }
     animateRing();
 
-    document.querySelectorAll('a, button, .btn, .skill-card, .project-row').forEach(el => {
+    document.querySelectorAll('a, button, .btn, .skill-card, .case-study, .credential').forEach(el => {
       el.addEventListener('mouseenter', () => { dot.classList.add('hovering'); ring.classList.add('hovering'); });
       el.addEventListener('mouseleave', () => { dot.classList.remove('hovering'); ring.classList.remove('hovering'); });
     });
@@ -567,21 +697,39 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('nav-links');
 
-  window.addEventListener('scroll', () => {
+  const progressBar = document.getElementById('scroll-progress-bar');
+  function syncScrollUI(){
     navbar.classList.toggle('scrolled', window.scrollY > 40);
-  }, {passive: true});
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    progressBar.style.transform = 'scaleX(' + progress + ')';
+  }
+  window.addEventListener('scroll', syncScrollUI, {passive: true});
+  syncScrollUI();
 
   hamburger.addEventListener('click', () => {
     navLinks.classList.toggle('open');
     hamburger.classList.toggle('active');
   });
 
-  navLinks.querySelectorAll('a').forEach(a => {
+  const sectionLinks = [...navLinks.querySelectorAll('a[href^="#"]')];
+  sectionLinks.forEach(a => {
     a.addEventListener('click', () => {
       navLinks.classList.remove('open');
       hamburger.classList.remove('active');
     });
   });
+
+  if('IntersectionObserver' in window){
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          sectionLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, {rootMargin: '-35% 0px -55% 0px'});
+    document.querySelectorAll('section[id]').forEach(section => sectionObserver.observe(section));
+  }
 
   // Reveal animations
   if('IntersectionObserver' in window){
@@ -599,8 +747,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
 
   // Three.js background particles
   const canvas = document.getElementById('canvas-3d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion || typeof THREE === 'undefined'){
+    canvas.style.display = 'none';
+    return;
+  }
   const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.25 : 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   const scene = new THREE.Scene();
@@ -608,7 +761,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
   camera.position.z = 30;
 
   // Floating particles
-  const particleCount = 180;
+  const particleCount = window.innerWidth < 768 ? 80 : 140;
   const positions = new Float32Array(particleCount * 3);
   const velocities = [];
   const sizes = new Float32Array(particleCount);
