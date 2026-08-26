@@ -434,64 +434,71 @@ body{background:#070706}
 .case-visual{background:rgba(7,7,6,.32)}
 .nav-cta:hover,.project-link:hover,.btn:hover{box-shadow:none}
 
-/* Reliable animated matte-orange background: DOM/CSS first, JS only adds pointer parallax */
+/* High-resolution cyberpunk fog: gradient layers, no rasterized blur */
 #canvas-3d{display:none!important}
+.grain{opacity:.009}
+.grain::before{animation:none!important;transform:none!important}
 .motion-field{
-  --follow-x:0px;--follow-y:0px;--scroll-y:0px;
-  position:fixed;inset:-18vh -14vw;z-index:0;pointer-events:none;overflow:hidden;
+  --follow-x:0px;--follow-y:0px;
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
   transform:translate3d(var(--follow-x),var(--follow-y),0);
-  contain:strict;isolation:isolate;
+  will-change:transform;isolation:isolate;
+  background:
+    radial-gradient(ellipse 70% 52% at 50% 45%,rgba(80,25,10,.055) 0%,transparent 70%),
+    #070706;
 }
-.motion-blob{
-  position:absolute;display:block;border-radius:50%;opacity:.9;
-  filter:blur(82px);will-change:transform;
-  mix-blend-mode:screen;
+.fog-plane{
+  position:absolute;inset:-34%;display:block;
+  background-repeat:no-repeat;
+  will-change:transform,opacity;
+  transform-origin:center;
 }
-.motion-blob-a{
-  width:min(66vw,1050px);height:min(58vw,820px);left:-12vw;top:-12vh;
-  background:radial-gradient(ellipse at 52% 48%,rgba(157,57,18,.38) 0%,rgba(116,38,13,.25) 31%,rgba(69,24,12,.12) 58%,transparent 75%);
-  animation:matte-drift-a 9s ease-in-out infinite alternate;
+.fog-plane-a{
+  opacity:.9;
+  background-image:
+    radial-gradient(ellipse 40% 18% at 18% 42%,rgba(195,66,18,.22) 0%,rgba(121,37,12,.12) 34%,rgba(52,19,10,.045) 62%,transparent 79%),
+    radial-gradient(ellipse 34% 27% at 53% 28%,rgba(151,47,14,.14) 0%,rgba(91,28,11,.07) 43%,transparent 76%),
+    radial-gradient(ellipse 43% 20% at 78% 64%,rgba(176,57,16,.17) 0%,rgba(99,31,12,.08) 42%,transparent 78%);
+  animation:fog-float-a 24s cubic-bezier(.45,.05,.55,.95) infinite alternate;
 }
-.motion-blob-b{
-  width:min(61vw,930px);height:min(64vw,960px);right:-9vw;top:12vh;
-  background:radial-gradient(ellipse at 48% 46%,rgba(183,67,20,.3) 0%,rgba(120,40,15,.2) 36%,rgba(67,23,12,.1) 61%,transparent 76%);
-  animation:matte-drift-b 11s ease-in-out infinite alternate;
+.fog-plane-b{
+  opacity:.72;
+  background-image:
+    radial-gradient(ellipse 47% 16% at 28% 69%,rgba(207,71,18,.17) 0%,rgba(116,36,12,.085) 38%,transparent 77%),
+    radial-gradient(ellipse 28% 38% at 70% 30%,rgba(135,40,13,.14) 0%,rgba(74,25,11,.065) 44%,transparent 78%),
+    radial-gradient(ellipse 36% 19% at 88% 82%,rgba(193,61,16,.12) 0%,rgba(90,29,12,.055) 46%,transparent 80%);
+  animation:fog-float-b 31s cubic-bezier(.37,0,.63,1) infinite alternate;
 }
-.motion-blob-c{
-  width:min(74vw,1120px);height:min(43vw,650px);left:20vw;bottom:-20vh;
-  background:radial-gradient(ellipse at 50% 54%,rgba(135,46,17,.3) 0%,rgba(93,30,13,.18) 39%,rgba(60,22,12,.08) 63%,transparent 78%);
-  animation:matte-drift-c 8s ease-in-out infinite alternate;
+.fog-plane-c{
+  opacity:.55;
+  background-image:
+    radial-gradient(ellipse 54% 12% at 45% 48%,rgba(222,78,20,.14) 0%,rgba(126,39,12,.07) 40%,transparent 78%),
+    radial-gradient(ellipse 22% 43% at 62% 55%,rgba(151,45,14,.1) 0%,rgba(78,25,11,.045) 48%,transparent 79%);
+  animation:fog-pulse 18s ease-in-out infinite;
 }
-.motion-blob-d{
-  width:42vw;height:42vw;min-width:420px;min-height:420px;left:34vw;top:22vh;
-  background:radial-gradient(circle,rgba(215,82,25,.14) 0%,rgba(112,36,14,.09) 42%,transparent 72%);
-  filter:blur(105px);animation:matte-breathe 7s ease-in-out infinite;
+.fog-vignette{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(7,7,6,.38),transparent 24%,transparent 78%,rgba(7,7,6,.32)),
+    radial-gradient(ellipse at center,transparent 25%,rgba(7,7,6,.14) 72%,rgba(7,7,6,.4) 100%);
 }
-@keyframes matte-drift-a{
-  0%{transform:translate3d(-7vw,-5vh,0) scale(.88) rotate(-8deg)}
-  48%{transform:translate3d(16vw,10vh,0) scale(1.13) rotate(9deg)}
-  100%{transform:translate3d(7vw,25vh,0) scale(.96) rotate(18deg)}
+@keyframes fog-float-a{
+  0%{transform:translate3d(-5%,-2%,0) rotate(-2deg) scale(1.02)}
+  45%{transform:translate3d(4%,3%,0) rotate(1deg) scale(1.07)}
+  100%{transform:translate3d(8%,-4%,0) rotate(3deg) scale(1.03)}
 }
-@keyframes matte-drift-b{
-  0%{transform:translate3d(9vw,-8vh,0) scale(.92) rotate(7deg)}
-  52%{transform:translate3d(-16vw,11vh,0) scale(1.12) rotate(-10deg)}
-  100%{transform:translate3d(-5vw,-18vh,0) scale(.98) rotate(-18deg)}
+@keyframes fog-float-b{
+  0%{transform:translate3d(7%,4%,0) rotate(2deg) scale(1.04)}
+  52%{transform:translate3d(-3%,-3%,0) rotate(-1deg) scale(1.09)}
+  100%{transform:translate3d(-8%,5%,0) rotate(-3deg) scale(1.02)}
 }
-@keyframes matte-drift-c{
-  0%{transform:translate3d(-14vw,9vh,0) scale(.9)}
-  50%{transform:translate3d(12vw,-18vh,0) scale(1.16)}
-  100%{transform:translate3d(24vw,2vh,0) scale(.98)}
-}
-@keyframes matte-breathe{
-  0%,100%{transform:translate3d(-10vw,-5vh,0) scale(.72);opacity:.42}
-  50%{transform:translate3d(12vw,12vh,0) scale(1.32);opacity:.9}
+@keyframes fog-pulse{
+  0%,100%{transform:translate3d(-2%,1%,0) scale(.98);opacity:.38}
+  50%{transform:translate3d(4%,-2%,0) scale(1.1);opacity:.68}
 }
 @media(max-width:720px){
-  .motion-field{inset:-12vh -38vw}
-  .motion-blob{filter:blur(58px)}
-  .motion-blob-a{width:115vw;height:100vw}
-  .motion-blob-b{width:105vw;height:120vw}
-  .motion-blob-c{width:130vw;height:82vw}
+  .fog-plane{inset:-42% -70%}
+  .motion-field{background:radial-gradient(ellipse 95% 56% at 50% 38%,rgba(80,25,10,.06),transparent 72%),#070706}
 }
 
 </style>
@@ -503,12 +510,12 @@ body{background:#070706}
 <div class="grain" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar" id="scroll-progress-bar"></span></div>
 
-<!-- Animated matte background -->
+<!-- High-resolution animated fog -->
 <div class="motion-field" id="motion-field" aria-hidden="true">
-  <span class="motion-blob motion-blob-a"></span>
-  <span class="motion-blob motion-blob-b"></span>
-  <span class="motion-blob motion-blob-c"></span>
-  <span class="motion-blob motion-blob-d"></span>
+  <span class="fog-plane fog-plane-a"></span>
+  <span class="fog-plane fog-plane-b"></span>
+  <span class="fog-plane fog-plane-c"></span>
+  <span class="fog-vignette"></span>
 </div>
 
 <!-- Custom cursor -->
@@ -894,18 +901,16 @@ body{background:#070706}
 (function(){
   const field=document.getElementById('motion-field');
   if(!field)return;
-  let x=0,y=0,targetX=0,targetY=0,scrollTarget=0;
+  let x=0,y=0,targetX=0,targetY=0;
   const setTarget=(clientX,clientY)=>{
-    targetX=((clientX/window.innerWidth)-.5)*150;
-    targetY=((clientY/window.innerHeight)-.5)*110;
+    targetX=((clientX/window.innerWidth)-.5)*64;
+    targetY=((clientY/window.innerHeight)-.5)*44;
   };
   window.addEventListener('pointermove',event=>setTarget(event.clientX,event.clientY),{passive:true});
-  window.addEventListener('mousemove',event=>setTarget(event.clientX,event.clientY),{passive:true});
-  window.addEventListener('scroll',()=>{scrollTarget=Math.min(window.scrollY*.025,70)},{passive:true});
   document.documentElement.addEventListener('mouseleave',()=>{targetX=0;targetY=0});
   function followPointer(){
-    x+=(targetX-x)*.085;
-    y+=(targetY+scrollTarget-y)*.085;
+    x+=(targetX-x)*.045;
+    y+=(targetY-y)*.045;
     field.style.setProperty('--follow-x',x.toFixed(2)+'px');
     field.style.setProperty('--follow-y',y.toFixed(2)+'px');
     requestAnimationFrame(followPointer);
