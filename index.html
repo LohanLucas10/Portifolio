@@ -272,6 +272,150 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
   #canvas-3d,.grain{display:none}
 }
 </style>
+
+<style id="editorial-refresh">
+/* Editorial refresh — inspired by information-rich, minimal creative portfolios */
+:root{--rail-width:250px;--page-line:rgba(232,236,242,.18)}
+body{
+  background:
+    radial-gradient(ellipse at 72% 8%,rgba(242,100,25,.055),transparent 34%),
+    radial-gradient(ellipse at 44% 52%,rgba(77,159,255,.025),transparent 42%),
+    var(--bg);
+}
+body::before{content:'';position:fixed;inset:18px;border:1px solid var(--page-line);pointer-events:none;z-index:140}
+.grain{opacity:.055}
+#canvas-3d{opacity:.72}
+.scroll-progress{top:0;height:1px}
+.scroll-progress-bar{background:var(--accent)}
+
+.hero-badge{padding:0;border:0;background:transparent;border-radius:0}
+.hero-badge-text{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase}
+.hero-headline,.section-heading,.case-title,.contact-heading{font-weight:400}
+.hero-headline{letter-spacing:-.055em;line-height:.92}
+.hero-headline em,.section-heading em,.contact-heading em{font-family:var(--ff-display);font-weight:400;font-style:normal}
+.hero-headline em{color:var(--text-secondary)}
+.hero-body{font-size:1rem;line-height:1.8}
+.btn{border-radius:0;padding:.62rem 0;background:transparent!important;border:0;border-bottom:1px solid var(--border-high);box-shadow:none!important;color:var(--text);font-weight:600}
+.btn:hover{transform:none!important;color:var(--accent);border-color:var(--accent)}
+.btn-primary{color:var(--accent)}
+.btn-primary::before{display:none}
+
+.section-label{font-size:.6rem;letter-spacing:.18em}
+.section-heading{letter-spacing:-.05em;line-height:.98}
+.marquee-section{background:transparent;border-color:var(--border)}
+.marquee-item{font-weight:500;letter-spacing:.02em}
+
+.about-quote{font-family:var(--ff-display);font-style:normal;font-size:clamp(1.35rem,2vw,2rem);font-weight:400;letter-spacing:-.03em;line-height:1.35}
+.about-stats{border-radius:0;background:transparent;border-width:1px 0}
+.stat-card{background:transparent;text-align:left;padding:1.35rem .6rem}
+.stat-number{font-size:2.5rem;font-weight:400}
+.timeline-item::before{background:var(--border-mid)}
+.timeline-title{font-weight:600}
+
+#abordagem{background:rgba(255,255,255,.008)}
+.skills-grid{border-radius:0;background:transparent;border-width:1px 0}
+.skill-card{background:transparent;padding:2rem 1.35rem;border-right:1px solid var(--border)}
+.skill-card:last-child{border-right:0}
+.skill-card:hover{background:rgba(255,255,255,.018)}
+.skill-icon{width:28px;height:28px;border:0;border-radius:0;background:transparent;margin-bottom:2rem;justify-content:flex-start}
+.skill-name{font-size:1.05rem;font-weight:600}
+.skill-tags{gap:.8rem}
+.skill-tag{padding:0;border:0;background:transparent;border-radius:0}
+.credentials{border-radius:0;border-width:1px 0;background:transparent}
+.credential{padding:1.65rem 1.3rem}
+.credential:hover{background:rgba(255,255,255,.014);transform:none}
+
+.projects-header{margin-bottom:5rem}
+.projects-intro{font-size:.95rem}
+.case-studies{gap:0;border-top:1px solid var(--border-mid)}
+.case-study{
+  border:0;border-bottom:1px solid var(--border-mid);border-radius:0;
+  background:transparent;padding:clamp(3rem,6vw,6rem) 0;
+  box-shadow:none
+}
+.case-study::before{width:1px}
+.case-study:hover{transform:none;border-color:var(--border-mid);box-shadow:none}
+.case-study--featured{grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr)}
+.case-eyebrow{margin-bottom:2rem}
+.case-number{font-size:.58rem}
+.case-title{font-size:clamp(3rem,6.2vw,7rem);letter-spacing:-.065em;line-height:.86;margin-bottom:1.6rem}
+.case-summary{font-size:1rem;line-height:1.75;max-width:58ch}
+.case-points{border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0;background:transparent;margin:2.5rem 0}
+.case-point{background:transparent;padding:1.35rem 1.2rem;border-right:1px solid var(--border)}
+.case-point:last-child{border-right:0}
+.case-label{font-size:.55rem}
+.case-copy{font-size:.75rem}
+.case-visual{border-radius:0;border-width:1px 0;background:radial-gradient(circle at 50% 50%,rgba(242,100,25,.10),transparent 60%)}
+.project-tech{padding:0;border:0;background:transparent}
+.project-tech:not(:last-child)::after{content:' /';color:var(--text-tertiary)}
+.project-link{border:0;border-bottom:1px solid var(--border-high);border-radius:0;padding:8px 0}
+.project-link:hover{background:transparent}
+
+#contato{padding-bottom:8rem}
+.contact-inner{border-radius:0;border-width:1px 0;background:transparent}
+.contact-heading{letter-spacing:-.055em;line-height:.95}
+footer{border-top-color:var(--border-mid)}
+
+@media(min-width:960px){
+  html{scroll-padding-top:0}
+  nav{
+    inset:18px auto 18px 18px;width:var(--rail-width);height:auto;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+    padding:2.4rem 2rem;background:rgba(6,8,11,.28);border:0;border-right:1px solid var(--page-line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:visible
+  }
+  nav.scrolled{background:rgba(6,8,11,.7);border-color:var(--page-line)}
+  .nav-logo{display:block;font-size:1.8rem;font-weight:400;letter-spacing:-.055em;line-height:1.05;margin-bottom:4rem}
+  .nav-logo::after{content:'Developer & Founder';display:block;font-family:var(--ff-mono);font-size:.57rem;font-weight:400;letter-spacing:.08em;color:var(--text-secondary);margin-top:.65rem;text-transform:uppercase}
+  .nav-logo-mark{display:none}
+  .nav-right{width:100%;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .nav-links{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;width:100%}
+  .nav-links a{font-family:var(--ff-display);font-size:.8rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-secondary)}
+  .nav-links a::before{content:'○';display:inline-block;width:18px;color:var(--text-tertiary);font-size:.58rem;vertical-align:2px}
+  .nav-links a.active::before,.nav-links a:hover::before{content:'●';color:var(--accent)}
+  .nav-links a::after{display:none}
+  .nav-cta{margin-top:auto;padding:.55rem 0;border:0;border-bottom:1px solid var(--border-high);border-radius:0;background:transparent;color:var(--text);font-size:.7rem}
+  .nav-cta::before{content:'Disponível para estágio';display:block;font-family:var(--ff-mono);font-size:.52rem;font-weight:400;letter-spacing:.06em;color:var(--green);margin-bottom:.55rem;text-transform:uppercase}
+  #hero,.section,footer{width:auto;max-width:none;margin-left:var(--rail-width);margin-right:0}
+  .marquee-section{margin-left:var(--rail-width)}
+  #hero{grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);padding-left:clamp(3rem,6vw,7rem);padding-right:clamp(3rem,6vw,7rem);gap:clamp(3rem,6vw,7rem)}
+  .hero-headline{font-size:clamp(4.2rem,6.4vw,7.1rem)}
+  .hero-photo-container{width:min(390px,31vw);border-radius:0;aspect-ratio:4/5}
+  .hero-photo-border{border-radius:0}
+  .hero-photo-wrap{align-self:stretch}
+  .hero-scroll-indicator{left:auto;right:2rem;transform:none}
+  .section{padding-left:clamp(3rem,6vw,7rem);padding-right:clamp(3rem,6vw,7rem)}
+  #abordagem .inner{max-width:none;padding-left:clamp(3rem,6vw,7rem);padding-right:clamp(3rem,6vw,7rem)}
+  .section-heading{font-size:clamp(3.1rem,5vw,6rem)}
+  #sobre .about-grid{grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:clamp(4rem,7vw,8rem)}
+  .projects-header{display:grid;grid-template-columns:1.2fr .8fr}
+  .contact-heading{font-size:clamp(3.5rem,5.5vw,6.4rem)}
+  footer{padding-left:clamp(3rem,6vw,7rem);padding-right:clamp(3rem,6vw,7rem)}
+}
+@media(max-width:959px){
+  body::before{inset:8px}
+  nav{padding-left:1.4rem;padding-right:1.4rem}
+  .hero-headline{font-size:clamp(3rem,13vw,5rem)}
+  .section-heading{font-size:clamp(2.7rem,10vw,4.5rem)}
+  .case-title{font-size:clamp(2.8rem,14vw,5.2rem)}
+  .case-study--featured{grid-template-columns:1fr}
+  .case-visual{min-height:220px;margin-top:1rem}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .skill-card:nth-child(2){border-right:0}
+  .skill-card{border-bottom:1px solid var(--border)}
+}
+@media(max-width:620px){
+  .case-points{grid-template-columns:1fr}
+  .case-point{border-right:0;border-bottom:1px solid var(--border)}
+  .case-point:last-child{border-bottom:0}
+  .skills-grid{grid-template-columns:1fr}
+  .skill-card{border-right:0}
+  .credentials-grid{grid-template-columns:1fr}
+  .credential{border-right:0;border-bottom:1px solid var(--border)}
+  .credential:last-child{border-bottom:0}
+}
+</style>
+
 </head>
 <body>
 
