@@ -4,13 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lohan Borges, desenvolvedor no Rio de Janeiro</title>
-<meta name="description" content="Sou o Lohan, estudo Engenharia de Software na FIAP, trabalho com suporte técnico e deixei os meus projetos funcionando aqui para você testar">
+<meta name="description" content="Estudo Engenharia de Software na FIAP, trabalho com suporte técnico e procuro estágio ou vaga júnior em backend. Os meus projetos funcionam aqui na página">
 <meta name="theme-color" content="#0b0516">
 <meta property="og:title" content="Lohan Borges">
 <meta property="og:description" content="Minha história e os meus projetos, que dá para testar na própria página">
 <meta property="og:image" content="https://lohanlucas10.github.io/Portifolio/img/compartilhar.jpg">
 <meta property="og:url" content="https://lohanlucas10.github.io/Portifolio/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://lohanlucas10.github.io/Portifolio/">
+<link rel="alternate" hreflang="pt-BR" href="https://lohanlucas10.github.io/Portifolio/">
+<link rel="alternate" hreflang="en" href="https://lohanlucas10.github.io/Portifolio/en.html">
+<link rel="alternate" hreflang="ja" href="https://lohanlucas10.github.io/Portifolio/ja.html">
+<link rel="alternate" hreflang="x-default" href="https://lohanlucas10.github.io/Portifolio/en.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 0H32V26L26 32H0V6Z' fill='%23260f52'/%3E%3Cpath d='M9 7h4v14h9v4H9Z' fill='%23d9c2ff'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/chakra-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,6 +47,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .barra nav{display:flex}
 .barra nav a{text-decoration:none;font-size:16px;padding:12px;color:var(--fraco);transition:color .2s}
 .barra nav a:hover{color:var(--texto)}
+.linguas{display:flex}
+.linguas a{text-decoration:none;font-size:16px;padding:12px 9px;color:var(--fraco);white-space:nowrap}
+.linguas a:hover{color:var(--texto)}
 .pausa{width:44px;height:44px;display:grid;place-items:center;color:var(--fraco)}
 .pausa:hover{color:var(--texto)}
 .pausa svg{width:18px;height:18px}
@@ -197,7 +206,8 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
  .degelo .capa img{aspect-ratio:1/1}
  .degelo .capa img{object-position:64% 50%}
 }
-@media (max-width:600px){h1{font-size:clamp(58px,20vw,120px);line-height:.88}h1 .mb{display:block;width:max-content}.abre{min-height:max(100svh,700px)}.abre .cena picture,.abre canvas{transform:translateY(13%)}}
+@media (max-width:600px){.barra nav .cont{display:none}h1{font-size:clamp(58px,20vw,120px);line-height:.88}h1 .mb{display:block;width:max-content}.abre{min-height:max(100svh,700px)}.abre .cena picture,.abre canvas{transform:translateY(13%)}}
+@media (max-width:374px){.barra nav{display:none}}
 @media (max-width:359px){.barra{gap:0}.barra .eu{font-size:17px}.barra nav a{padding:12px 6px;font-size:15px}.pausa{width:36px}.abre .cena picture,.abre canvas{transform:translateY(22%)}}
 @media (max-height:520px) and (orientation:landscape){.abre{min-height:640px}.abre .fala{padding-top:78px}.abre .cena picture,.abre canvas{transform:translateY(20%)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
@@ -207,7 +217,8 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
 <a class="pula" href="#projetos">Ir para os projetos</a>
 <header class="barra">
   <a class="eu" href="#inicio">Lohan Borges</a>
-  <nav aria-label="Seções"><a class="hist" href="#historia">História</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
+  <nav aria-label="Seções"><a class="hist" href="#historia">História</a><a class="pro" href="#projetos">Projetos</a><a class="cont" href="#contato">Contato</a></nav>
+  <div class="linguas"><a href="en.html" lang="en" hreflang="en" aria-label="English">EN</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a></div>
   <button class="pausa" type="button" aria-pressed="false" aria-label="Pausar as animações" title="Pausar as animações"><svg class="para" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="vai" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 1.500l12 7.500-12 7.500z"/></svg></button>
 </header>
 <main>
@@ -215,8 +226,8 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
   <div class="cena" aria-hidden="true"><picture><source media="(max-width:860px) and (orientation:portrait)" srcset="img/rio-celular.webp"><img src="img/rio.webp" alt="" width="2200" height="1375" fetchpriority="high"></picture><canvas></canvas></div>
   <div class="fala">
     <h1 aria-label="Lohan Borges"><span aria-hidden="true"><span class="mb" data-t="Lohan">Lohan</span> <span class="mb" data-t="Borges">Borges</span></span></h1>
-    <p>Estudo Engenharia de Software, trabalho com suporte técnico e, no tempo que sobra, fico inventando os meus próprios produtos, que dá para testar aqui embaixo</p>
-    <div class="acoes"><a class="botao" href="#projetos">Ver os projetos</a><a class="link" href="#contato">Falar comigo</a></div>
+    <p>Estudo Engenharia de Software na FIAP, trabalho com suporte técnico e procuro um estágio ou uma vaga júnior em backend. O que eu construí até agora dá para testar aqui embaixo</p>
+    <div class="acoes"><a class="botao" href="#projetos">Ver os projetos</a><a class="link" href="Lohan-Borges-curriculo.pdf">Currículo em PDF</a></div>
   </div>
 </section>
 
@@ -236,7 +247,7 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
   <p>Eu ia escrever um texto explicando cada projeto, mas achei melhor deixar um pedaço de cada um funcionando aqui, então clica, segura e arrasta à vontade</p>
 </section>
 
-<article class="proj kron" data-cor="#1e0b38" style="--cor:var(--laranja)">
+<article class="proj kron" id="kron" data-cor="#1e0b38" style="--cor:var(--laranja)">
   <h3><span class="mb v" data-t="KRON AI">KRON AI</span></h3>
   <div class="palco vem">
     <div class="leitor">
@@ -251,17 +262,17 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
   </div>
   <div class="lado2 texto"><p class="dica">Arrasta o leitor pela prateleira, os lotes são só de demonstração</p>
     <div><p>Em farmácia de bairro acontece muito de o remédio ir ficando no fundo da prateleira até vencer, e o dono só percebe quando o dinheiro já foi. A KRON AI avisa com 90, 60 e 30 dias de antecedência e sugere o que fazer com cada lote antes de chegar nesse ponto</p>
-    <p>Sou fundador e escrevo o código, em Python, React e PostgreSQL. O sistema está pronto, mas ainda não temos nenhuma farmácia usando, e conseguir a primeira é o que a gente está correndo atrás agora, um trabalho bem diferente de programar</p>
+    <p>Sou fundador e escrevo o código, em Python, React e PostgreSQL. O sistema está pronto, mas ainda não temos nenhuma farmácia usando, e conseguir a primeira é o que a gente está correndo atrás agora, um trabalho bem diferente de programar. O código é fechado, mas se quiser saber como foi feito é só me perguntar</p>
     <div class="acoes"><a class="botao" href="https://landing-page-kron.onrender.com">Conhecer a KRON AI</a></div></div></div>
 </article>
 
-<article class="degelo" data-cor="#0d0620" style="--cor:#ff4a4a">
+<article class="degelo" id="degelo" data-cor="#0d0620" style="--cor:#ff4a4a">
   <a class="capa" href="https://degelo-jogo.pages.dev" aria-label="Jogar Degelo no navegador"><img src="img/degelo.webp" data-parado="img/degelo-parado.webp" alt="Capa do jogo Degelo, com um homem de casaco e capuz na frente e outro de cabeça baixa atrás" width="1000" height="470" loading="lazy"></a>
   <div class="texto"><h3><span class="mb v" data-t="Degelo">Degelo</span></h3>
   <div class="lado2" style="margin-top:24px"><p class="dica">Abre no navegador do celular sem instalar nada, e de fone fica bem pior (no bom sentido)</p><div><p style="margin-top:0">Jogo de terror que eu dirijo e programo, com cara de fita VHS que alguém achou no fundo do armário. O primeiro capítulo se passa numa estação de pesquisa no Canadá e o segundo num prédio de Copacabana, que é bem mais perto de casa</p><p style="margin-top:20px">Eu queria que rodasse num iPhone 11 e essa teimosia deu mais trabalho que o jogo em si, porque tive que comprimir textura no formato que o chip do celular lê direto e parar de desenhar tudo que a câmera não vê. É JavaScript com Three.js</p><div class="acoes"><a class="botao" href="https://degelo-jogo.pages.dev">Jogar agora</a></div></div></div></div>
 </article>
 
-<article class="proj" data-cor="#2a0b40" style="--cor:var(--rosa)">
+<article class="proj" id="guardaela" data-cor="#2a0b40" style="--cor:var(--rosa)">
   <div class="palco socorro vem"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><button class="sos" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg>Segure para pedir ajuda</button></div>
   <div class="texto"><h3><span class="mb v" data-t="GuardaEla">GuardaEla</span></h3>
     <p>Comecei esse app pensando em mulher voltando sozinha para casa, naquela hora em que ela sente que tem alguma coisa errada e não dá tempo de abrir conversa nenhuma. Ela segura o botão por dois segundos e até cinco pessoas de confiança recebem um link para acompanhar a localização</p>
@@ -270,7 +281,7 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
     <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/GuardaEla">Ver o código</a></div></div>
 </article>
 
-<article class="proj kron vigil" data-cor="#100c36" style="--cor:var(--agua)">
+<article class="proj kron vigil" id="vigileye" data-cor="#100c36" style="--cor:var(--agua)">
   <h3><span class="mb v" data-t="VigilEye">VigilEye</span></h3>
   <div class="palco vigia vem">
     <div class="tela"><canvas width="900" height="760" role="img" aria-label="Motorista visto pela câmera do painel, com pontos marcando olhos, nariz e boca"></canvas><b class="soa" aria-hidden="true">Acorda</b></div>
@@ -283,11 +294,11 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
     </div>
   </div>
   <div class="lado2 texto"><p class="dica usei">Python, MediaPipe e OpenCV</p>
-    <div><p>A câmera fica olhando para o motorista e tenta perceber o sono antes dele. Achar o olho até que foi tranquilo, o que deu trabalho mesmo foi fazer o alarme não tocar a cada piscada, por isso ele mede quanto tempo o olho ficou fechado, vê se veio bocejo junto e se a cabeça está caindo, e aí o índice vai subindo</p>
+    <div><p>A câmera fica olhando para o motorista e tenta perceber o sono antes dele. Achar o olho até que foi tranquilo, o que deu trabalho mesmo foi fazer o alarme não tocar a cada piscada, por isso ele aprende o tamanho do seu olho, mede quanto tempo ficou fechado, vê se veio bocejo junto e se a cabeça está caindo, e aí o índice vai subindo</p>
     <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/OLHO-DE-GUIA">Ver o código</a></div></div></div>
 </article>
 
-<article class="proj kron pit" data-cor="#1f0c34" style="--cor:var(--ambar)">
+<article class="proj kron pit" id="pitwall" data-cor="#1f0c34" style="--cor:var(--ambar)">
   <h3><span class="mb v" data-t="PitWall">PitWall</span></h3>
   <div class="palco vem">
     <div class="circuito" tabindex="0" role="group" aria-label="Corrida em 3D. Use as setas para girar a câmera"><p class="espera dica">Montando a pista</p></div>
@@ -299,22 +310,22 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
     </div>
   </div>
   <div class="lado2 texto"><p class="dica recado" role="status">O seu é o carro amarelo, com a seta em cima. Arrasta a pista para girar</p>
-    <div><p>O original é uma corrida de 30 voltas que eu escrevi em C e que roda inteira no terminal, só com texto, com oito pilotos gastando pneu e combustível. Aqui eu quis ver como ela ficaria se alguém pudesse sentar do lado e mandar na estratégia</p>
+    <div><p>O original é uma corrida de 30 voltas que eu escrevi em C e que roda inteira no terminal, só com texto, com oito pilotos gastando pneu e combustível, e com testes que conferem se ela sempre chega ao fim. Aqui eu quis ver como ela ficaria se alguém pudesse sentar do lado e mandar na estratégia</p>
     <p>Pneu macio anda mais e acaba logo, o duro é o contrário, e parar no box custa uns bons segundos, então não tem resposta certa, eu mesmo ainda perco bastante</p>
     <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1">Ver o código em C</a></div></div></div>
 </article>
 
 <section class="sei" data-cor="#12072a">
   <h2 style="font-size:clamp(34px,4.6vw,60px)">Com o que eu trabalho</h2>
-  <div><p>Python e Java são as linguagens em que eu me sinto em casa. Na web vou de JavaScript, TypeScript e React, com FastAPI no servidor e PostgreSQL guardando tudo, e ainda teve o C, que eu usei num projeto inteiro só para entender melhor o que acontece por baixo</p>
+  <div><p>Python e Java são as linguagens em que eu me sinto em casa. O Java veio para a prática num sistema de biblioteca com Spring Boot, React e PostgreSQL, trabalho em grupo da FIAP em que eu fui o líder técnico de cinco colegas. Nos meus projetos vou mais de Python com FastAPI, TypeScript na tela, e ainda teve o C, que eu usei num projeto inteiro só para entender melhor o que acontece por baixo</p>
   <p>Por fora da faculdade fiz o CS50 de Harvard, 80 horas de Python na FIAP e um curso de back-end com Java na Alura</p></div>
 </section>
 
 <section class="contato" id="contato" data-cor="#1d0b42">
   <h2><span class="mb v" data-t="Procuro minha próxima equipe">Procuro minha próxima equipe</span></h2>
-  <p>Estou atrás de um estágio ou de uma vaga júnior em desenvolvimento, de preferência em backend, mas também me viro bem do lado da tela. Se você desceu até aqui, já me conhece melhor do que pelo meu currículo, então me escreve</p>
+  <p>Estou atrás de um estágio ou de uma vaga júnior em desenvolvimento, de preferência em backend, mas também me viro bem do lado da tela. Se você desceu até aqui, já me conhece melhor do que pelo currículo, então me escreve</p>
   <a class="correio" href="mailto:lohanborges80@gmail.com">lohanborges80@gmail.com</a>
-  <div class="acoes"><button class="botao copia" type="button">Copiar o e-mail</button><a class="link" href="https://linkedin.com/in/lohan-lucas-a60a152a9">LinkedIn</a><a class="link" href="https://github.com/LohanLucas10">GitHub</a></div>
+  <div class="acoes"><button class="botao copia" type="button">Copiar o e-mail</button><a class="link" href="Lohan-Borges-curriculo.pdf">Currículo</a><a class="link" href="https://linkedin.com/in/lohan-lucas-a60a152a9">LinkedIn</a><a class="link" href="https://github.com/LohanLucas10">GitHub</a></div>
 </section>
 </main>
 <footer>Lohan Lucas Borges de Souza, Rio de Janeiro</footer>

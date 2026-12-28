@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lohan Borges, software developer in Rio de Janeiro</title>
+<meta name="description" content="Software Engineering student at FIAP working in IT support, looking for an internship or junior backend role. My projects run right here on the page">
+<meta name="theme-color" content="#0b0516">
+<meta property="og:title" content="Lohan Borges">
+<meta property="og:description" content="My story and my projects, which you can try right on the page">
+<meta property="og:image" content="https://lohanlucas10.github.io/Portifolio/img/compartilhar.jpg">
+<meta property="og:url" content="https://lohanlucas10.github.io/Portifolio/en.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://lohanlucas10.github.io/Portifolio/en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://lohanlucas10.github.io/Portifolio/">
+<link rel="alternate" hreflang="en" href="https://lohanlucas10.github.io/Portifolio/en.html">
+<link rel="alternate" hreflang="ja" href="https://lohanlucas10.github.io/Portifolio/ja.html">
+<link rel="alternate" hreflang="x-default" href="https://lohanlucas10.github.io/Portifolio/en.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 0H32V26L26 32H0V6Z' fill='%23260f52'/%3E%3Cpath d='M9 7h4v14h9v4H9Z' fill='%23d9c2ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/chakra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Chakra;src:url(fontes/chakra-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Chakra;src:url(fontes/chakra-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Onest;src:url(fontes/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--noite:#0b0516;--roxo:#1a0b38;--linha:#3b2168;--texto:#f3edff;--fraco:#b9a8d8;--lilas:#c9a8ff;--laranja:#ff7a2e;--rosa:#ff4f86;--agua:#2be3d2;--ambar:#ffc24d;--lado:clamp(20px,5vw,80px);--topo:68px;--c:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 12px);-webkit-text-size-adjust:100%}
+body{background:var(--noite);color:var(--texto);font:400 18px/1.62 Onest,system-ui,sans-serif;transition:background-color 1s ease;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Chakra,Onest,sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(38px,6.4vw,84px)}
+h3{font-size:clamp(34px,4.6vw,60px)}
+p{max-width:58ch;text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--lilas);outline-offset:4px}
+.pula{position:absolute;left:12px;top:-80px;z-index:50;background:var(--lilas);color:var(--noite);padding:12px 18px}
+.pula:focus{top:12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* topo */
+.barra{position:fixed;inset:0 0 auto;z-index:20;height:var(--topo);padding:0 max(var(--lado),env(safe-area-inset-right)) 0 max(var(--lado),env(safe-area-inset-left));display:flex;align-items:center;gap:8px;transition:background-color .4s}
+.barra.cheia{background:color-mix(in srgb,var(--noite) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.barra .eu{font:700 19px Chakra,sans-serif;text-decoration:none;margin-right:auto;padding:10px 0;white-space:nowrap}
+.barra nav{display:flex}
+.barra nav a{text-decoration:none;font-size:16px;padding:12px;color:var(--fraco);transition:color .2s}
+.barra nav a:hover{color:var(--texto)}
+.linguas{display:flex}
+.linguas a{text-decoration:none;font-size:16px;padding:12px 9px;color:var(--fraco);white-space:nowrap}
+.linguas a:hover{color:var(--texto)}
+.pausa{width:44px;height:44px;display:grid;place-items:center;color:var(--fraco)}
+.pausa:hover{color:var(--texto)}
+.pausa svg{width:18px;height:18px}
+.pausa .vai,.parado .pausa .para{display:none}
+.parado .pausa .vai{display:block}
+/* botões */
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font:700 18px Chakra,sans-serif;text-decoration:none;background:var(--cor,var(--lilas));color:#12071f;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .25s}
+.botao:hover{filter:brightness(1.14);transform:translateX(4px)}
+.botao:active{transform:translateX(4px) scale(.98)}
+.botao:focus-visible{outline-offset:-5px;outline-color:#12071f}
+.link{font-weight:600;text-underline-offset:5px;text-decoration-color:var(--cor,var(--lilas));text-decoration-thickness:2px;padding:12px 0;display:inline-block}
+.link:hover{color:var(--cor,var(--lilas))}
+.acoes{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:30px}
+/* abertura */
+.abre{position:relative;min-height:100svh;display:flex;align-items:flex-start;isolation:isolate;overflow:hidden}
+.abre .cena{position:absolute;inset:0;z-index:-1;background:#090313}
+.abre .cena picture,.abre canvas{transform:translateY(13%)}
+.abre picture{position:absolute;inset:0;display:block}
+.abre .cena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.abre canvas{position:absolute;inset:0;width:100%;height:100%}
+.abre .cena::after{content:"";position:absolute;inset:0;background:linear-gradient(#090313 13%,#09031300 34%,#0b051600 80%,var(--noite))}
+.abre .fala{padding:clamp(92px,13svh,150px) var(--lado) 0;width:100%}
+h1{font-size:clamp(60px,11.4vw,214px);line-height:.92;margin-left:-.04em}
+.abre p{margin-top:clamp(18px,2.6svh,30px);text-shadow:0 1px 18px #0b0516;font-size:clamp(18px,1.55vw,23px);line-height:1.5;max-width:46ch;color:#eee5ff}
+/* rastro: cópias da palavra deslocadas no sentido do movimento */
+.mb{position:relative;display:inline-block}
+.mb i{position:absolute;inset:0;font-style:normal;pointer-events:none;opacity:0;will-change:transform,opacity}
+/* história */
+.historia{padding:clamp(90px,14vw,190px) var(--lado);display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:clamp(36px,7vw,120px);align-items:start}
+.retrato{position:sticky;top:calc(var(--topo) + 24px);max-height:calc(100svh - var(--topo) - 48px);aspect-ratio:846/1080;overflow:hidden;clip-path:polygon(34px 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%,0 34px)}
+.retrato img{width:100%;height:112%;object-fit:cover;object-position:62% 40%}
+.conto{display:grid;gap:clamp(44px,8vh,90px)}
+.conto p{font-size:clamp(23px,2.5vw,37px);line-height:1.34;font-weight:500;max-width:25em;letter-spacing:-.01em}
+.conto span{opacity:var(--o,1);transition:opacity .25s linear}
+.parado .conto span{opacity:1}
+/* projetos */
+.titulo{padding:clamp(40px,8vw,110px) var(--lado) clamp(30px,5vw,60px)}
+.titulo p{margin-top:22px;color:var(--fraco);font-size:clamp(18px,1.5vw,21px)}
+.proj{padding:clamp(56px,8vw,120px) var(--lado);display:grid;grid-template-columns:7fr 5fr;gap:clamp(30px,5vw,80px);align-items:center}
+.proj.inv{grid-template-columns:5fr 7fr}
+.proj.inv .texto{order:-1}
+.proj .texto p{margin-top:20px;color:#d9cdf0}
+.proj .usei{font-size:16px;color:var(--fraco)!important}
+.palco{position:relative;background:#0a0414;clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px);overflow:hidden;min-width:0}
+.dica{font-size:16px;color:var(--fraco);max-width:none}
+/* kron */
+.kron{grid-template-columns:1fr}
+.kron .palco{background:#050309}
+.leitor{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr)}
+.estante{position:relative;aspect-ratio:1600/1060;touch-action:pan-y;cursor:ew-resize;--p:0%}
+.estante img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-select:none;user-select:none}
+.estante .lida{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.feixe{position:absolute;top:3%;bottom:3%;left:var(--p);width:4px;margin-left:-2px;background:#ff6a1c;pointer-events:none}
+.feixe::before{content:"";position:absolute;top:0;bottom:0;right:0;width:clamp(30px,calc(var(--v,0)*1px),220px);background:linear-gradient(90deg,#ff5a1000,#ff5a1066)}
+.feixe::after{content:"";position:absolute;left:50%;bottom:4%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#ff6a1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23180800' stroke-width='3'%3E%3Cpath d='M18 15l-7 7 7 7M26 15l7 7-7 7'/%3E%3C/svg%3E")}
+.estante input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
+.estante:has(input:focus-visible){outline:3px solid var(--lilas);outline-offset:-4px}
+.lotes{list-style:none;padding:clamp(20px,2.6vw,38px);display:grid;align-content:center;gap:clamp(14px,1.8vw,26px)}
+.lotes li{display:grid;grid-template-columns:1fr auto;column-gap:14px;padding-left:16px;border-left:4px solid var(--l);opacity:.22;transform:translateX(12px);transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.lotes li.on{opacity:1;transform:none}
+.lotes b{font:700 clamp(18px,1.6vw,23px)/1.25 Chakra,sans-serif}
+.lotes b+b{color:var(--l);text-align:right;white-space:nowrap}
+.lotes small{font-size:15px;color:var(--fraco)}
+.lotes small+small{text-align:right;color:var(--l)}
+.lado2{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,5vw,80px);align-items:start}
+.lado2 p:first-child{margin-top:0!important}
+/* degelo */
+.degelo{position:relative;display:block;padding:0;overflow:hidden}
+.degelo .capa{display:block;position:relative;width:100%;overflow:hidden}
+.degelo .capa img{width:100%;aspect-ratio:1000/470;object-fit:cover;object-position:60% 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.degelo .capa:hover img{transform:scale(1.025)}
+.degelo .capa::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,var(--noite));pointer-events:none}
+.degelo .texto{padding:clamp(24px,4vw,56px) var(--lado) clamp(50px,8vw,110px)}
+/* guardaela */
+.socorro{aspect-ratio:1;max-height:640px;width:100%;display:grid;place-items:center;background:radial-gradient(circle,#3a0f3f,#0f0520 68%)}
+.socorro svg{position:absolute;inset:0;width:100%;height:100%}
+.socorro .fio{stroke:#ff9dbd;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease-out}
+.socorro .gente{fill:#4c2f63;transition:fill .3s .35s}
+.socorro.foi .fio{stroke-dashoffset:0}
+.socorro.foi .gente{fill:#fff}
+.socorro.foi [data-i="1"]{transition-delay:.16s}.socorro.foi [data-i="2"]{transition-delay:.32s}.socorro.foi [data-i="3"]{transition-delay:.48s}.socorro.foi [data-i="4"]{transition-delay:.64s}
+.sos{position:relative;width:clamp(132px,34%,190px);aspect-ratio:1;border-radius:50%;background:var(--rosa);color:#23030f;font:700 clamp(19px,2vw,24px)/1.1 Chakra,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .3s}
+.sos.aperta{transform:scale(.93)}
+.sos svg{inset:-22px;width:calc(100% + 44px);height:calc(100% + 44px);transform:rotate(-90deg);pointer-events:none}
+.sos circle{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--h,0))}
+.recado{min-height:3.3em;margin-top:18px}
+/* vigileye */
+.vigia{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr)}
+.comando{align-content:center}
+.vigia .tela{overflow:hidden;position:relative;aspect-ratio:900/760;background:#0b0620}
+.vigia canvas{position:absolute;inset:0;width:100%;height:100%}
+.soa{position:absolute;inset:auto 0 0;padding:14px;text-align:center;font:700 clamp(26px,3.4vw,46px)/1 Chakra,sans-serif;background:#ff3f6c;color:#23030f;transform:translateY(105%);transition:transform .25s cubic-bezier(.2,.9,.2,1)}
+.vigia.alarme .soa{transform:none}
+.comando{padding:clamp(20px,2.6vw,34px);display:grid;gap:16px}
+.medida{display:flex;justify-content:space-between;align-items:baseline;font:700 clamp(24px,2.4vw,34px)/1.1 Chakra,sans-serif}
+.medida span:last-child{font-variant-numeric:tabular-nums}
+.trilho{height:10px;background:#ffffff1c}
+.trilho i{display:block;height:100%;transform-origin:0 0;transform:scaleX(var(--f,0));background:currentColor}
+.sinal{font-variant-numeric:tabular-nums}
+.tres,.ritmo,.trocas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;min-width:0}
+.tres button,.trocas button,.ritmo span{display:grid;place-items:center;min-height:52px;padding:6px 8px;font:500 17px/1.15 Chakra,sans-serif;text-align:center;background:#ffffff14;transition:background-color .2s,transform .2s}
+.tres button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tres button:hover,.trocas button:hover,.ritmo span:hover{background:#ffffff26}
+.tres button.aperta{background:var(--agua);color:#04201d;transform:scale(.97)}
+.comando .botao{width:100%}
+.comando .botao:hover,.muro .botao:hover{transform:none}
+/* pitwall */
+.circuito{position:relative;aspect-ratio:16/7.4;background:radial-gradient(ellipse at 50% 40%,#35206a,#0b0518 75%);cursor:grab;overflow:hidden}
+.circuito:active{cursor:grabbing}
+.circuito canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.circuito:focus-visible{outline-offset:-5px}
+.espera{position:absolute;inset:0;display:grid;place-items:center}
+.muro{padding:clamp(18px,2.4vw,32px);display:grid;grid-template-columns:1.1fr 1.1fr 1.2fr auto;gap:clamp(16px,2.4vw,36px);align-items:end}
+fieldset{margin:0}
+legend{padding:0;font-size:16px;color:var(--fraco);margin-bottom:8px}
+.ritmo label{position:relative;cursor:pointer}
+.ritmo input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.ritmo input:checked+span{background:var(--ambar);color:#1d1203;font-weight:700}
+.ritmo input:focus-visible+span{outline:3px solid var(--lilas);outline-offset:3px}
+.trocas button{border-bottom:4px solid var(--l)}
+.trocas button[aria-pressed=true]{background:var(--l);color:#14080a}
+.painel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.painel div{font-size:16px;color:var(--fraco);line-height:1.3}
+.painel b{display:block;font:700 clamp(26px,2.5vw,38px)/1.1 Chakra,sans-serif;color:var(--texto);font-variant-numeric:tabular-nums}
+/* fim */
+.sei{padding:clamp(70px,11vw,160px) var(--lado) clamp(30px,5vw,70px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px)}
+.sei p{font-size:clamp(20px,1.9vw,27px);line-height:1.5;max-width:32em}
+.sei p+p{margin-top:24px}
+.contato{padding:clamp(70px,11vw,170px) var(--lado) clamp(60px,8vw,110px)}
+.contato h2{max-width:15ch}
+.contato>p{margin-top:26px;font-size:clamp(19px,1.6vw,23px);color:#d9cdf0;max-width:44ch}
+.correio{display:inline-block;font:700 clamp(21px,4.4vw,58px)/1.2 Chakra,sans-serif;margin-top:38px;padding:8px 0;text-underline-offset:.16em;text-decoration-thickness:.05em;text-decoration-color:var(--lilas);overflow-wrap:anywhere}
+.correio:hover{color:var(--lilas)}
+footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(--fraco);font-size:16px;border-top:1px solid var(--linha)}
+/* entrada das peças */
+.vem{opacity:0;transform:translateY(46px)}
+.vem.on{opacity:1;transform:none;transition:opacity .7s,transform .9s cubic-bezier(.16,.9,.2,1)}
+.parado .vem{opacity:1;transform:none}
+@media (min-width:861px) and (max-width:1180px){.muro{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+ body{font-size:17px}
+ .abre .cena picture,.abre canvas{transform:translateY(17%)}
+ .barra .hist{display:none}
+ .barra nav a{padding:12px 9px}
+ .abre .cena img{object-position:50% 100%}
+ .historia,.sei,.lado2{grid-template-columns:minmax(0,1fr)}
+ .vigia{grid-template-columns:minmax(0,1fr)}
+ .proj,.proj.inv{grid-template-columns:minmax(0,1fr)}
+ .muro{grid-template-columns:minmax(0,1fr);gap:22px}
+ .circuito{aspect-ratio:1/1.02}
+ .proj.inv .texto{order:0}
+ .retrato{position:relative;top:0;width:min(100%,460px);max-height:none;aspect-ratio:1/1.1}
+ .leitor{grid-template-columns:minmax(0,1fr)}
+ .degelo .capa img{aspect-ratio:1/1}
+ .degelo .capa img{object-position:64% 50%}
+}
+@media (max-width:600px){.barra nav .cont{display:none}h1{font-size:clamp(58px,20vw,120px);line-height:.88}h1 .mb{display:block;width:max-content}.abre{min-height:max(100svh,700px)}.abre .cena picture,.abre canvas{transform:translateY(13%)}}
+@media (max-width:374px){.barra nav{display:none}}
+@media (max-width:359px){.barra{gap:0}.barra .eu{font-size:17px}.barra nav a{padding:12px 6px;font-size:15px}.pausa{width:36px}.abre .cena picture,.abre canvas{transform:translateY(22%)}}
+@media (max-height:520px) and (orientation:landscape){.abre{min-height:640px}.abre .fala{padding-top:78px}.abre .cena picture,.abre canvas{transform:translateY(20%)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="pula" href="#projetos">Skip to the projects</a>
+<header class="barra">
+  <a class="eu" href="#inicio">Lohan Borges</a>
+  <nav aria-label="Sections"><a class="hist" href="#historia">Story</a><a class="pro" href="#projetos">Projects</a><a class="cont" href="#contato">Contact</a></nav>
+  <div class="linguas"><a href="./" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a></div>
+  <button class="pausa" type="button" aria-pressed="false" aria-label="Pause the animations" title="Pause the animations"><svg class="para" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="vai" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 1.500l12 7.500-12 7.500z"/></svg></button>
+</header>
+<main>
+<section class="abre" id="inicio" data-cor="#0b0516">
+  <div class="cena" aria-hidden="true"><picture><source media="(max-width:860px) and (orientation:portrait)" srcset="img/rio-celular.webp"><img src="img/rio.webp" alt="" width="2200" height="1375" fetchpriority="high"></picture><canvas></canvas></div>
+  <div class="fala">
+    <h1 aria-label="Lohan Borges"><span aria-hidden="true"><span class="mb" data-t="Lohan">Lohan</span> <span class="mb" data-t="Borges">Borges</span></span></h1>
+    <p>I study Software Engineering at FIAP, work in IT support and I’m looking for an internship or a junior backend role. Everything I’ve built so far is down here for you to try</p>
+    <div class="acoes"><a class="botao" href="#projetos">See the projects</a><a class="link" href="Lohan-Borges-resume.pdf">Resume (PDF)</a></div>
+  </div>
+</section>
+
+<section class="historia" id="historia" data-cor="#12072a" aria-label="My story">
+  <div class="retrato"><img src="img/lohan.webp" alt="Me in a polo shirt, sitting by the sea with boats in the background" width="846" height="1080" loading="lazy"></div>
+  <div class="conto">
+    <p>I was into medicine long before I wrote my first line of code, and looking back I think what got me was the idea of solving somebody’s problem, which I ended up finding in software</p>
+    <p>I started college in August 2025, a month later I already had the idea for KRON AI in my head, and in November I started coding it, learning along the way a good part of what I would need to finish it</p>
+    <p>In February 2026 I got my first job, in technical support at MEDGRUPO, a Brazilian medical education company. Almost nobody shows up saying what the error is, they just say it stopped, and half the job is figuring out what they mean by that</p>
+    <p>That’s where the support simulator came from, which I built for people joining the team, with characters inspired by the way our customers talk, including the ones who are already angry when they get to us</p>
+    <p>Today I study at FIAP and graduate at the end of 2028. After that I want a specialization in cybersecurity and a master’s in biomedical engineering, which is the way I found to get back close to medicine without leaving the computer</p>
+  </div>
+</section>
+
+<section class="titulo" id="projetos" data-cor="#0b0516">
+  <h2><span class="mb v" data-t="Go ahead, touch it">Go ahead, touch it</span></h2>
+  <p>I was going to write a text explaining each project, but I figured it was better to leave a piece of each one working here, so click, hold and drag as much as you like</p>
+</section>
+
+<article class="proj kron" id="kron" data-cor="#1e0b38" style="--cor:var(--laranja)">
+  <h3><span class="mb v" data-t="KRON AI">KRON AI</span></h3>
+  <div class="palco vem">
+    <div class="leitor">
+      <div class="estante"><img src="img/prateleira.webp" alt="Pharmacy shelf with medicine boxes" width="1600" height="1060" loading="lazy"><img class="lida" src="img/prateleira-lida.webp" alt="" width="1600" height="1060" loading="lazy"><div class="feixe"></div><input type="range" min="0" max="100" value="0" aria-label="Move the scanner along the shelf"></div>
+      <ul class="lotes" aria-label="Batches close to expiring found by the scanner">
+        <li data-x="22" style="--l:#ff5f8f"><b>Dipyrone 500mg</b><b>28 days</b><small>Batch B228</small><small>critical</small></li>
+        <li data-x="44" style="--l:#ff7a2e"><b>Amoxicillin 500mg</b><b>52 days</b><small>Batch A901</small><small>warning</small></li>
+        <li data-x="59" style="--l:#ffc24d"><b>Losartan 50mg</b><b>71 days</b><small>Batch C014</small><small>warning</small></li>
+        <li data-x="28" style="--l:#2be3d2"><b>Omeprazole 20mg</b><b>88 days</b><small>Batch D551</small><small>watch</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="lado2 texto"><p class="dica">Drag the scanner along the shelf, the batches are just for show</p>
+    <div><p>In small neighborhood pharmacies medicine often sits at the back of the shelf until it expires, and the owner only notices when the money is already gone. KRON AI warns 90, 60 and 30 days ahead and suggests what to do with each batch before it gets to that point</p>
+    <p>I’m a founder and I write the code, in Python, React and PostgreSQL. The system is ready but no pharmacy is using it yet, and landing the first one is what we’re after right now, which is a very different job from programming. The code is private, but if you want to know how it was built just ask me</p>
+    <div class="acoes"><a class="botao" href="https://landing-page-kron.onrender.com">Visit KRON AI (in Portuguese)</a></div></div></div>
+</article>
+
+<article class="degelo" id="degelo" data-cor="#0d0620" style="--cor:#ff4a4a">
+  <a class="capa" href="https://degelo-jogo.pages.dev" aria-label="Play Degelo in the browser"><img src="img/degelo.webp" data-parado="img/degelo-parado.webp" alt="Cover of the game Degelo, with a hooded man in a coat in front and another with his head down behind" width="1000" height="470" loading="lazy"></a>
+  <div class="texto"><h3><span class="mb v" data-t="Degelo">Degelo</span></h3>
+  <div class="lado2" style="margin-top:24px"><p class="dica">Opens in your phone’s browser with nothing to install, and with headphones it gets much worse (in a good way)</p><div><p style="margin-top:0">A horror game I direct and program, made to look like a VHS tape somebody found at the back of a closet. The first chapter takes place at a research station in Canada and the second in an apartment building in Copacabana, which is a lot closer to home</p><p style="margin-top:20px">I wanted it to run on an iPhone 11, and being stubborn about that took more work than the game itself, because I had to compress textures into the format the phone’s chip reads directly and stop drawing everything the camera can’t see. It’s JavaScript with Three.js, in Portuguese and Chinese for now</p><div class="acoes"><a class="botao" href="https://degelo-jogo.pages.dev">Play now</a></div></div></div></div>
+</article>
+
+<article class="proj" id="guardaela" data-cor="#2a0b40" style="--cor:var(--rosa)">
+  <div class="palco socorro vem"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><button class="sos" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg>Hold to ask for help</button></div>
+  <div class="texto"><h3><span class="mb v" data-t="GuardaEla">GuardaEla</span></h3>
+    <p>I started this app thinking about women walking home alone, at that moment when something feels wrong and there’s no time to open a chat. She holds the button for two seconds and up to five people she trusts get a link to follow her location</p>
+    <p class="recado" role="status">Try holding it, this is only a demo and nothing is sent</p>
+    <p class="usei">React Native, TypeScript and FastAPI</p>
+    <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/GuardaEla">See the code</a></div></div>
+</article>
+
+<article class="proj kron vigil" id="vigileye" data-cor="#100c36" style="--cor:var(--agua)">
+  <h3><span class="mb v" data-t="VigilEye">VigilEye</span></h3>
+  <div class="palco vigia vem">
+    <div class="tela"><canvas width="900" height="760" role="img" aria-label="Driver seen by the dashboard camera, with points marking eyes, nose and mouth"></canvas><b class="soa" aria-hidden="true">Wake up</b></div>
+    <div class="comando">
+      <div class="medida" style="color:var(--agua)"><span role="status">Normal</span><span>0</span></div><div class="trilho" style="color:var(--agua)"><i></i></div>
+      <p class="sinal dica"></p>
+      <div class="tres"><button type="button" data-g="o">Close the eyes</button><button type="button" data-g="b">Yawn</button><button type="button" data-g="c">Doze off</button></div>
+      <button class="botao minha" type="button">Try it with my camera</button>
+      <p class="dica aviso" role="status">Hold one of the three buttons to make the driver sleepy. If you use your camera, the image never leaves your device</p>
+    </div>
+  </div>
+  <div class="lado2 texto"><p class="dica usei">Python, MediaPipe and OpenCV</p>
+    <div><p>The camera watches the driver and tries to notice the sleepiness before they do. Finding the eye was fairly easy, the hard part was getting the alarm not to go off at every blink, so it learns the size of your eye, measures how long it stayed closed, checks for a yawn and for a dropping head, and then the score starts to climb</p>
+    <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/OLHO-DE-GUIA">See the code</a></div></div></div>
+</article>
+
+<article class="proj kron pit" id="pitwall" data-cor="#1f0c34" style="--cor:var(--ambar)">
+  <h3><span class="mb v" data-t="PitWall">PitWall</span></h3>
+  <div class="palco vem">
+    <div class="circuito" tabindex="0" role="group" aria-label="3D race. Use the arrow keys to turn the camera"><p class="espera dica">Building the track</p></div>
+    <div class="muro">
+      <div class="painel"><div><b class="pos">P4</b>position</div><div><b class="vol">1/8</b>lap</div><div><b class="pneu">100%</b>tyre</div></div>
+      <fieldset class="ritmo"><legend>Pace</legend><label><input type="radio" name="ritmo" value="poupar"><span>Save</span></label><label><input type="radio" name="ritmo" value="normal" checked><span>Normal</span></label><label><input type="radio" name="ritmo" value="atacar"><span>Push</span></label></fieldset>
+      <fieldset class="trocas"><legend>Pit and fit tyre</legend><button type="button" data-p="macio" style="--l:#ff5a68">Soft</button><button type="button" data-p="medio" style="--l:#ffd23e">Medium</button><button type="button" data-p="duro" style="--l:#ffffff">Hard</button></fieldset>
+      <button class="botao olhar" type="button">Go behind the car</button>
+    </div>
+  </div>
+  <div class="lado2 texto"><p class="dica recado" role="status">Yours is the yellow car with the arrow above it. Drag the track to turn it</p>
+    <div><p>The original is a 30-lap race I wrote in C that runs entirely in the terminal, text only, with eight drivers burning tyres and fuel, and with tests that check it always reaches the finish. Here I wanted to see what it would be like if someone could sit next to it and call the strategy</p>
+    <p>Soft tyres are faster and wear out quickly, hard ones are the opposite, and a pit stop costs a good few seconds, so there’s no right answer, I still lose quite a lot myself</p>
+    <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1">See the C code</a></div></div></div>
+</article>
+
+<section class="sei" data-cor="#12072a">
+  <h2 style="font-size:clamp(34px,4.6vw,60px)">What I work with</h2>
+  <div><p>Python and Java are the languages I feel at home with. Java got real in a library system with Spring Boot, React and PostgreSQL, a FIAP group project where I was tech lead for five classmates. In my own projects I lean more on Python with FastAPI, TypeScript on the screen, and there was also C, which I used for a whole project just to better understand what happens underneath</p>
+  <p>Outside college I took Harvard’s CS50, 80 hours of Python at FIAP and a Java back-end course at Alura. I write English comfortably and hold everyday conversations, and Portuguese is my first language</p></div>
+</section>
+
+<section class="contato" id="contato" data-cor="#1d0b42">
+  <h2><span class="mb v" data-t="Looking for my next team">Looking for my next team</span></h2>
+  <p>I’m after an internship or a junior developer role, preferably backend, though I get by just fine on the screen side too. If you scrolled this far you already know me better than from a resume, so write to me</p>
+  <a class="correio" href="mailto:lohanborges80@gmail.com">lohanborges80@gmail.com</a>
+  <div class="acoes"><button class="botao copia" type="button">Copy the email</button><a class="link" href="Lohan-Borges-resume.pdf">Resume</a><a class="link" href="https://linkedin.com/in/lohan-lucas-a60a152a9">LinkedIn</a><a class="link" href="https://github.com/LohanLucas10">GitHub</a></div>
+</section>
+</main>
+<footer>Lohan Lucas Borges de Souza, Rio de Janeiro</footer>
+<script>
+"use strict";
+(()=>{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],R=document.documentElement,lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+/* ---------- movimento: a pessoa pode desligar ---------- */
+const quieto=matchMedia('(prefers-reduced-motion:reduce)');let anda=!quieto.matches;try{const g=localStorage.getItem('movimento');if(g)anda=g=='1'}catch(e){}
+const bp=$('.pausa');function aplica(){R.classList.toggle('parado',!anda);bp.setAttribute('aria-pressed',String(!anda));const t=anda?'Pause the animations':'Resume the animations';bp.setAttribute('aria-label',t);bp.title=t;const d=$('.degelo img');d.dataset.vivo=d.dataset.vivo||d.getAttribute('src');const q=anda?d.dataset.vivo:d.dataset.parado;if(d.getAttribute('src')!=q)d.src=q;if(!anda)MB.forEach(m=>poe(m,0,0));liga()}
+bp.onclick=()=>{anda=!anda;try{localStorage.setItem('movimento',anda?'1':'0')}catch(e){}aplica()};
+/* ---------- rastro de movimento nas palavras: várias exposições da mesma letra ---------- */
+const NG=9,MB=$$('.mb').map(e=>{const g=[];for(let i=0;i<NG;i++){const c=document.createElement('i');c.textContent=e.dataset.t;c.setAttribute('aria-hidden','true');e.append(c);g.push(c)}return{e,g,v:e.classList.contains('v'),k:0,on:0}});
+function poe(m,dx,dy){const f=Math.hypot(dx,dy);if(f<.6&&!m.on)return;m.on=f>=.6;m.g.forEach((c,i)=>{const t=(i+1)/NG;c.style.opacity=m.on?(.30*(1-t)+.04)*Math.min(1,f/14):0;c.style.transform=m.on?`translate3d(${(dx*t).toFixed(1)}px,${(dy*t).toFixed(1)}px,0)`:'none'})}
+/* ---------- um laço só para a página ---------- */
+let rod=0,ant=0,ys=scrollY,vel=0;const TAR=[];function liga(){if(!rod){rod=1;ant=performance.now();requestAnimationFrame(laco)}}
+const VIS=new Map(),ob=new IntersectionObserver(l=>{for(const x of l)VIS.set(x.target,x.isIntersecting);liga()},{rootMargin:'60px'});
+const tarefa=(e,f,sempre)=>{ob.observe(e);TAR.push({e,f,sempre})};
+function laco(t){const dt=Math.min(.05,(t-ant)/1000);ant=t;const y=scrollY,v=(y-ys)/Math.max(dt,.008);ys=y;vel+=(v-vel)*Math.min(1,dt*12);if(Math.abs(vel)<2)vel=0;let vivo=0;
+ for(const q of TAR)if(VIS.get(q.e)&&(anda||q.sempre))vivo|=q.f(dt,t/1000)?1:0;
+ if(anda)for(const m of MB)if(m.v&&VIS.get(m.e)){poe(m,0,lim(vel*.022,-70,70));if(m.on)vivo=1}
+ if((vivo||vel)&&!document.hidden)requestAnimationFrame(laco);else rod=0}
+addEventListener('scroll',liga,{passive:true});document.addEventListener('visibilitychange',()=>document.hidden||liga());
+MB.forEach(m=>ob.observe(m.e));
+/* ---------- topo e cor de fundo que acompanha cada parte ---------- */
+const bar=$('.barra'),SE=$$('[data-cor]');const oc=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){document.body.style.backgroundColor=x.target.dataset.cor;R.style.setProperty('--noite',x.target.dataset.cor)}},{rootMargin:'-48% 0px -48% 0px'});SE.forEach(e=>oc.observe(e));
+const topo=()=>bar.classList.toggle('cheia',scrollY>40);addEventListener('scroll',topo,{passive:true});topo();
+const ov=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){x.target.classList.add('on');ov.unobserve(x.target)}},{threshold:.12});$$('.vem').forEach(e=>ov.observe(e));
+/* ---------- abertura: nome chega em velocidade, trânsito em longa exposição ---------- */
+{const nomes=MB.filter(m=>!m.v);let t0=0;const du=1.15;tarefa($('h1'),(dt)=>{if(t0>1.6)return 0;t0+=dt;nomes.forEach((m,i)=>{const k=lim((t0-.05-i*.12)/du,0,1),r=Math.pow(1-k,4),d=Math.pow(1-k,3);const L=innerWidth*(i?-1:1);m.e.style.transform=k<1?`translate3d(${(-L*1.05*r).toFixed(1)}px,0,0)`:'';poe(m,-L*.5*d,0)});return 1});
+ const cv=$('canvas'),x=cv.getContext('2d'),sec=$('.abre');let W,H,D,LA=[],CA=[];const im=$('.cena img');
+ const COR=['255,122,46','201,168,255','43,227,210','255,79,134','255,232,205'];
+ function mede(){const b=sec.getBoundingClientRect();D=Math.min(devicePixelRatio||1,1.6);W=b.width;H=b.height;cv.width=W*D;cv.height=H*D;const ret=W<=860&&H>W,iw=ret?1000:2200,ih=ret?2000:1375,s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=H-ih*s,P=(a,b)=>[ox+a*iw*s,oy+b*ih*s];
+  /* faixas no ar: do fundo da cidade até passar pela câmera */
+  LA=ret?[[P(.42,.57),P(.40,.60),P(.10,.62),P(-.5,.80)],[P(.62,.565),P(.70,.585),P(.95,.59),P(1.5,.70)],[P(.5,.575),P(.48,.63),P(.75,.67),P(1.6,.86)]]
+   :[[P(.44,.60),P(.40,.64),P(.22,.62),P(-.12,.78)],[P(.60,.585),P(.70,.61),P(.86,.56),P(1.12,.62)],[P(.47,.615),P(.46,.70),P(.70,.74),P(1.14,.94)],[P(.40,.575),P(.30,.57),P(.15,.50),P(-.1,.44)]];
+  if(!CA.length){const n=ret?22:40;for(let i=0;i<n;i++)CA.push({l:i%LA.length,t:Math.random(),v:.05+Math.random()*.06,c:COR[(i*7+(i/3|0))%5],d:i%2?1:-1,o:(Math.random()-.5)*2})}}
+ const bz=(L,t)=>{const u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;return[a*L[0][0]+b*L[1][0]+c*L[2][0]+d*L[3][0],a*L[0][1]+b*L[1][1]+c*L[2][1]+d*L[3][1]]};
+ function pinta(dt){x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';x.lineCap='butt';const ac=1+Math.min(5,Math.abs(vel)/420);
+  for(const c of CA){c.t+=dt*c.v*ac*c.d;if(c.t>1.12)c.t=0;if(c.t<-.1)c.t=1.1;const L=LA[c.l%LA.length],z=.10+.05*ac;let p=null;const n=22;
+   for(let i=0;i<=n;i++){const u=c.t-c.d*z*i/n;if(u<0||u>1.1){p=null;continue}const e=u*u,q=bz(L,e),w=.5+e*7;q[1]+=c.o*e*26;if(p){x.strokeStyle=`rgba(${c.c},${(.85*(1-i/n)*Math.min(1,u*5)).toFixed(3)})`;x.lineWidth=w*(1-i/n*.55);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke();x.strokeStyle=`rgba(${c.c},${(.09*(1-i/n)*Math.min(1,u*5)).toFixed(3)})`;x.lineWidth=w*4.5;x.stroke()}p=q}}}
+ mede();CA.forEach(c=>c.t=Math.random());pinta(0);addEventListener('resize',()=>{mede();pinta(0)});tarefa(sec,dt=>{pinta(dt);const k=lim(scrollY/innerHeight,0,1);im.style.transform=`translate3d(0,${(k*9).toFixed(2)}%,0) scale(${1+k*.05})`;return 1})}
+/* ---------- história: as palavras acendem conforme a leitura ---------- */
+{const P=$$('.conto p');const G=P.map(p=>{const w=p.textContent.split(' ');p.textContent='';return w.map((s,i)=>{const e=document.createElement('span');e.textContent=s;p.append(e,i<w.length-1?' ':'');return e})});const foto=$('.retrato img');
+ tarefa($('.historia'),()=>{const h=innerHeight;P.forEach((p,i)=>{const b=p.getBoundingClientRect();if(b.bottom<-50||b.top>h+50)return;const k=(h*.86-b.top)/(b.height+h*.26),n=G[i].length;G[i].forEach((e,j)=>{const o=Math.round((lim(k*(n+6)-j,0,1)*.65+.35)*20)/20;if(e._o!==o){e._o=o;e.style.setProperty('--o',o)}})});const b=foto.parentNode.getBoundingClientRect();foto.style.transform=`translate3d(0,${(-10.5*lim(1-(b.top+b.height/2)/h,0,1)).toFixed(2)}%,0)`;return 0})}
+/* ---------- KRON: o leitor ---------- */
+{const e=$('.estante'),i=$('input',e),L=$$('.lotes li');let p=0,alvo=0,meu=0,ap=0,ok=0;const vai=v=>{p=v;e.style.setProperty('--p',v.toFixed(2)+'%');i.value=Math.round(v);i.setAttribute('aria-valuetext',L.filter(l=>v>=+l.dataset.x).length+' of 4 batches found');L.forEach(l=>l.classList.toggle('on',v>=+l.dataset.x+3))};
+ const pos=q=>{const b=e.getBoundingClientRect();alvo=lim((q.clientX-b.left)/b.width*100,0,100);meu=1;liga();if(!anda)vai(alvo)};
+ e.addEventListener('pointerdown',q=>{ap=1;try{e.setPointerCapture(q.pointerId)}catch(_){}pos(q)});e.addEventListener('pointermove',q=>{if(ap||q.pointerType=='mouse')pos(q)});for(const n of['pointerup','pointercancel'])e.addEventListener(n,()=>ap=0);
+ i.addEventListener('input',()=>{meu=1;alvo=+i.value;vai(alvo)});
+ tarefa(e,(dt)=>{if(!meu&&!ok){const b=e.getBoundingClientRect();if(b.top<innerHeight*.62){ok=1;alvo=51}}const a=p;let n=p+(alvo-p)*Math.min(1,dt*(meu?14:2.4));if(Math.abs(alvo-n)<.05)n=alvo;if(n!==p)vai(n);const v=Math.abs(n-a)/Math.max(dt,.008)*e.clientWidth/100;e.style.setProperty('--v',(v*.16).toFixed(0));return n!==alvo||v>1});if(!anda)vai(51)}
+/* segurar com dedo, mouse ou teclado */
+function segura(b,ini,fim){let on=0;const a=()=>{if(!on){on=1;ini()}},z=()=>{if(on){on=0;fim()}};b.addEventListener('pointerdown',e=>{if(e.button)return;try{b.setPointerCapture(e.pointerId)}catch(_){}a()});for(const n of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(n,z);b.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!e.repeat)a()}});b.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')z()});b.addEventListener('contextmenu',e=>e.preventDefault())}
+/* ---------- GuardaEla ---------- */
+{const c=$('.socorro'),b=$('.sos'),r=c.parentNode.querySelector('.recado'),s=$('svg',c),PT=[[18,24],[80,16],[90,58],[62,90],[14,74]];s.innerHTML=PT.map(([x,y],i)=>`<path class="fio" data-i="${i}" pathLength="1" d="M50 50L${x} ${y}"/>`).join('')+PT.map(([x,y],i)=>`<circle class="gente" data-i="${i}" cx="${x}" cy="${y}" r="3.4"/>`).join('');let h=0,ap=0,foi=0,tm;const tx=b.lastChild;
+ const zera=()=>{foi=0;h=0;c.classList.remove('foi');b.style.setProperty('--h',0);tx.data='Hold to ask for help'};
+ segura(b,()=>{if(foi)zera();ap=1;clearTimeout(tm);b.classList.add('aperta');tx.data='Keep holding';liga()},()=>{ap=0;b.classList.remove('aperta');if(!foi){r.textContent='You let go before two seconds, so nothing was sent, and that’s exactly how the app avoids an accidental touch';tx.data='Hold to ask for help';liga()}});
+ tarefa(c,dt=>{if(foi)return 0;h=lim(h+(ap?dt/2:-dt*2.2),0,1);b.style.setProperty('--h',h);if(h>=1){foi=1;c.classList.add('foi');tx.data='Request sent';r.textContent='Done, in the app those five people would have just received her location';if(navigator.vibrate)try{navigator.vibrate([60,40,120])}catch(_){}tm=setTimeout(zera,9000)}return ap||h>0},1)}
+const traz=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(Error(u));document.head.append(s)});
+/* carrega as peças pesadas só quando a pessoa está chegando nelas */
+const perto=(e,f)=>{const o=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:'900px'});o.observe(e)};
+/* ---------- VigilEye ---------- */
+{const c=$('.vigia'),cv=$('canvas',c),x=cv.getContext('2d'),W=900,H=760,m=$('.medida',c),tr=$('.trilho',c),[no,nu]=$$('span',m),si=$('.sinal',c),av=$('.aviso',c),bm=$('.minha',c),A0=av.textContent;let J=null,IM={},g=null,ge='o',q=0,f=0,limpo=0,ult='',us='',pis=2.2,vid=null,malha=null,PT=null,md=null,ca=null,viu=0,ocup=0;
+ const MAX={o:7,b:9,c:9},nm=(g,i)=>i?g+i:'n0';
+ perto(c,async()=>{try{J=await fetch('vigia/pontos.json').then(r=>r.json());const L=Object.keys(J);const um=k=>new Promise(ok=>{const i=new Image();i.onload=()=>{IM[k]=i;if(k=='n0'){pinta();liga()}ok()};i.onerror=ok;i.src='vigia/'+k+'.webp'});await um('n0');for(let i=0;i<L.length;i+=4)await Promise.all(L.slice(i,i+4).filter(k=>k!='n0').map(um));liga()}catch(e){av.textContent='I couldn’t load the driver, try refreshing the page'}});
+ const ds=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H),olho=e=>(ds(e[1],e[5])+ds(e[2],e[4]))/2/ds(e[0],e[3]),boca=b=>ds(b[1],b[3])/ds(b[0],b[2]);
+ const mist=(a,b,t)=>{const r={};for(const k in a)r[k]=a[k].map((p,i)=>[p[0]+(b[k][i][0]-p[0])*t,p[1]+(b[k][i][1]-p[1])*t]);return r};
+ function risca(P,k){x.lineWidth=2.5;x.strokeStyle=k;x.fillStyle='#fff';for(const n of['e','d','boca']){x.beginPath();P[n].forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*W,p[1]*H));x.closePath();x.stroke()}x.globalAlpha=.45;x.beginPath();for(const[a,b]of[[P.e[0],P.nariz[0]],[P.d[0],P.nariz[0]],[P.nariz[0],P.queixo[0]]]){x.moveTo(a[0]*W,a[1]*H);x.lineTo(b[0]*W,b[1]*H)}x.stroke();x.globalAlpha=1;for(const n in P)for(const p of P[n]){x.beginPath();x.arc(p[0]*W,p[1]*H,4.2,0,7);x.fill()}}
+ const cor=()=>f<35?'#2be3d2':f<70?'#ffc24d':'#ff5f86';
+ function pinta(){if(vid)return;if(!J||!IM.n0)return;const i=Math.floor(q),t=q-i,a=nm(ge,i),b=nm(ge,Math.min(MAX[ge],i+1));x.globalAlpha=1;x.drawImage(IM[a]||IM.n0,0,0,W,H);if(t>.02&&IM[b]){x.globalAlpha=t;x.drawImage(IM[b],0,0,W,H);x.globalAlpha=1}const P=mist(J[a],J[b],t);risca(P,cor());return P}
+ function mostra(){const n=f<35?'Normal':f<70?'Alert':'Danger',k=cor();if(n!=ult){ult=n;no.textContent=n;c.classList.toggle('alarme',n=='Danger')}m.style.color=tr.style.color=k;const s=String(Math.round(f));if(nu.textContent!=s)nu.textContent=s;tr.firstChild.style.setProperty('--f',f/100)}
+ const conta=(fe,bo,ca,dt)=>{const s=(fe?26:0)+(bo?17:0)+(ca?20:0);if(s){limpo=0;f+=s*dt}else{limpo+=dt;if(limpo>.7)f-=15*dt}f=lim(f,0,100)};
+ const BS=$$('.tres button',c);BS.forEach(b=>segura(b,()=>{if(vid)return;b.classList.add('aperta');g=b.dataset.g;liga()},()=>{b.classList.remove('aperta');if(g==b.dataset.g)g=null;liga()}));
+ /* câmera da própria pessoa, com o mesmo MediaPipe do projeto. Nada é enviado */
+ const para=()=>{if(vid){vid.srcObject&&vid.srcObject.getTracks().forEach(t=>t.stop());vid=null}PT=null;ca=null;bm.textContent='Try it with my camera';av.textContent=A0;BS.forEach(b=>b.disabled=false);f=0;q=0;ge='o';pinta();liga()};
+ bm.onclick=async()=>{if(vid)return para();if(ocup)return;ocup=1;bm.textContent='Opening the camera';let st;try{if(!navigator.mediaDevices)throw Error('sem');st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false})}catch(e){ocup=0;bm.textContent='Try it with my camera';av.textContent='The camera didn’t open, it may be the browser permission. The driver is still here to try';return}
+  try{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.srcObject=st;await v.play();bm.textContent='Getting ready, takes a few seconds';if(!window.FaceMesh)await traz('rosto/face_mesh.js');if(!malha){malha=new FaceMesh({locateFile:n=>'rosto/'+n});malha.setOptions({maxNumFaces:1,refineLandmarks:false,minDetectionConfidence:.5,minTrackingConfidence:.5});malha.onResults(r=>{const l=r.multiFaceLandmarks&&r.multiFaceLandmarks[0];viu=performance.now();PT=l||null});await malha.initialize()}vid=v;f=0;limpo=0;ocup=0;BS.forEach(b=>b.disabled=true);bm.textContent='Stop the camera';av.textContent='Look at the camera for a moment with a neutral face, so it learns what your open eye looks like';let env=0;const passa=async()=>{if(vid!==v)return;if(!env&&!document.hidden&&VIS.get(c)){env=1;try{await malha.send({image:v})}catch(e){}env=0}setTimeout(passa,30)};passa();liga()}
+  catch(e){st.getTracks().forEach(t=>t.stop());ocup=0;vid=null;bm.textContent='Try it with my camera';av.textContent='The detector didn’t load on this device. The driver is still here to try'}};
+ const LM={e:[263,387,385,362,380,373],d:[33,160,158,133,153,144],boca:[61,13,291,14],nariz:[1],queixo:[152],testa:[10]};
+ function camera(dt){const vw=vid.videoWidth||4,vh=vid.videoHeight||3,s=Math.max(W/vw,H/vh),w=vw*s,h=vh*s,ox=(W-w)/2,oy=(H-h)/2;x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(vid,ox,oy,w,h);x.restore();if(!PT){si.textContent='Looking for a face';conta(0,0,0,dt);mostra();return}
+  const P={};for(const n in LM)P[n]=LM[n].map(i=>[1-(PT[i].x*w+ox)/W,(PT[i].y*h+oy)/H]);const o=(olho(P.e)+olho(P.d))/2,b=boca(P.boca),alt=ds(P.testa[0],P.queixo[0]),qd=(P.nariz[0][1]-(P.e[0][1]+P.d[0][1])/2)*H/alt;ca=ca||{n:0,o:0,q:0};if(ca.n<1.6){ca.o=ca.n?Math.max(ca.o*.98,o):o;ca.q=ca.n?ca.q*.9+qd*.1:qd;ca.n+=dt;if(ca.n>=1.6)av.textContent='Ready, now close your eyes for a few seconds or fake a yawn. The image never leaves your device'}else{const fe=o<ca.o*.76,bz=b>.5,cc=qd>ca.q+.11;cam.t=fe?(cam.t||0)+dt:0;conta(cam.t>.45,bz,cc,dt);if(!fe&&!bz)ca.o=Math.max(ca.o*.9995,o*.95)}
+  delete P.testa;risca(P,cor());sinal(o,b)}const cam={};
+ const sinal=(o,b)=>{const s='Eye '+o.toFixed(2)+', mouth '+b.toFixed(2);if(s!=us)si.textContent=us=s};
+ tarefa(c,dt=>{if(vid){camera(dt);mostra();return 1}if(!J)return 0;pis-=dt;let al=0;if(g){if(g!=ge&&q>.01)al=0;else{ge=g;al=MAX[g]}}else if(anda&&f<12&&q<.02&&pis<0){ge='o';pis=2.2+Math.random()*3;cam.p=.14}if(cam.p>0&&!g){cam.p-=dt;al=6;}const v=cam.p>0?70:g=='b'?9:g=='c'?7:g?24:q>7&&ge!='o'?11:18;q+=lim(al-q,-v*dt,v*dt);const P=pinta();if(P)sinal((olho(P.e)+olho(P.d))/2,boca(P.boca));conta(g&&ge=='o'&&q>5,g&&ge=='b'&&q>5,g&&ge=='c'&&q>4,dt);if(g&&ge=='c'&&q>4)f=lim(f+10*dt,0,100);mostra();return anda||g||q>0||f>0},1)}
+/* ---------- PitWall ---------- */
+{const c=$('.circuito'),r=$('.pit .recado'),L=(s,t)=>{const e=$(s);if(e.textContent!=t)e.textContent=t},R0=r.textContent,TR=$$('.trocas button'),NM={macio:'soft',medio:'medium',duro:'hard'},bo=$('.olhar');let K=null,vis='cima',ub=0,fim=0,T0=0;
+ const est=s=>{L('.pos','P'+s.pos);L('.vol',s.volta+'/'+s.de);L('.pneu',s.box?'pit':s.pneu+'%');$('.pneu').style.color=s.box||s.pneu>32?'':'#ff8f6b';TR.forEach(b=>{b.setAttribute('aria-pressed',String(s.pede&&b.dataset.p==ub));b.disabled=!!s.fim});if(s.fim&&!fim){fim=1;r.textContent=s.pos==1?'Checkered flag and you won, I wish I had seen that one':s.pos<=3?`Checkered flag, P${s.pos} and a spot on the podium`:`Checkered flag, you finished P${s.pos}, you can do better next time`;bo.textContent='Race again'}};
+ perto(c,async()=>{try{if(!window.THREE)await traz('corrida/three.min.js');await traz('corrida/corrida.js');K=await Corrida(c,{estado:est});$('.espera',c).remove();K.quadro(0,0);liga()}catch(e){$('.espera',c).textContent='The 3D track didn’t open on this device, but its code is right down there'}});
+ $$('.ritmo input').forEach(i=>i.onchange=()=>{if(!K)return;K.ritmo(i.value);if(!fim)r.textContent=i.value=='atacar'?'Pushing, but the tyres go away a lot faster like this':i.value=='poupar'?'Saving tyres, which also means somebody may pass you':'Normal pace'});
+ TR.forEach(b=>b.onclick=()=>{if(!K)return;const w=K.box(b.dataset.p);if(w==null)return;ub=b.dataset.p;r.textContent=`Got it, next time around he pits and fits the ${NM[ub]} tyres`+(w>.6?', though those tyres still had some life in them':w<.2?', and not a moment too soon':'');liga()});
+ bo.onclick=()=>{if(!K)return;if(fim){fim=0;K.novo();r.textContent=R0;bo.textContent=vis=='cima'?'Go behind the car':'See the track from above';if(!anda){anda=true;aplica()}liga();return}vis=vis=='cima'?'carro':'cima';K.vista(vis);bo.textContent=vis=='cima'?'Go behind the car':'See the track from above';mexe=1;liga()};
+ let mexe=0;c.addEventListener('pointermove',()=>{if(!anda){mexe=.5;liga()}});c.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(d&&K){e.preventDefault();K.gira(...d);mexe=.5;liga()}});
+ tarefa(c,(dt,t)=>{if(!K)return 0;T0+=dt;if(anda){K.quadro(fim?0:dt,T0);if(fim)return 0;return 1}if(mexe>0){mexe-=dt;for(let i=0;i<8;i++)K.quadro(0,T0);return 1}return 0},1)}
+/* ---------- e-mail ---------- */
+{const b=$('.copia');b.onclick=async()=>{const m='lohanborges80@gmail.com';let ok=0;try{await navigator.clipboard.writeText(m);ok=1}catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents($('.correio'));s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(_){}}b.textContent=ok?'Email copied':'I selected the email for you to copy';setTimeout(()=>b.textContent='Copy the email',2600)}}
+aplica();
+})();
+</script>
+</body>
+</html>
