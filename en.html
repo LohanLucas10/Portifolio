@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lohan Borges, software developer in Rio de Janeiro</title>
-<meta name="description" content="Software Engineering student at FIAP working in IT support, looking for an internship or junior backend role. My projects run right here on the page">
+<meta name="description" content="Software Engineering student working in IT support, looking for an internship or junior role in support or development. My projects run right here on the page">
 <meta name="theme-color" content="#0b0516">
 <meta property="og:title" content="Lohan Borges">
 <meta property="og:description" content="My story and my projects, which you can try right on the page">
@@ -32,6 +32,8 @@ body{background:var(--noite);color:var(--texto);font:400 18px/1.62 Onest,system-
 h1,h2,h3{font-family:Chakra,Onest,sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(38px,6.4vw,84px)}
 h3{font-size:clamp(34px,4.6vw,60px)}
+h3 a{text-decoration:none}
+h3 a:hover,h3 a:focus-visible{color:var(--cor,var(--lilas))}
 p{max-width:58ch;text-wrap:pretty}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -259,7 +261,7 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
   <div class="cena" aria-hidden="true"><picture><source media="(max-width:860px) and (orientation:portrait)" srcset="img/rio-celular.webp"><img src="img/rio.webp" alt="" width="2200" height="1375" fetchpriority="high"></picture><canvas></canvas></div>
   <div class="fala">
     <h1 aria-label="Lohan Borges"><span aria-hidden="true"><span class="mb" data-t="Lohan">Lohan</span> <span class="mb" data-t="Borges">Borges</span></span></h1>
-    <p>I study Software Engineering at FIAP, work in IT support and I’m looking for an internship or a junior backend role. Everything I’ve built so far is down here for you to try</p>
+    <p>I study Software Engineering, work in IT support and I’m looking for an internship or a junior role, in support or development. Everything I’ve built so far is down here for you to try</p>
     <div class="acoes"><a class="botao" href="#projetos">See the projects</a><a class="link" href="Lohan-Borges-resume.pdf">Resume (PDF)</a></div>
   </div>
 </section>
@@ -268,10 +270,10 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
   <div class="retrato"><img src="img/lohan.webp" alt="Me in a polo shirt, sitting by the sea with boats in the background" width="846" height="1080" loading="lazy"></div>
   <div class="conto">
     <p>I was into medicine long before I wrote my first line of code, and looking back I think what got me was the idea of solving somebody’s problem, which I ended up finding in software</p>
-    <p>I started college in August 2025, a month later I already had the idea for KRON AI in my head, and in November I started coding it, learning along the way a good part of what I would need to finish it</p>
+    <p>I started college in August 2025, a month later I already had the idea for <a href="#kron">KRON AI</a> in my head, and in November I started coding it, learning along the way a good part of what I would need to finish it</p>
     <p>In February 2026 I got my first job, in technical support at MEDGRUPO, a Brazilian medical education company. Almost nobody shows up saying what the error is, they just say it stopped, and half the job is figuring out what they mean by that</p>
     <p>That’s where the support simulator came from, which I built for people joining the team, with characters inspired by the way our customers talk, including the ones who are already angry when they get to us</p>
-    <p>Today I study at FIAP and graduate at the end of 2028. After that I want a specialization in cybersecurity and a master’s in biomedical engineering, which is the way I found to get back close to medicine without leaving the computer</p>
+    <p>I graduate at the end of 2028. After that I want a specialization in cybersecurity and a master’s in biomedical engineering, which is the way I found to get back close to medicine without leaving the computer</p>
   </div>
 </section>
 
@@ -281,7 +283,7 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
 </section>
 
 <article class="proj kron" id="kron" data-cor="#1e0b38" style="--cor:var(--laranja)">
-  <h3><span class="mb v" data-t="KRON AI">KRON AI</span></h3>
+  <h3><a href="https://landing-page-kron.onrender.com"><span class="mb v" data-t="KRON AI">KRON AI</span></a></h3>
   <div class="palco vem">
     <div class="leitor">
       <div class="estante"><picture><source media="(max-width:860px)" srcset="img/prateleira-celular.webp"><img src="img/prateleira.webp" alt="Pharmacy shelf with medicine boxes" width="1600" height="1060" loading="lazy"></picture><picture><source media="(max-width:860px)" srcset="img/prateleira-lida-celular.webp"><img class="lida" src="img/prateleira-lida.webp" alt="" width="1600" height="1060" loading="lazy"></picture><div class="feixe"></div><input type="range" min="0" max="100" value="0" aria-label="Move the scanner along the shelf"></div>
@@ -295,19 +297,19 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
   </div>
   <div class="lado2 texto"><p class="dica">Drag the scanner along the shelf, the batches are just for show</p>
     <div><p>In small neighborhood pharmacies medicine often sits at the back of the shelf until it expires, and the owner only notices when the money is already gone. KRON AI warns 90, 60 and 30 days ahead and suggests what to do with each batch before it gets to that point</p>
-    <p>I’m a founder and I write the code, in Python, React and PostgreSQL. The system is ready but no pharmacy is using it yet, and landing the first one is what we’re after right now, which is a very different job from programming. The code is private, but if you want to know how it was built just ask me</p>
+    <p>I’m one of the founders and I write the code, in Python, React and PostgreSQL. The system is ready but no pharmacy is using it yet, and landing the first one is what we’re after right now, which is a very different job from programming. The code is private, but if you want to know how it was built just ask me</p>
     <div class="acoes"><a class="botao" href="https://landing-page-kron.onrender.com">Visit KRON AI (in Portuguese)</a></div></div></div>
 </article>
 
 <article class="degelo" id="degelo" data-cor="#0d0620" style="--cor:#ff4a4a">
   <a class="capa" href="https://degelo-jogo.pages.dev" aria-label="Play Degelo in the browser"><picture><source media="(max-width:860px)" srcset="img/degelo-parado-celular.webp"><img src="img/degelo-parado.webp" alt="Cover of the game Degelo, with a hooded man in a coat in front and another with his head down behind" width="1000" height="470" loading="lazy"></picture></a>
-  <div class="texto"><h3><span class="mb v" data-t="Degelo">Degelo</span></h3>
+  <div class="texto"><h3><a href="https://degelo-jogo.pages.dev"><span class="mb v" data-t="Degelo">Degelo</span></a></h3>
   <div class="lado2" style="margin-top:24px"><p class="dica">Opens in your phone’s browser with nothing to install, and with headphones it gets much worse (in a good way)</p><div><p style="margin-top:0">A horror game I direct and program, made to look like a VHS tape somebody found at the back of a closet. The first chapter takes place at a research station in Canada and the second in an apartment building in Copacabana, which is a lot closer to home</p><p style="margin-top:20px">I wanted it to run on an iPhone 11, and being stubborn about that took more work than the game itself, because I had to compress textures into the format the phone’s chip reads directly and stop drawing everything the camera can’t see. It’s JavaScript with Three.js, in Portuguese and Chinese for now</p><div class="acoes"><a class="botao" href="https://degelo-jogo.pages.dev">Play now</a></div></div></div></div>
 </article>
 
 <article class="proj" id="guardaela" data-cor="#2a0b40" style="--cor:var(--rosa)">
   <div class="palco socorro vem"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><button class="sos" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg>Hold to ask for help</button></div>
-  <div class="texto"><h3><span class="mb v" data-t="GuardaEla">GuardaEla</span></h3>
+  <div class="texto"><h3><a href="https://github.com/LohanLucas10/GuardaEla"><span class="mb v" data-t="GuardaEla">GuardaEla</span></a></h3>
     <p>I started this app thinking about women walking home alone, at that moment when something feels wrong and there’s no time to open a chat. She holds the button for two seconds and up to five people she trusts get a link to follow her location</p>
     <p class="recado" role="status">Try holding it, this is only a demo and nothing is sent</p>
     <p class="usei">React Native, TypeScript and FastAPI</p>
@@ -315,7 +317,7 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
 </article>
 
 <article class="proj kron vigil" id="vigileye" data-cor="#100c36" style="--cor:var(--agua)">
-  <h3><span class="mb v" data-t="VigilEye">VigilEye</span></h3>
+  <h3><a href="https://github.com/LohanLucas10/OLHO-DE-GUIA"><span class="mb v" data-t="VigilEye">VigilEye</span></a></h3>
   <div class="palco vigia vem">
     <div class="tela"><canvas width="900" height="760" role="img" aria-label="Driver seen by the dashboard camera, with points marking eyes, nose and mouth"></canvas><b class="soa" aria-hidden="true">Wake up</b></div>
     <div class="comando">
@@ -332,25 +334,25 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
 </article>
 
 <article class="proj kron pit" id="pitwall" data-cor="#1f0c34" style="--cor:var(--ambar)">
-  <h3><span class="mb v" data-t="PitWall">PitWall</span></h3>
+  <h3><a href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1"><span class="mb v" data-t="PitWall">PitWall</span></a></h3>
   <div class="palco vem">
     <div class="term"><p class="espera dica">Opening the terminal</p></div>
   </div>
   <div class="lado2 texto"><p class="dica recado" role="status">Go ahead and play with it, the race changes every time. To repeat one, use --semente (seed) with the same number</p>
     <div><p>A 30-lap Formula 1 race I wrote in plain C that runs entirely in the terminal. Eight drivers burn through tyres and fuel, and an automatic race engineer does the maths every lap and says who should pit</p>
-    <p>This terminal isn’t a mock-up, it’s the same code that’s on GitHub, compiled to run in the browser, with its tests and race log included. If you only read one file, make it strategy.c, that’s where the maths lives</p>
+    <p>This terminal isn’t a mock-up, it’s the same code that’s on GitHub, compiled to run in the browser, with its tests and race log included. If you only read one file, make it <a href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1/blob/main/src/strategy.c">strategy.c</a>, that’s where the maths lives</p>
     <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1">See the C code</a></div></div></div>
 </article>
 
 <section class="sei" data-cor="#12072a">
   <h2 style="font-size:clamp(34px,4.6vw,60px)">What I work with</h2>
-  <div><p>Python and Java are the languages I feel at home with. Java got real in a library system with Spring Boot, React and PostgreSQL, a FIAP group project where I was tech lead for five classmates. In my own projects I lean more on Python with FastAPI, TypeScript on the screen, and there was also C, which I used for a whole project just to better understand what happens underneath</p>
+  <div><p>Python and Java are the languages I feel at home with. Java got real in a library system with Spring Boot, React and PostgreSQL, a college group project where I was tech lead for five classmates. In my own projects I lean more on Python with FastAPI, TypeScript on the screen, and there was also C, which I used for a whole project just to better understand what happens underneath</p>
   <p>Outside college I took Harvard’s CS50, 80 hours of Python at FIAP and a Java back-end course at Alura. I write English comfortably and hold everyday conversations, and Portuguese is my first language</p></div>
 </section>
 
 <section class="contato" id="contato" data-cor="#1d0b42">
   <h2><span class="mb v" data-t="Looking for my next team">Looking for my next team</span></h2>
-  <p>I’m after an internship or a junior developer role, preferably backend, though I get by just fine on the screen side too. If you scrolled this far you already know me better than from a resume, so write to me</p>
+  <p>I’m after an internship or a junior role, in support or development. In support I spend the day working out what people actually mean, and knowing how to code helps me find where the problem came from. If you scrolled this far you already know me better than from a resume, so write to me</p>
   <a class="correio" href="mailto:lohanborges80@gmail.com">lohanborges80@gmail.com</a>
   <div class="acoes"><button class="botao copia" type="button">Copy the email</button><a class="link" href="Lohan-Borges-resume.pdf">Resume</a><a class="link" href="https://linkedin.com/in/lohan-lucas-a60a152a9">LinkedIn</a><a class="link" href="https://github.com/LohanLucas10">GitHub</a></div>
 </section>

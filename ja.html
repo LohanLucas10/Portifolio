@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lohan Borges | ソフトウェア開発者（リオデジャネイロ）</title>
-<meta name="description" content="FIAPでソフトウェア工学を学びながらITサポートとして働いています。バックエンドのインターンまたはジュニア職を探しています。作品はこのページで実際に動かせます">
+<meta name="description" content="大学でソフトウェア工学を学びながらITサポートとして働いています。サポートまたは開発のインターン、ジュニア職を探しています。作品はこのページで実際に動かせます">
 <meta name="theme-color" content="#0b0516">
 <meta property="og:title" content="Lohan Borges">
 <meta property="og:description" content="これまでの歩みと、このページで動かせる作品">
@@ -32,6 +32,8 @@ body{background:var(--noite);color:var(--texto);font:400 18px/1.62 Onest,system-
 h1,h2,h3{font-family:Chakra,Onest,sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(38px,6.4vw,84px)}
 h3{font-size:clamp(34px,4.6vw,60px)}
+h3 a{text-decoration:none}
+h3 a:hover,h3 a:focus-visible{color:var(--cor,var(--lilas))}
 p{max-width:58ch;text-wrap:pretty}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -267,7 +269,7 @@ h2,h3{line-height:1.25}
   <div class="cena" aria-hidden="true"><picture><source media="(max-width:860px) and (orientation:portrait)" srcset="img/rio-celular.webp"><img src="img/rio.webp" alt="" width="2200" height="1375" fetchpriority="high"></picture><canvas></canvas></div>
   <div class="fala">
     <h1 aria-label="Lohan Borges"><span aria-hidden="true"><span class="mb" data-t="Lohan">Lohan</span> <span class="mb" data-t="Borges">Borges</span></span></h1>
-    <p>ブラジルのFIAPでソフトウェア工学を学びながら、ITサポートとして働いています。バックエンドのインターンまたはジュニア職を探しています。作品はこのページで動かせます</p>
+    <p>ブラジルの大学でソフトウェア工学を学びながら、ITサポートとして働いています。サポートまたは開発のインターン、ジュニア職を探しています。作品はこのページで動かせます</p>
     <div class="acoes"><a class="botao" href="#projetos">作品を見る</a><a class="link" href="Lohan-Borges-shokumukeirekisho.pdf">職務経歴書（PDF）</a></div>
   </div>
 </section>
@@ -276,10 +278,10 @@ h2,h3{line-height:1.25}
   <div class="retrato"><img src="img/lohan.webp" alt="海辺に座る本人。背景に船" width="846" height="1080" loading="lazy"></div>
   <div class="conto">
     <p>コードを書き始めるずっと前は、医療に興味がありました。今思うと、惹かれていたのは「誰かの困りごとを解決する」ことで、それをソフトウェアの中に見つけたのだと思います</p>
-    <p>2025年8月に大学へ入り、その1か月後にはKRON AIの構想がありました。11月に開発を始め、必要なことの多くは作りながら学びました</p>
+    <p>2025年8月に大学へ入り、その1か月後には<a href="#kron">KRON AI</a>の構想がありました。11月に開発を始め、必要なことの多くは作りながら学びました</p>
     <p>2026年2月、医学教育を手がけるMEDGRUPOのテクニカルサポートとして初めて就職しました。エラーの内容を正確に伝えてくれる方はほとんどおらず、「動かなくなった」という一言から本当の原因を探ることが、仕事の半分です</p>
     <p>その経験から、新しく入るメンバー向けの応対シミュレーターを作りました。登場人物は実際のお客様の話し方を参考にしていて、最初から怒っている方もちゃんといます</p>
-    <p>現在はFIAPに在学中で、2028年末に卒業予定です。その後はサイバーセキュリティの専門課程と、生体医工学の修士課程に進みたいと考えています。コンピューターを手放さずに、もう一度医療に近づくための道です</p>
+    <p>2028年末に卒業予定です。その後はサイバーセキュリティの専門課程と、生体医工学の修士課程に進みたいと考えています。コンピューターを手放さずに、もう一度医療に近づくための道です</p>
   </div>
 </section>
 
@@ -289,7 +291,7 @@ h2,h3{line-height:1.25}
 </section>
 
 <article class="proj kron" id="kron" data-cor="#1e0b38" style="--cor:var(--laranja)">
-  <h3><span class="mb v" data-t="KRON AI">KRON AI</span></h3>
+  <h3><a href="https://landing-page-kron.onrender.com"><span class="mb v" data-t="KRON AI">KRON AI</span></a></h3>
   <div class="palco vem">
     <div class="leitor">
       <div class="estante"><picture><source media="(max-width:860px)" srcset="img/prateleira-celular.webp"><img src="img/prateleira.webp" alt="薬の箱が並ぶ薬局の棚" width="1600" height="1060" loading="lazy"></picture><picture><source media="(max-width:860px)" srcset="img/prateleira-lida-celular.webp"><img class="lida" src="img/prateleira-lida.webp" alt="" width="1600" height="1060" loading="lazy"></picture><div class="feixe"></div><input type="range" min="0" max="100" value="0" aria-label="棚の上でスキャナーを動かす"></div>
@@ -303,19 +305,19 @@ h2,h3{line-height:1.25}
   </div>
   <div class="lado2 texto"><p class="dica">スキャナーを棚に沿って動かしてください。ロットはデモ用です</p>
     <div><p>街の小さな薬局では、棚の奥の薬がいつの間にか期限切れになり、店主が気づくのは損をした後、ということがよくあります。KRON AIは90日、60日、30日前に知らせ、そうなる前にロットごとの対応を提案します</p>
-    <p>創業者として、Python、React、PostgreSQLで開発しています。システムは完成していますが、導入している薬局はまだありません。今は最初の1店舗を探しているところで、プログラミングとはまったく違う難しさがあります。コードは非公開ですが、作り方についてはお気軽にお尋ねください</p>
+    <p>創業メンバーの一人として、Python、React、PostgreSQLで開発しています。システムは完成していますが、導入している薬局はまだありません。今は最初の1店舗を探しているところで、プログラミングとはまったく違う難しさがあります。コードは非公開ですが、作り方についてはお気軽にお尋ねください</p>
     <div class="acoes"><a class="botao" href="https://landing-page-kron.onrender.com">KRON AIのサイト（ポルトガル語）</a></div></div></div>
 </article>
 
 <article class="degelo" id="degelo" data-cor="#0d0620" style="--cor:#ff4a4a">
   <a class="capa" href="https://degelo-jogo.pages.dev" aria-label="ブラウザでDegeloをプレイ"><picture><source media="(max-width:860px)" srcset="img/degelo-parado-celular.webp"><img src="img/degelo-parado.webp" alt="ゲーム「Degelo」のカバー。手前にフードをかぶった男、後ろにうつむく男" width="1000" height="470" loading="lazy"></picture></a>
-  <div class="texto"><h3><span class="mb v" data-t="Degelo">Degelo</span></h3>
+  <div class="texto"><h3><a href="https://degelo-jogo.pages.dev"><span class="mb v" data-t="Degelo">Degelo</span></a></h3>
   <div class="lado2" style="margin-top:24px"><p class="dica">スマホのブラウザでインストールなしで遊べます。イヤホンをつけると、いい意味でずっとひどいことになります</p><div><p style="margin-top:0">監督とプログラミングを担当しているホラーゲームです。押し入れの奥から出てきたVHSテープのような映像にしています。第1章はカナダの観測基地、第2章は私の地元に近いコパカバーナのマンションが舞台です</p><p style="margin-top:20px">iPhone 11で動かすことにこだわった結果、ゲーム本体より苦労しました。スマホのチップが直接読める形式にテクスチャを圧縮し、カメラに映らないものは描画しないようにしています。JavaScriptとThree.js製で、今のところポルトガル語と中国語に対応しています</p><div class="acoes"><a class="botao" href="https://degelo-jogo.pages.dev">プレイする</a></div></div></div></div>
 </article>
 
 <article class="proj" id="guardaela" data-cor="#2a0b40" style="--cor:var(--rosa)">
   <div class="palco socorro vem"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><button class="sos" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg>長押しで助けを呼ぶ</button></div>
-  <div class="texto"><h3><span class="mb v" data-t="GuardaEla">GuardaEla</span></h3>
+  <div class="texto"><h3><a href="https://github.com/LohanLucas10/GuardaEla"><span class="mb v" data-t="GuardaEla">GuardaEla</span></a></h3>
     <p>夜道を一人で帰る女性が、何かおかしいと感じた瞬間のためのアプリです。メッセージを開く余裕はありません。ボタンを2秒長押しすると、信頼できる最大5人に位置情報を追えるリンクが届きます</p>
     <p class="recado" role="status">長押ししてみてください。デモなので、何も送信されません</p>
     <p class="usei">React Native、TypeScript、FastAPI</p>
@@ -323,7 +325,7 @@ h2,h3{line-height:1.25}
 </article>
 
 <article class="proj kron vigil" id="vigileye" data-cor="#100c36" style="--cor:var(--agua)">
-  <h3><span class="mb v" data-t="VigilEye">VigilEye</span></h3>
+  <h3><a href="https://github.com/LohanLucas10/OLHO-DE-GUIA"><span class="mb v" data-t="VigilEye">VigilEye</span></a></h3>
   <div class="palco vigia vem">
     <div class="tela"><canvas width="900" height="760" role="img" aria-label="車内カメラから見た運転手。目、鼻、口に点が表示されている"></canvas><b class="soa" aria-hidden="true">起きて</b></div>
     <div class="comando">
@@ -340,25 +342,25 @@ h2,h3{line-height:1.25}
 </article>
 
 <article class="proj kron pit" id="pitwall" data-cor="#1f0c34" style="--cor:var(--ambar)">
-  <h3><span class="mb v" data-t="PitWall">PitWall</span></h3>
+  <h3><a href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1"><span class="mb v" data-t="PitWall">PitWall</span></a></h3>
   <div class="palco vem">
     <div class="term"><p class="espera dica">ターミナルを起動しています</p></div>
   </div>
   <div class="lado2 texto"><p class="dica recado" role="status">レースは毎回変わります。同じレースをもう一度見たいときは、--semente に同じ数字を指定してください</p>
     <div><p>C言語だけで書いた30周のF1レースで、すべてターミナル上で動きます。8人のドライバーがタイヤと燃料を消費し、自動のエンジニアが周回ごとに計算して、誰がピットに入るべきかを伝えます</p>
-    <p>このターミナルは見た目だけの再現ではなく、GitHubにあるコードをそのままブラウザ向けにコンパイルしたものです。テストとレースログも動きます。1つだけ読むなら、その計算が入っている strategy.c をどうぞ</p>
+    <p>このターミナルは見た目だけの再現ではなく、GitHubにあるコードをそのままブラウザ向けにコンパイルしたものです。テストとレースログも動きます。1つだけ読むなら、その計算が入っている <a href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1/blob/main/src/strategy.c">strategy.c</a> をどうぞ</p>
     <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1">C言語のコードを見る</a></div></div></div>
 </article>
 
 <section class="sei" data-cor="#12072a">
   <h2 style="font-size:clamp(34px,4.6vw,60px)">使っている技術</h2>
-  <div><p>一番手になじむのはPythonとJavaです。JavaはFIAPのグループ課題で、Spring Boot、React、PostgreSQLを使った図書館システムを作り、5人のメンバーの技術リードを務めました。個人の作品ではPythonとFastAPI、画面側はTypeScriptが中心です。C言語は、内部で何が起きているかをより深く理解するために、1つの作品を丸ごと書きました</p>
+  <div><p>一番手になじむのはPythonとJavaです。Javaは大学のグループ課題で、Spring Boot、React、PostgreSQLを使った図書館システムを作り、5人のメンバーの技術リードを務めました。個人の作品ではPythonとFastAPI、画面側はTypeScriptが中心です。C言語は、内部で何が起きているかをより深く理解するために、1つの作品を丸ごと書きました</p>
   <p>大学の授業以外では、ハーバード大学のCS50、FIAPのPython講座（80時間）、AluraのJavaバックエンド講座を受講しました。母語はポルトガル語で、英語は読み書きと日常会話ができます。日本語はまだ学び始めたばかりです</p></div>
 </section>
 
 <section class="contato" id="contato" data-cor="#1d0b42">
   <h2><span class="mb v" data-t="次のチームを探しています">次のチームを探しています</span></h2>
-  <p>開発のインターン、またはジュニア職を探しています。希望はバックエンドですが、画面側も対応できます。ここまで読んでくださった方は、履歴書以上に私のことをご存じだと思います。ぜひご連絡ください。やり取りは英語でお願いできると助かります</p>
+  <p>サポートまたは開発の、インターンかジュニア職を探しています。サポートでは相手が何に困っているのかを聞き取ることが多く、プログラミングの知識が原因を探すときに役立っています。ここまで読んでくださった方は、履歴書以上に私のことをご存じだと思います。ぜひご連絡ください。やり取りは英語でお願いできると助かります</p>
   <a class="correio" href="mailto:lohanborges80@gmail.com">lohanborges80@gmail.com</a>
   <div class="acoes"><button class="botao copia" type="button">メールアドレスをコピー</button><a class="link" href="Lohan-Borges-shokumukeirekisho.pdf">職務経歴書</a><a class="link" href="https://linkedin.com/in/lohan-lucas-a60a152a9">LinkedIn</a><a class="link" href="https://github.com/LohanLucas10">GitHub</a></div>
 </section>

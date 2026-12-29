@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lohan Borges, desenvolvedor no Rio de Janeiro</title>
-<meta name="description" content="Estudo Engenharia de Software na FIAP, trabalho com suporte técnico e procuro estágio ou vaga júnior em backend. Os meus projetos funcionam aqui na página">
+<meta name="description" content="Estudo Engenharia de Software, trabalho com suporte técnico e procuro estágio ou vaga júnior, em suporte ou em desenvolvimento. Os meus projetos funcionam aqui na página">
 <meta name="theme-color" content="#0b0516">
 <meta property="og:title" content="Lohan Borges">
 <meta property="og:description" content="Minha história e os meus projetos, que dá para testar na própria página">
@@ -32,6 +32,8 @@ body{background:var(--noite);color:var(--texto);font:400 18px/1.62 Onest,system-
 h1,h2,h3{font-family:Chakra,Onest,sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(38px,6.4vw,84px)}
 h3{font-size:clamp(34px,4.6vw,60px)}
+h3 a{text-decoration:none}
+h3 a:hover,h3 a:focus-visible{color:var(--cor,var(--lilas))}
 p{max-width:58ch;text-wrap:pretty}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -259,7 +261,7 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
   <div class="cena" aria-hidden="true"><picture><source media="(max-width:860px) and (orientation:portrait)" srcset="img/rio-celular.webp"><img src="img/rio.webp" alt="" width="2200" height="1375" fetchpriority="high"></picture><canvas></canvas></div>
   <div class="fala">
     <h1 aria-label="Lohan Borges"><span aria-hidden="true"><span class="mb" data-t="Lohan">Lohan</span> <span class="mb" data-t="Borges">Borges</span></span></h1>
-    <p>Estudo Engenharia de Software na FIAP, trabalho com suporte técnico e procuro um estágio ou uma vaga júnior em backend. O que eu construí até agora dá para testar aqui embaixo</p>
+    <p>Estudo Engenharia de Software, trabalho com suporte técnico e procuro um estágio ou uma vaga júnior, em suporte ou em desenvolvimento. O que eu construí até agora dá para testar aqui embaixo</p>
     <div class="acoes"><a class="botao" href="#projetos">Ver os projetos</a><a class="link" href="Lohan-Borges-curriculo.pdf">Currículo em PDF</a></div>
   </div>
 </section>
@@ -268,10 +270,10 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
   <div class="retrato"><img src="img/lohan.webp" alt="Eu, de camisa polo, sentado de frente para o mar com barcos ao fundo" width="846" height="1080" loading="lazy"></div>
   <div class="conto">
     <p>Eu me interessava por medicina bem antes de escrever a primeira linha de código, e olhando de hoje acho que o que me pegava era a ideia de resolver o problema de alguém, coisa que fui encontrar no software</p>
-    <p>Comecei a faculdade em agosto de 2025, um mês depois já estava com a ideia da KRON AI na cabeça e em novembro comecei a programar, aprendendo no caminho boa parte do que eu ia precisar para terminar</p>
+    <p>Comecei a faculdade em agosto de 2025, um mês depois já estava com a ideia da <a href="#kron">KRON AI</a> na cabeça e em novembro comecei a programar, aprendendo no caminho boa parte do que eu ia precisar para terminar</p>
     <p>Em fevereiro de 2026 veio o meu primeiro emprego, no suporte técnico do MEDGRUPO. Lá quase ninguém chega dizendo qual é o erro, a pessoa só diz que parou, e metade do trabalho é entender o que ela quis dizer com isso</p>
     <p>Foi dessa parte que saiu um simulador de atendimento que eu fiz para quem está entrando na equipe, com personagens inspirados no jeito das pessoas que a gente atende, inclusive as que já chegam bravas</p>
-    <p>Hoje estudo na FIAP e me formo no fim de 2028, depois quero fazer uma pós em cibersegurança e um mestrado em engenharia biomédica, que é o jeito que eu achei de voltar para perto da medicina sem largar o computador</p>
+    <p>Me formo no fim de 2028 e depois quero fazer uma pós em cibersegurança e um mestrado em engenharia biomédica, que é o jeito que eu achei de voltar para perto da medicina sem largar o computador</p>
   </div>
 </section>
 
@@ -281,7 +283,7 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
 </section>
 
 <article class="proj kron" id="kron" data-cor="#1e0b38" style="--cor:var(--laranja)">
-  <h3><span class="mb v" data-t="KRON AI">KRON AI</span></h3>
+  <h3><a href="https://landing-page-kron.onrender.com"><span class="mb v" data-t="KRON AI">KRON AI</span></a></h3>
   <div class="palco vem">
     <div class="leitor">
       <div class="estante"><picture><source media="(max-width:860px)" srcset="img/prateleira-celular.webp"><img src="img/prateleira.webp" alt="Prateleira de farmácia com caixas de remédio" width="1600" height="1060" loading="lazy"></picture><picture><source media="(max-width:860px)" srcset="img/prateleira-lida-celular.webp"><img class="lida" src="img/prateleira-lida.webp" alt="" width="1600" height="1060" loading="lazy"></picture><div class="feixe"></div><input type="range" min="0" max="100" value="0" aria-label="Passar o leitor pela prateleira"></div>
@@ -295,19 +297,19 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
   </div>
   <div class="lado2 texto"><p class="dica">Arrasta o leitor pela prateleira, os lotes são só de demonstração</p>
     <div><p>Em farmácia de bairro acontece muito de o remédio ir ficando no fundo da prateleira até vencer, e o dono só percebe quando o dinheiro já foi. A KRON AI avisa com 90, 60 e 30 dias de antecedência e sugere o que fazer com cada lote antes de chegar nesse ponto</p>
-    <p>Sou fundador e escrevo o código, em Python, React e PostgreSQL. O sistema está pronto, mas ainda não temos nenhuma farmácia usando, e conseguir a primeira é o que a gente está correndo atrás agora, um trabalho bem diferente de programar. O código é fechado, mas se quiser saber como foi feito é só me perguntar</p>
+    <p>Sou um dos fundadores e escrevo o código, em Python, React e PostgreSQL. O sistema está pronto, mas ainda não temos nenhuma farmácia usando, e conseguir a primeira é o que a gente está correndo atrás agora, um trabalho bem diferente de programar. O código é fechado, mas se quiser saber como foi feito é só me perguntar</p>
     <div class="acoes"><a class="botao" href="https://landing-page-kron.onrender.com">Conhecer a KRON AI</a></div></div></div>
 </article>
 
 <article class="degelo" id="degelo" data-cor="#0d0620" style="--cor:#ff4a4a">
   <a class="capa" href="https://degelo-jogo.pages.dev" aria-label="Jogar Degelo no navegador"><picture><source media="(max-width:860px)" srcset="img/degelo-parado-celular.webp"><img src="img/degelo-parado.webp" alt="Capa do jogo Degelo, com um homem de casaco e capuz na frente e outro de cabeça baixa atrás" width="1000" height="470" loading="lazy"></picture></a>
-  <div class="texto"><h3><span class="mb v" data-t="Degelo">Degelo</span></h3>
+  <div class="texto"><h3><a href="https://degelo-jogo.pages.dev"><span class="mb v" data-t="Degelo">Degelo</span></a></h3>
   <div class="lado2" style="margin-top:24px"><p class="dica">Abre no navegador do celular sem instalar nada, e de fone fica bem pior (no bom sentido)</p><div><p style="margin-top:0">Jogo de terror que eu dirijo e programo, com cara de fita VHS que alguém achou no fundo do armário. O primeiro capítulo se passa numa estação de pesquisa no Canadá e o segundo num prédio de Copacabana, que é bem mais perto de casa</p><p style="margin-top:20px">Eu queria que rodasse num iPhone 11 e essa teimosia deu mais trabalho que o jogo em si, porque tive que comprimir textura no formato que o chip do celular lê direto e parar de desenhar tudo que a câmera não vê. É JavaScript com Three.js</p><div class="acoes"><a class="botao" href="https://degelo-jogo.pages.dev">Jogar agora</a></div></div></div></div>
 </article>
 
 <article class="proj" id="guardaela" data-cor="#2a0b40" style="--cor:var(--rosa)">
   <div class="palco socorro vem"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><button class="sos" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg>Segure para pedir ajuda</button></div>
-  <div class="texto"><h3><span class="mb v" data-t="GuardaEla">GuardaEla</span></h3>
+  <div class="texto"><h3><a href="https://github.com/LohanLucas10/GuardaEla"><span class="mb v" data-t="GuardaEla">GuardaEla</span></a></h3>
     <p>Comecei esse app pensando em mulher voltando sozinha para casa, naquela hora em que ela sente que tem alguma coisa errada e não dá tempo de abrir conversa nenhuma. Ela segura o botão por dois segundos e até cinco pessoas de confiança recebem um link para acompanhar a localização</p>
     <p class="recado" role="status">Experimenta segurar, aqui é só demonstração e nada é enviado</p>
     <p class="usei">React Native, TypeScript e FastAPI</p>
@@ -315,7 +317,7 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
 </article>
 
 <article class="proj kron vigil" id="vigileye" data-cor="#100c36" style="--cor:var(--agua)">
-  <h3><span class="mb v" data-t="VigilEye">VigilEye</span></h3>
+  <h3><a href="https://github.com/LohanLucas10/OLHO-DE-GUIA"><span class="mb v" data-t="VigilEye">VigilEye</span></a></h3>
   <div class="palco vigia vem">
     <div class="tela"><canvas width="900" height="760" role="img" aria-label="Motorista visto pela câmera do painel, com pontos marcando olhos, nariz e boca"></canvas><b class="soa" aria-hidden="true">Acorda</b></div>
     <div class="comando">
@@ -332,25 +334,25 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
 </article>
 
 <article class="proj kron pit" id="pitwall" data-cor="#1f0c34" style="--cor:var(--ambar)">
-  <h3><span class="mb v" data-t="PitWall">PitWall</span></h3>
+  <h3><a href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1"><span class="mb v" data-t="PitWall">PitWall</span></a></h3>
   <div class="palco vem">
     <div class="term"><p class="espera dica">Abrindo o terminal</p></div>
   </div>
   <div class="lado2 texto"><p class="dica recado" role="status">Pode mexer à vontade, a corrida muda toda vez. Para repetir a mesma, usa --semente com o mesmo número</p>
     <div><p>Uma corrida de Fórmula 1 de 30 voltas que eu escrevi em C puro e que roda inteira no terminal. São oito pilotos gastando pneu e combustível, e um engenheiro automático que faz uma conta a cada volta e diz quem deveria parar no box</p>
-    <p>Esse terminal não é imitação, é o mesmo código do GitHub compilado para rodar no navegador, com os testes e o registro da corrida junto. Se for ler só um arquivo, vai no strategy.c, que é onde fica essa conta</p>
+    <p>Esse terminal não é imitação, é o mesmo código do GitHub compilado para rodar no navegador, com os testes e o registro da corrida junto. Se for ler só um arquivo, vai no <a href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1/blob/main/src/strategy.c">strategy.c</a>, que é onde fica essa conta</p>
     <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1">Ver o código em C</a></div></div></div>
 </article>
 
 <section class="sei" data-cor="#12072a">
   <h2 style="font-size:clamp(34px,4.6vw,60px)">Com o que eu trabalho</h2>
-  <div><p>Python e Java são as linguagens em que eu me sinto em casa. O Java veio para a prática num sistema de biblioteca com Spring Boot, React e PostgreSQL, trabalho em grupo da FIAP em que eu fui o líder técnico de cinco colegas. Nos meus projetos vou mais de Python com FastAPI, TypeScript na tela, e ainda teve o C, que eu usei num projeto inteiro só para entender melhor o que acontece por baixo</p>
+  <div><p>Python e Java são as linguagens em que eu me sinto em casa. O Java veio para a prática num sistema de biblioteca com Spring Boot, React e PostgreSQL, trabalho em grupo da faculdade em que eu fui o líder técnico de cinco colegas. Nos meus projetos vou mais de Python com FastAPI, TypeScript na tela, e ainda teve o C, que eu usei num projeto inteiro só para entender melhor o que acontece por baixo</p>
   <p>Por fora da faculdade fiz o CS50 de Harvard, 80 horas de Python na FIAP e um curso de back-end com Java na Alura</p></div>
 </section>
 
 <section class="contato" id="contato" data-cor="#1d0b42">
   <h2><span class="mb v" data-t="Procuro minha próxima equipe">Procuro minha próxima equipe</span></h2>
-  <p>Estou atrás de um estágio ou de uma vaga júnior em desenvolvimento, de preferência em backend, mas também me viro bem do lado da tela. Se você desceu até aqui, já me conhece melhor do que pelo currículo, então me escreve</p>
+  <p>Estou atrás de um estágio ou de uma vaga júnior, em suporte ou em desenvolvimento. No suporte eu passo o dia tentando entender o que a pessoa quis dizer, e saber programar ajuda a achar de onde veio o problema. Se você desceu até aqui, já me conhece melhor do que pelo currículo, então me escreve</p>
   <a class="correio" href="mailto:lohanborges80@gmail.com">lohanborges80@gmail.com</a>
   <div class="acoes"><button class="botao copia" type="button">Copiar o e-mail</button><a class="link" href="Lohan-Borges-curriculo.pdf">Currículo</a><a class="link" href="https://linkedin.com/in/lohan-lucas-a60a152a9">LinkedIn</a><a class="link" href="https://github.com/LohanLucas10">GitHub</a></div>
 </section>
