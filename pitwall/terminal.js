@@ -1,0 +1,73 @@
+/* Terminal do PitWall. pitwall.wasm é o código em C do repositório, sem mudança nenhuma, compilado com
+     zig cc -target wasm32-wasi -Os -std=c11 -o pitwall.wasm src/*.c
+   Aqui só existe o que um sistema operacional daria a ele: tela, relógio, argumentos e um arquivo de registro. */
+window.PitWall=(()=>{
+"use strict";
+const LG=(document.documentElement.lang||'pt').slice(0,2),T={
+ pt:{ini:['Corrida de Fórmula 1 em C, rodando no seu navegador','Escolhe uma opção aqui embaixo ou digita um comando. Com ajuda eu mostro todos'],op:['Iniciar corrida','Corrida curta, 10 voltas','Direto ao resultado','Rodar os testes','Ver o registro','Ler o strategy.c'],pausa:'Pausar',volta:'Continuar',fim:'Ir ao final',para:'Encerrar',larga:'Luzes acesas',nao:c=>`${c}: comando não encontrado. Digita ajuda para ver o que tem`,arq:c=>`cat: ${c}: não existe`,semlog:'cat: logs/race_log.txt: ainda não existe, roda uma corrida primeiro',feito:'make: nada a fazer, já está compilado',erro:'O programa não abriu neste navegador, mas o código está logo ali embaixo',venceu:(n,s)=>`Bandeirada! ${n} venceu`,ajuda:[['./pitwall','corrida de 30 voltas'],['./pitwall --voltas 10','escolhe quantas voltas, de 1 a 99'],['./pitwall --semente 42','repete sempre a mesma corrida'],['./pitwall --rapido','vai direto ao resultado'],['make test','roda os testes do projeto'],['cat logs/race_log.txt','tudo que aconteceu na última corrida'],['cat src/strategy.c','lê um arquivo do código'],['ls','lista os arquivos'],['limpar','limpa a tela']],emcurso:'Corrida em andamento',parou:'Corrida encerrada',campo:'Digite um comando',vel:'Velocidade'},
+ en:{ini:['A Formula 1 race written in C, running in your browser','Pick an option below or type a command. Type help to see them all. The program itself speaks Portuguese'],op:['Start the race','Short race, 10 laps','Straight to the result','Run the tests','Read the race log','Read strategy.c'],pausa:'Pause',volta:'Resume',fim:'Skip to the end',para:'Stop',nao:c=>`${c}: command not found. Type help to see what is available`,arq:c=>`cat: ${c}: no such file`,semlog:'cat: logs/race_log.txt: no such file yet, run a race first',feito:'make: nothing to be done, already compiled',erro:'The program did not open in this browser, but the code is right below',venceu:n=>`Chequered flag! ${n} wins`,ajuda:[['./pitwall','30-lap race'],['./pitwall --voltas 10','number of laps, 1 to 99'],['./pitwall --semente 42','seed: always the same race'],['./pitwall --rapido','straight to the result'],['make test','runs the project tests'],['cat logs/race_log.txt','everything that happened in the last race'],['cat src/strategy.c','reads a source file'],['ls','lists the files'],['clear','clears the screen']],emcurso:'Race in progress',parou:'Race stopped',campo:'Type a command',vel:'Speed'},
+ ja:{ini:['C言語で書いたF1レースを、ブラウザ上で動かしています','下のボタンを選ぶか、コマンドを入力してください。help で一覧を表示します。プログラムの表示はポルトガル語です'],op:['レース開始','10周のレース','結果だけ見る','テストを実行','レースログを見る','strategy.c を読む'],pausa:'一時停止',volta:'再開',fim:'最後まで進む',para:'終了',nao:c=>`${c}: コマンドが見つかりません。help で一覧を表示します`,arq:c=>`cat: ${c}: ファイルがありません`,semlog:'cat: logs/race_log.txt: まだありません。先にレースを実行してください',feito:'make: コンパイル済みです',erro:'このブラウザでは起動できませんでした。コードは下のリンクから見られます',venceu:n=>`チェッカーフラッグ！優勝は ${n}`,ajuda:[['./pitwall','30周のレース'],['./pitwall --voltas 10','周回数（1〜99）'],['./pitwall --semente 42','シード値。毎回同じレースになる'],['./pitwall --rapido','結果だけ表示'],['make test','テストを実行'],['cat logs/race_log.txt','直前のレースの記録'],['cat src/strategy.c','ソースを読む'],['ls','ファイル一覧'],['clear','画面を消す']],emcurso:'レース進行中',parou:'レースを終了しました',campo:'コマンドを入力',vel:'速度'}}[LG];
+/* ---------- o "sistema operacional": o mínimo de WASI que o programa pede ---------- */
+const MOD={},abre=n=>MOD[n]=MOD[n]||fetch('pitwall/'+n+'.wasm').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>WebAssembly.compile(b)).catch(e=>{delete MOD[n];throw e});
+class Sai extends Error{}
+async function roda(nome,args){const m=await abre(nome),dec=new TextDecoder('latin1'),enc=new TextEncoder(),av=args.map(a=>enc.encode(a+'\0'));let mem,out='',log='',tem=false;const Q=[],v=()=>new DataView(mem.buffer),u=()=>new Uint8Array(mem.buffer);
+ const w={args_sizes_get(c,s){v().setUint32(c,av.length,1);v().setUint32(s,av.reduce((a,b)=>a+b.length,0),1);return 0},
+  args_get(p,b){for(const a of av){v().setUint32(p,b,1);p+=4;u().set(a,b);b+=a.length}return 0},
+  clock_time_get(i,p,r){v().setBigUint64(r,BigInt(Date.now())*1000000n,true);return 0},
+  fd_fdstat_get(f,r){if(f>4)return 8;const d=v();for(let i=0;i<24;i+=4)d.setUint32(r+i,0,1);d.setUint8(r,f<3?2:f==3?3:4);for(const o of[8,16]){d.setUint32(r+o,0xffffffff,1);d.setUint32(r+o+4,0xffffffff,1)}return 0},
+  fd_fdstat_set_flags:()=>0,fd_prestat_get(f,r){if(f!=3)return 8;v().setUint32(r,0,1);v().setUint32(r+4,1,1);return 0},
+  fd_prestat_dir_name(f,p){u()[p]=46;return 0},path_create_directory:()=>0,
+  path_open(d,df,p,n,o,rb,ri,ff,r){tem=true;log='';v().setUint32(r,4,1);return 0},
+  fd_write(f,io,n,r){let t=0,s='';const d=v();for(let i=0;i<n;i++){const p=d.getUint32(io+i*8,1),l=d.getUint32(io+i*8+4,1);s+=dec.decode(u().subarray(p,p+l));t+=l}if(f==4)log+=s;else out+=s;d.setUint32(r,t,1);return 0},
+  fd_read(f,a,b,r){v().setUint32(r,0,1);return 0},fd_seek(f,o,q,r){if(f<3)return 70;v().setBigUint64(r,0n,true);return 0},fd_close:()=>0,
+  /* o nanosleep do programa cai aqui: a espera vira a pausa entre um quadro e o seguinte */
+  poll_oneoff(i,o,n,r){const d=v();Q.push({txt:out,ms:Number(d.getBigUint64(i+24,true))/1e6,log:log.length});out='';d.setBigUint64(o,d.getBigUint64(i,true),true);d.setUint32(o+8,0,1);d.setUint32(r,1,1);return 0},
+  proc_exit(c){const e=new Sai();e.c=c;throw e}};
+ const ins=await WebAssembly.instantiate(m,{wasi_snapshot_preview1:w});mem=ins.exports.memory;let cod=0;try{ins.exports._start()}catch(e){if(!(e instanceof Sai))throw e;cod=e.c}
+ Q.push({txt:out,ms:0,log:log.length});return{Q,cod,log:tem?log:null}}
+/* ---------- tela ---------- */
+return(c,{avisa=()=>{},anda=()=>true}={})=>{
+ const el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e};
+ c.textContent='';const topo=el('div','t-topo'),luz=el('div','t-luz'),LS=[...Array(5)].map(()=>{const i=el('i');luz.append(i);return i}),tit=el('span','t-tit','pitwall'),tela=el('div','t-tela'),hist=el('div'),lin=el('form','t-lin'),pr=el('span','t-pr','lohan@pitwall:~$'),inp=el('input'),op=el('div','t-op'),ctl=el('div','t-op t-ctl');
+ luz.setAttribute('aria-hidden','true');topo.append(tit,luz);inp.type='text';inp.setAttribute('aria-label',T.campo);inp.placeholder='./pitwall';Object.assign(inp,{autocomplete:'off',autocapitalize:'off',spellcheck:false,maxLength:80,enterKeyHint:'go'});inp.setAttribute('autocorrect','off');lin.append(pr,inp);tela.append(hist,lin);tela.tabIndex=0;tela.setAttribute('role','region');tela.setAttribute('aria-label','Terminal');c.append(topo,tela,op,ctl);
+ let reg=null,cor=null,velo=1,vez=0;const desce=()=>{tela.scrollTop=tela.scrollHeight},diz=(x,k)=>{const l=el('div','t-l '+(k||''),x);hist.append(l);while(hist.childNodes.length>1500)hist.firstChild.remove();return l};
+ const EQ={MER:'#27f4d2',MCL:'#ff9a2e',SAU:'#52e252',FER:'#ff4b45',RBR:'#7ba7ff',MAP:'#ffd54a'};let ordem=[];
+ /* o texto do programa entra igual, só ganha cor */
+ function quadro(txt,q){const i=txt.lastIndexOf('\x1b[H'),L=(i<0?txt:txt.slice(i+3)).replace(/\x1b\[2J/g,'').replace(/\n+$/,'').split('\n'),nova=[];q.textContent='';for(const l of L){const d=el('div'),s=(x,k,cr)=>{const e=el('span',k,x);if(cr)e.style.color=cr;d.append(e)};
+   if(/^\+-/.test(l))s(l,'c-tr');else if(/PITWALL - VOLTA/.test(l)){d.className='c-cab';s(l)}else if(/^\| P \|/.test(l))s(l,'c-col');
+   else if(/^\| \d \|/.test(l)){const p=l.split('|'),n=p[2].trim(),pos=nova.length;nova.push(n);const an=ordem.indexOf(n);if(an>pos)d.className='c-sobe';p.forEach((x,k)=>{if(k)s('|','c-tr');if(k==1)s(x,'c-pos');else if(k==2)s(x,pos?'':'c-lid');else if(k==3)s(x,'c-eq',EQ[x.trim()]);else if(k==5)s(x,/LIDER/.test(x)?'c-lid':'c-gap');else if(k==7){const g=(x.match(/#/g)||[]).length;s(x,'',g>2?'#5be37d':g>1?'#ffd54a':'#ff4b45')}else if(k==8)s(x,'',parseInt(x)<25?'#ff4b45':parseInt(x)<50?'#ffd54a':'');else if(k==9)s(x,'',parseInt(x)>=120?'#ff4b45':parseInt(x)>=112?'#ffb04a':'');else s(x)})}
+   else{const m=/^(\| )(EVENTO:|ESTRAT\.:|ALERTA:)(.*)(\|)$/.exec(l);if(m){s(m[1],'c-tr');s(m[2]+m[3],{E:'c-ev',S:'c-es',A:'c-al'}[m[2][0]=='A'?'A':m[2][1]=='V'?'E':'S']);s(m[4],'c-tr')}else s(l)}
+   q.append(d)}if(nova.length)ordem=nova;return nova}
+ const luzes=n=>LS.forEach((l,i)=>l.classList.toggle('on',i<n));
+ function menu(){op.textContent='';[['./pitwall',1],['./pitwall --voltas 10'],['./pitwall --rapido'],['make test'],['cat logs/race_log.txt'],['cat src/strategy.c']].forEach(([cmd,pri],i)=>{const b=el('button',pri?'pri':'');b.type='button';b.append(el('b','',T.op[i]),el('code','',cmd));b.onclick=()=>{if(!cor)manda(cmd)};op.append(b)})}
+ const estado=()=>{const r=!!cor;c.classList.toggle('rodando',r);op.hidden=r;ctl.hidden=!r;lin.hidden=r;inp.disabled=r;if(!r){tit.textContent='pitwall';luzes(0)}};
+ function controles(){ctl.textContent='';const b=(x,f,k)=>{const e=el('button',k||'',x);e.type='button';e.onclick=f;ctl.append(e);return e};const p=b(T.pausa,()=>{cor.par=!cor.par;p.textContent=cor.par?T.volta:T.pausa;if(!cor.par)cor.toca()},'pri');const V=[1,4].map(v=>{const e=b(v+'x',()=>{velo=v;V.forEach((z,i)=>z.setAttribute('aria-pressed',String([1,4][i]==v)));cor&&!cor.par&&cor.toca()});e.setAttribute('aria-label',T.vel+' '+v+'x');e.setAttribute('aria-pressed',String(v==velo));return e});b(T.fim,()=>cor.salta());b(T.para,()=>cor.mata())}
+ async function corre(args){const eu=++vez,q=el('div','t-quadro');let R;try{R=await roda('pitwall',args)}catch(e){diz(T.erro,'c-al');return}if(eu!=vez)return;
+  if(R.cod){R.Q.forEach(f=>f.txt.split('\n').forEach(l=>diz(l||' ')));return}
+  if(!/VOLTA/.test(R.Q.map(f=>f.txt).join('').slice(0,400))){R.Q[0].txt.replace(/\n+$/,'').split('\n').forEach(l=>diz(l||' '));return}
+  ordem=[];const fim=()=>{const u=R.Q[R.Q.length-1],o=quadro(u.txt,q);reg=R.log;const m=/Vencedor (.+)/.exec(R.log||''),n=m?m[1].trim():o[0];diz(T.venceu(n),'c-ban');avisa(T.venceu(n))};
+  hist.append(q);
+  if(R.Q.length==1){fim();return}
+  await new Promise(ok=>{let i=0,h=0;cor={par:false,toca(){clearTimeout(h);if(!cor||cor.par)return;const f=R.Q[i];h=setTimeout(function g(){if(!cor||cor.par)return;/* fora da tela a corrida espera */if(document.hidden||!vis){h=setTimeout(g,400);return}i++;if(i>=R.Q.length-1){cor=null;fim();ok()}else{mostra();cor.toca()}},f.ms/velo)},salta(){clearTimeout(h);cor=null;fim();ok()},mata(){clearTimeout(h);reg=(R.log||'').slice(0,R.Q[i].log);cor=null;diz('^C','c-tr');avisa(T.parou);ok()}};
+   const mostra=()=>{quadro(R.Q[i].txt,q);const m=/VOLTA (\d+\/\d+)/.exec(q.textContent);if(m)tit.textContent='pitwall  '+m[1];desce()};
+   controles();estado();avisa(T.emcurso);
+   const vai=()=>{if(!cor||i)return;luzes(0);mostra();cor.toca()};if(!anda()){vai();return}
+   /* cinco luzes vermelhas, apagou, largou */let n=0;const lz=()=>{if(!cor)return;if(n<5){luzes(++n);h=setTimeout(lz,380)}else h=setTimeout(vai,650)};const t0=cor.toca;cor.toca=()=>{if(n<5||!q.childNodes.length){clearTimeout(h);if(!cor.par)lz();}else t0()};const s0=vai;lz();
+  });estado()}
+ let vis=true;new IntersectionObserver(l=>{vis=l[l.length-1].isIntersecting}).observe(tela);
+ const FT=['alerts','dashboard','driver','events','logger','race','strategy','telemetry'],ARQ=new Set([...FT.map(f=>`src/${f}.h`),...FT.map(f=>`src/${f}.c`),'src/main.c','tests/test_corrida.c','Makefile']);
+ async function cat(a){a=(a||'').replace(/^\.\//,'');if(/^(logs\/)?race_log\.txt$/.test(a)){if(!reg)return diz(T.semlog,'c-al');reg.replace(/\n$/,'').split('\n').forEach(l=>{diz(l,/BANDEIRA|===/.test(l)?'c-ban':/ALERTA|INCIDENTE|DESGASTE/.test(l)?'c-al':/ULTRAPASS/.test(l)?'c-ev':/PIT STOP|BOX/i.test(l)?'c-es':'')});return}
+  if(!ARQ.has(a))return diz(T.arq(a||'?'),'c-al');try{const r=await fetch('pitwall/src/'+a.split('/').pop());if(!r.ok)throw 0;const p=el('pre','t-cod');(await r.text()).replace(/\n$/,'').split('\n').forEach(l=>{const d=el('div','',l||' ');if(/^\s*(\/\*|\*|\/\/)/.test(l))d.className='c-com';else if(/^\s*#/.test(l))d.className='c-es';else if(/^(static |int |void |float |const |typedef )/.test(l))d.className='c-ev';p.append(d)});hist.append(p)}catch(e){diz(T.arq(a),'c-al')}}
+ async function manda(txt){const cmd=txt.trim().replace(/\s+/g,' ');if(cor||c.dataset.oc)return;c.dataset.oc=1;const e=diz('','t-eco');e.append(el('span','t-pr','lohan@pitwall:~$ '),cmd);const p=cmd.split(' '),a=p[0],tp=e;
+  try{if(!cmd);else if(/^(\.\/)?pitwall(\.exe)?$/.test(a))await corre(['./pitwall',...p.slice(1)]);
+   else if(a=='make'){if(p[1]=='test'){diz('gcc -Wall -Wextra -std=c11 -O2 -Isrc -o pitwall_test tests/test_corrida.c ...','c-tr');diz('./pitwall_test','c-tr');try{const r=await roda('testes',['./pitwall_test']);r.Q.forEach(f=>f.txt.replace(/\n$/,'').split('\n').forEach(l=>l&&diz(l,r.cod?'c-al':'c-ok')));avisa(r.Q.map(f=>f.txt).join(' ').trim())}catch(_){diz(T.erro,'c-al')}}else diz(T.feito)}
+   else if(a=='cat'||a=='less'||a=='more')await cat(p[1]);
+   else if(a=='ls'){const d=(p[1]||'.').replace(/^\.\/|\/$/g,'');if(d=='.'||!d)diz('Makefile  logs/  pitwall  src/  tests/');else if(d=='src')diz([...ARQ].filter(x=>x.startsWith('src/')).map(x=>x.slice(4)).sort().join('  '));else if(d=='tests')diz('test_corrida.c');else if(d=='logs')diz(reg?'race_log.txt':' ');else diz(`ls: ${d}: ?`,'c-al')}
+   else if(/^(ajuda|help|\?|ヘルプ)$/.test(a)){for(const[x,y]of T.ajuda){const l=diz('','t-aj');l.append(el('code','',x),el('span','',y))}}
+   else if(/^(limpar|clear|cls)$/.test(a))hist.textContent='';
+   else diz(T.nao(a),'c-al')}finally{delete c.dataset.oc;estado();
+   /* texto comprido abre pelo começo; o resto mostra o fim */if(/^(cat|less|more)/.test(cmd)&&tp.parentNode)tela.scrollTop=tp.offsetTop-tela.offsetTop-8;else desce()}}
+ const HC=[];let hi=0;lin.onsubmit=e=>{e.preventDefault();const x=inp.value;inp.value='';if(x.trim()){HC.push(x);hi=HC.length}manda(x)};
+ inp.onkeydown=e=>{if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(HC.length,hi+(e.key=='ArrowUp'?-1:1)));inp.value=HC[hi]||''}};
+ c.addEventListener('keydown',e=>{if(cor&&e.ctrlKey&&e.key=='c'&&!String(getSelection()))cor.mata()});tela.addEventListener('click',()=>{if(!cor&&!String(getSelection())&&matchMedia('(hover:hover)').matches)inp.focus({preventScroll:true})});
+ diz(T.ini[0],'c-ban');diz(T.ini[1]);menu();estado();abre('pitwall').catch(()=>{});return{manda}}})();

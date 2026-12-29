@@ -83,8 +83,6 @@ h1{font-size:clamp(60px,11.4vw,214px);line-height:.92;margin-left:-.04em}
 .estante{background:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBQCdASocABMAPt1ep02opSOiKA1REBuJQBhUHseqtv8A+YT2AyJh2hJhcAXuEs9YhAAA/vS0insHW9dXo4I9DFcYAjvhdy8Bf8OrqbfpULqQA0IMU26/NMZi0NoEexTVeENrWMOcToxiu02sHuYXDPZuZah6DHztM0Dn8mRSuQ7tfWj9L/ZoT3z/5XoayWG8DVfqLyVksMlfLwAAAA==) 50%/cover}
 .degelo .capa{background:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQAwCdASocAA0APt1cpkyopSOiMAgBEBuJQBYdhlFIuXP/KlIAAP7wJv073f//q6ICQn/qjno5WPqkk96icCWO9Xlzx1AZg2oJtkRqT6GCAEH7EP9P82cnsBn6hj7Iz+fJIR1cAeyCvZtVxEV27O3TFIxtAwBSIV2sJGJD079BGvLIYy+AAA==) 62% 50%/cover}
 .vigia .tela{background:url(data:image/webp;base64,UklGRkgBAABXRUJQVlA4IDwBAADQBgCdASocABgAPt1orFEopaQiqAgBEBuJbACdMuz8n2M5IZa95pIkcL/FK8h6F8XJ9rEldxKDWBQr0ujDPugA/vQjhf1ZEeypMVDe86uheQGWR6pQdQ/+CemZcOTbxim2LH62NDGkJgUdl/yBp0PwQzBIVWhyMQ6uL1fqD2Ese/+QDUAgIeI9jgBn9gv1UIokLV+1v+aHtrJemskHWoj600GQSdulbHvoeP9ng216rTGLP6p28m7Jk3UhdzNlI55y1iUjnZxZjtoyvyGhlwzFSe0GSPLvnwyr+m4vLaEfeP8z3fBlaXEun6IdbVttVY7uwcuH78/85d0COdpP+0wonu947i5+SL4MUwloXnJeMSCjguzVk64lWGK7hEelr/lU/5KHvIkf9b0VbFixrJ6iRDur4mmhjDANaMAA) 50%/cover}
-.espera{background:url(data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAQBgCdASocABwAPt1orFEopaQiqAgBEBuJYgC7M47vXg2tQHrs7hMRTOAWQmDYN6S9Pvtbslt1ZaAA/vRQF+T0IiaEAgujNMwSDPFK5GPAlE5LkmDmC8XhiAiRCgDTJoRZlhxh7q+utsG+Xr33FeBUnWCwSM3W7STTGBT7pRuThifj+y3nwxjAWs1m60LAVdsdceUcL1tkjX+Y/Uovw7dXJDrKqjNpTwKNLUpyErm8JcPsBzmKzv7uNjTO2oU2/UgmWgDaGfGLgAAA) 50%/cover;text-shadow:0 1px 10px #000,0 0 3px #000}
-.espera.foto{background-image:url(img/pista.webp)}
 /* história */
 .historia{padding:clamp(90px,14vw,190px) var(--lado);display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:clamp(36px,7vw,120px);align-items:start}
 .retrato{position:sticky;top:calc(var(--topo) + 24px);max-height:calc(100svh - var(--topo) - 48px);aspect-ratio:846/1080;overflow:hidden;clip-path:polygon(34px 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%,0 34px)}
@@ -157,31 +155,54 @@ h1{font-size:clamp(60px,11.4vw,214px);line-height:.92;margin-left:-.04em}
 .trilho{height:10px;background:#ffffff1c}
 .trilho i{display:block;height:100%;transform-origin:0 0;transform:scaleX(var(--f,0));background:currentColor}
 .sinal{font-variant-numeric:tabular-nums}
-.tres,.ritmo,.trocas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;min-width:0}
-.tres button,.trocas button,.ritmo span{display:grid;place-items:center;min-height:52px;padding:6px 8px;font:500 17px/1.15 Chakra,sans-serif;text-align:center;background:#ffffff14;transition:background-color .2s,transform .2s}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;min-width:0}
+.tres button{display:grid;place-items:center;min-height:52px;padding:6px 8px;font:500 17px/1.15 Chakra,sans-serif;text-align:center;background:#ffffff14;transition:background-color .2s,transform .2s}
 .tres button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.tres button:hover,.trocas button:hover,.ritmo span:hover{background:#ffffff26}
+.tres button:hover{background:#ffffff26}
 .tres button.aperta{background:var(--agua);color:#04201d;transform:scale(.97)}
 .comando .botao{width:100%}
-.comando .botao:hover,.muro .botao:hover{transform:none}
-/* pitwall */
-.circuito{position:relative;aspect-ratio:16/7.4;background:radial-gradient(ellipse at 50% 40%,#35206a,#0b0518 75%);cursor:grab;overflow:hidden}
-.circuito:active{cursor:grabbing}
-.circuito canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.circuito:focus-visible{outline-offset:-5px}
-.espera{position:absolute;inset:0;display:grid;place-items:center}
-.muro{padding:clamp(18px,2.4vw,32px);display:grid;grid-template-columns:1.1fr 1.1fr 1.2fr auto;gap:clamp(16px,2.4vw,36px);align-items:end}
-fieldset{margin:0}
-legend{padding:0;font-size:16px;color:var(--fraco);margin-bottom:8px}
-.ritmo label{position:relative;cursor:pointer}
-.ritmo input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.ritmo input:checked+span{background:var(--ambar);color:#1d1203;font-weight:700}
-.ritmo input:focus-visible+span{outline:3px solid var(--lilas);outline-offset:3px}
-.trocas button{border-bottom:4px solid var(--l)}
-.trocas button[aria-pressed=true]{background:var(--l);color:#14080a}
-.painel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.painel div{font-size:16px;color:var(--fraco);line-height:1.3}
-.painel b{display:block;font:700 clamp(26px,2.5vw,38px)/1.1 Chakra,sans-serif;color:var(--texto);font-variant-numeric:tabular-nums}
+.comando .botao:hover{transform:none}
+/* pitwall: terminal de verdade, com as cores da Fórmula 1 */
+@font-face{font-family:Iosevka;src:url(fontes/iosevka-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Iosevka;src:url(fontes/iosevka-700.woff2) format("woff2");font-weight:700;font-display:swap}
+.pit .palco{background:#0d0d10}
+.term{container-type:inline-size;font:500 16px/1.5 Iosevka,ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;color:#e8e8ec;min-height:560px}
+.t-topo{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 20px 0 34px;background:#e10600;color:#fff;border-bottom:8px solid;border-image:repeating-linear-gradient(90deg,#fff 0 8px,#15151e 8px 16px) 8}
+.t-tit{font-weight:700;font-size:18px;white-space:pre}
+.t-luz{display:flex;gap:7px;background:#15151e;padding:5px 9px;border-radius:20px}
+.t-luz i{width:14px;height:14px;border-radius:50%;background:#3a3a44}
+.t-luz i.on{background:#ff2a20;box-shadow:0 0 9px #ff2a20}
+.t-tela{height:clamp(440px,60cqw,680px);overflow:auto;padding:18px clamp(8px,2.4cqw,30px);overscroll-behavior:auto;scrollbar-color:#e10600 transparent;scrollbar-width:thin}
+.t-tela:focus-visible{outline-offset:-4px}
+.t-l{white-space:pre-wrap;overflow-wrap:anywhere;max-width:92ch}
+.t-eco{margin-top:12px;color:#fff}
+.t-pr{color:#ff5a52;font-weight:700;white-space:nowrap}
+.t-lin{display:flex;gap:9px;align-items:center;margin-top:12px}
+.t-lin[hidden],.t-op[hidden]{display:none}
+.t-lin input{flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;background:none;border:0;outline:0;padding:8px 0;caret-color:#ff5a52;border-radius:0;-webkit-appearance:none}
+.t-lin:focus-within{box-shadow:0 2px #e10600}
+.t-lin input::placeholder{color:#83838f}
+/* 73 colunas cabem sempre: a letra acompanha a largura */
+.t-quadro{font-size:min(23px,calc((100cqw - 2*clamp(8px,2.4cqw,30px) - 10px)/36.8));line-height:1.36;white-space:pre;margin-top:10px}
+.t-cod{font:inherit;white-space:pre;overflow-x:auto;margin-top:8px;font-size:15px}
+.t-aj{display:grid;grid-template-columns:minmax(0,24ch) minmax(0,1fr);gap:2px 18px}
+.t-aj code{font:inherit;color:#ffd54a}
+.c-tr{color:#7d7d8a}.c-cab{background:#e10600;color:#fff;font-weight:700;width:73ch}.c-col{color:#b9b9c6}.c-lid{color:#fff;font-weight:700}.c-pos{color:#fff;font-weight:700}.c-gap{color:#c9c9d4}.c-eq{font-weight:700}
+.c-ev{color:#64d8ff}.c-es{color:#ffd54a}.c-al{color:#ff7a70}.c-ok{color:#5be37d}.c-ban{color:#fff;font-weight:700}.c-com{color:#8d8d9b}
+.c-sobe{width:73ch;animation:sobe 1.1s ease-out}
+@keyframes sobe{0%{background:#5be37d59}100%{background:#5be37d00}}
+.parado .c-sobe{animation:none}
+.t-op{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px clamp(10px,2.4cqw,30px) 28px;background:#15151e}
+.t-op button{min-height:58px;padding:9px 16px;text-align:left;background:#26262f;border-left:4px solid #5a5a68;transition:background-color .2s}
+.t-op button b{display:block;font:700 17px/1.2 Chakra,sans-serif}
+.t-op button code{font:500 14px/1.4 Iosevka,monospace;color:#b9b9c6}
+.t-op button:hover{background:#33333f}
+.t-op .pri{background:#e10600;border-color:#fff;color:#fff}.t-op .pri code{color:#fff}
+.t-op .pri:hover{background:#f3170f}
+.t-ctl{grid-template-columns:repeat(5,minmax(0,1fr))}
+.t-ctl button{text-align:center;font:700 17px/1.2 Chakra,sans-serif;border:0;padding:9px 6px}
+.t-ctl button[aria-pressed=true]{background:#fff;color:#15151e}
+.espera{display:grid;place-items:center;min-height:560px;max-width:none}
 /* fim */
 .sei{padding:clamp(70px,11vw,160px) var(--lado) clamp(30px,5vw,70px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px)}
 .sei p{font-size:clamp(20px,1.9vw,27px);line-height:1.5;max-width:32em}
@@ -196,7 +217,6 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
 .vem{opacity:0;transform:translateY(46px)}
 .vem.on{opacity:1;transform:none;transition:opacity .7s,transform .9s cubic-bezier(.16,.9,.2,1)}
 .parado .vem{opacity:1;transform:none}
-@media (min-width:861px) and (max-width:1180px){.muro{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
  body{font-size:17px}
  .abre .cena picture,.abre canvas{transform:translateY(17%)}
@@ -206,8 +226,13 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
  .historia,.sei,.lado2{grid-template-columns:minmax(0,1fr)}
  .vigia{grid-template-columns:minmax(0,1fr)}
  .proj,.proj.inv{grid-template-columns:minmax(0,1fr)}
- .muro{grid-template-columns:minmax(0,1fr);gap:22px}
- .circuito{aspect-ratio:1/1.02}
+ .pit .palco{margin-inline:calc(var(--lado)*-1 + 6px)}
+ .t-tela{height:auto;min-height:330px;max-height:470px}
+ .term,.espera{min-height:640px}
+ .t-op{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .t-ctl{grid-template-columns:repeat(6,minmax(0,1fr))}.t-ctl button{grid-column:span 2}.t-ctl button:nth-child(n+4){grid-column:span 3}
+ .t-op button{padding:9px 12px}.t-op button code{font-size:13px;overflow-wrap:anywhere}
+ .t-aj{grid-template-columns:minmax(0,1fr);margin-top:6px}
  .proj.inv .texto{order:0}
  .retrato{position:relative;top:0;width:min(100%,460px);max-height:none;aspect-ratio:1/1.1}
  .leitor{grid-template-columns:minmax(0,1fr)}
@@ -309,17 +334,11 @@ footer{padding:26px var(--lado) max(30px,env(safe-area-inset-bottom));color:var(
 <article class="proj kron pit" id="pitwall" data-cor="#1f0c34" style="--cor:var(--ambar)">
   <h3><span class="mb v" data-t="PitWall">PitWall</span></h3>
   <div class="palco vem">
-    <div class="circuito" tabindex="0" role="group" aria-label="Corrida em 3D. Use as setas para girar a câmera"><p class="espera dica">Montando a pista</p></div>
-    <div class="muro">
-      <div class="painel"><div><b class="pos">4º</b>posição</div><div><b class="vol">1/8</b>volta</div><div><b class="pneu">100%</b>pneu</div></div>
-      <fieldset class="ritmo"><legend>Ritmo</legend><label><input type="radio" name="ritmo" value="poupar"><span>Poupar</span></label><label><input type="radio" name="ritmo" value="normal" checked><span>Normal</span></label><label><input type="radio" name="ritmo" value="atacar"><span>Atacar</span></label></fieldset>
-      <fieldset class="trocas"><legend>Parar e colocar pneu</legend><button type="button" data-p="macio" style="--l:#ff5a68">Macio</button><button type="button" data-p="medio" style="--l:#ffd23e">Médio</button><button type="button" data-p="duro" style="--l:#ffffff">Duro</button></fieldset>
-      <button class="botao olhar" type="button">Ir para trás do carro</button>
-    </div>
+    <div class="term"><p class="espera dica">Abrindo o terminal</p></div>
   </div>
-  <div class="lado2 texto"><p class="dica recado" role="status">O seu é o carro amarelo, com a seta em cima. Arrasta a pista para girar</p>
-    <div><p>O original é uma corrida de 30 voltas que eu escrevi em C e que roda inteira no terminal, só com texto, com oito pilotos gastando pneu e combustível, e com testes que conferem se ela sempre chega ao fim. Aqui eu quis ver como ela ficaria se alguém pudesse sentar do lado e mandar na estratégia</p>
-    <p>Pneu macio anda mais e acaba logo, o duro é o contrário, e parar no box custa uns bons segundos, então não tem resposta certa, eu mesmo ainda perco bastante</p>
+  <div class="lado2 texto"><p class="dica recado" role="status">Pode mexer à vontade, a corrida muda toda vez. Para repetir a mesma, usa --semente com o mesmo número</p>
+    <div><p>Uma corrida de Fórmula 1 de 30 voltas que eu escrevi em C puro e que roda inteira no terminal. São oito pilotos gastando pneu e combustível, e um engenheiro automático que faz uma conta a cada volta e diz quem deveria parar no box</p>
+    <p>Esse terminal não é imitação, é o mesmo código do GitHub compilado para rodar no navegador, com os testes e o registro da corrida junto. Se for ler só um arquivo, vai no strategy.c, que é onde fica essa conta</p>
     <div class="acoes"><a class="link" href="https://github.com/LohanLucas10/PITWALL-F-RMULA-1">Ver o código em C</a></div></div></div>
 </article>
 
@@ -405,7 +424,7 @@ const primeira=foto('vigia/n0.webp');primeira.catch(()=>{});
 (async()=>{const pronta=i=>i.complete&&i.naturalWidth?0:new Promise(ok=>{i.addEventListener('load',ok,{once:true});i.addEventListener('error',ok,{once:true});setTimeout(ok,9000)});
  await pronta($('.abre .cena img'));
  for(const i of $$('.estante img,.degelo .capa img')){i.loading='eager';i.addEventListener('error',()=>{const n=+(i.dataset.n||0)+1;if(n<4){i.dataset.n=n;setTimeout(()=>{const o=$('source',i.parentNode),u=(o&&cel?o.srcset:i.getAttribute('src')).split('?')[0];if(o)o.remove();i.src=u+'?t='+n},900*n)}});await pronta(i)}
- await foto('img/pista.webp').then(()=>{const q=$('.espera');if(q)q.classList.add('foto')},()=>{});leves=1;anda1()})();
+ leves=1;anda1()})();
 /* a animação da capa é a peça que menos faz falta: vai por último e não baixa em economia de dados */
 if(!(navigator.connection&&navigator.connection.saveData))perto($('.degelo .capa'),async()=>{const u=cel?'img/degelo-celular.webp':'img/degelo.webp';await foto(u);fita=u;capa()},300,600);
 /* ---------- VigilEye ---------- */
@@ -431,15 +450,8 @@ if(!(navigator.connection&&navigator.connection.saveData))perto($('.degelo .capa
   delete P.testa;risca(P,cor());sinal(o,b)}const cam={};
  const sinal=(o,b)=>{const s='Olho '+o.toFixed(2).replace('.',',')+', boca '+b.toFixed(2).replace('.',',');if(s!=us)si.textContent=us=s};
  tarefa(c,dt=>{if(vid){camera(dt);mostra();return 1}if(!J)return 0;pis-=dt;let al=0;if(g){if(g!=ge&&q>.01)al=0;else{ge=g;al=MAX[g]}}else if(anda&&f<12&&q<.02&&pis<0){ge='o';pis=2.2+Math.random()*3;cam.p=.14}if(cam.p>0&&!g){cam.p-=dt;al=6;}const v=cam.p>0?70:g=='b'?9:g=='c'?7:g?24:q>7&&ge!='o'?11:18;q+=lim(al-q,-v*dt,v*dt);const P=pinta();if(P)sinal((olho(P.e)+olho(P.d))/2,boca(P.boca));conta(g&&ge=='o'&&q>5,g&&ge=='b'&&q>5,g&&ge=='c'&&q>4,dt);if(g&&ge=='c'&&q>4)f=lim(f+10*dt,0,100);mostra();return anda||g||q>0||f>0},1)}
-/* ---------- PitWall ---------- */
-{const c=$('.circuito'),r=$('.pit .recado'),L=(s,t)=>{const e=$(s);if(e.textContent!=t)e.textContent=t},R0=r.textContent,TR=$$('.trocas button'),NM={macio:'macio',medio:'médio',duro:'duro'},bo=$('.olhar');let K=null,vis='cima',ub=0,fim=0,T0=0;
- const est=s=>{L('.pos',s.pos+'º');L('.vol',s.volta+'/'+s.de);L('.pneu',s.box?'box':s.pneu+'%');$('.pneu').style.color=s.box||s.pneu>32?'':'#ff8f6b';TR.forEach(b=>{b.setAttribute('aria-pressed',String(s.pede&&b.dataset.p==ub));b.disabled=!!s.fim});if(s.fim&&!fim){fim=1;r.textContent=s.pos==1?'Bandeirada e você ganhou, essa eu queria ter visto':s.pos<=3?`Bandeirada, ${s.pos}º lugar e pódio garantido`:`Bandeirada, você chegou em ${s.pos}º, dá para melhorar isso na próxima`;bo.textContent='Correr de novo'}};
- perto(c,async()=>{try{if(!window.THREE)await traz('corrida/three.min.js');await traz('corrida/corrida.js');K=await Corrida(c,{estado:est});$('.espera',c).remove();K.quadro(0,0);liga()}catch(e){$('.espera',c).textContent='A pista em 3D não abriu neste aparelho, mas o código dela está logo ali embaixo'}});
- $$('.ritmo input').forEach(i=>i.onchange=()=>{if(!K)return;K.ritmo(i.value);if(!fim)r.textContent=i.value=='atacar'?'Atacando, só que o pneu vai embora bem mais rápido assim':i.value=='poupar'?'Poupando pneu, o que também quer dizer que alguém pode te passar':'Ritmo normal'});
- TR.forEach(b=>b.onclick=()=>{if(!K)return;const w=K.box(b.dataset.p);if(w==null)return;ub=b.dataset.p;r.textContent=`Combinado, na próxima passagem ele entra e coloca o ${NM[ub]}`+(w>.6?', se bem que esse pneu ainda tinha chão':w<.2?', e já não era sem tempo':'');liga()});
- bo.onclick=()=>{if(!K)return;if(fim){fim=0;K.novo();r.textContent=R0;bo.textContent=vis=='cima'?'Ir para trás do carro':'Ver a pista de cima';if(!anda){anda=true;aplica()}liga();return}vis=vis=='cima'?'carro':'cima';K.vista(vis);bo.textContent=vis=='cima'?'Ir para trás do carro':'Ver a pista de cima';mexe=1;liga()};
- let mexe=0;c.addEventListener('pointermove',()=>{if(!anda){mexe=.5;liga()}});c.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(d&&K){e.preventDefault();K.gira(...d);mexe=.5;liga()}});
- tarefa(c,(dt,t)=>{if(!K)return 0;T0+=dt;if(anda){K.quadro(fim?0:dt,T0);if(fim)return 0;return 1}if(mexe>0){mexe-=dt;for(let i=0;i<8;i++)K.quadro(0,T0);return 1}return 0},1)}
+/* ---------- PitWall: o programa em C, compilado para o navegador ---------- */
+{const c=$('.term'),r=$('.pit .recado');perto(c,async()=>{try{await traz('pitwall/terminal.js');PitWall(c,{avisa:x=>{r.textContent=x},anda:()=>anda})}catch(e){$('.espera',c).textContent='O terminal não abriu neste aparelho, mas o código está logo ali embaixo'}})}
 /* ---------- e-mail ---------- */
 {const b=$('.copia');b.onclick=async()=>{const m='lohanborges80@gmail.com';let ok=0;try{await navigator.clipboard.writeText(m);ok=1}catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents($('.correio'));s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(_){}}b.textContent=ok?'E-mail copiado':'Selecionei o e-mail para você copiar';setTimeout(()=>b.textContent='Copiar o e-mail',2600)}}
 aplica();
