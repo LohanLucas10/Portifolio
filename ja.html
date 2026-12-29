@@ -77,6 +77,14 @@ h1{font-size:clamp(60px,11.4vw,214px);line-height:.92;margin-left:-.04em}
 /* rastro: cópias da palavra deslocadas no sentido do movimento */
 .mb{position:relative;display:inline-block}
 .mb i{position:absolute;inset:0;font-style:normal;pointer-events:none;opacity:0;will-change:transform,opacity}
+/* borrão de cada foto, vem dentro da página: aparece antes de a foto chegar */
+.abre .cena{background:#090313 url(data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAQBQCdASocADgAPs1Wo0ynpSMiN/VcAPAZiUAX5wo3gpB0o+iQhBLIkvv8CpS9Sv8QAP71WK2y0UbSDPYHuGlc1gt4HQ/BH9PBEumIqTdOwddKYtsZPjcaKfnBHHZOy3fhPp3DB/V39vBW9maqiGrFQjkEZRJxAcKeozHuAq4EAyNC75jqIzvxpyKx54HvIiZpoG+zG+ON7/CfmTEgIja87l4Aqw5gfmP55hoNJnQFcLKAqtZLrP6LC+GiVAAA) 50% 100%/cover}
+.retrato{background:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQBQCdASoUABoAPt1iq08opaQiKAqpEBuJQBWGarg2kYCDheDJY9zUf4mWain7z0RBEWDcAAD+37eZv96NxT00LJ9W4umHBaVQd8KAq28/1c4lLtVV9WdMpnTFaLPv8C2w+DKR2alwINhxWFg3n/0PezRsUYYFilK8t7xB3LePQYwTX9dVLqJpRlN6fEaalRAs8+AeGokiS8uSyjDNTQAF9CXAX/lxIkGCqcejypYZpFPRjetNqrfT2owAAA==) 62% 40%/cover}
+.estante{background:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBQCdASocABMAPt1ep02opSOiKA1REBuJQBhUHseqtv8A+YT2AyJh2hJhcAXuEs9YhAAA/vS0insHW9dXo4I9DFcYAjvhdy8Bf8OrqbfpULqQA0IMU26/NMZi0NoEexTVeENrWMOcToxiu02sHuYXDPZuZah6DHztM0Dn8mRSuQ7tfWj9L/ZoT3z/5XoayWG8DVfqLyVksMlfLwAAAA==) 50%/cover}
+.degelo .capa{background:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQAwCdASocAA0APt1cpkyopSOiMAgBEBuJQBYdhlFIuXP/KlIAAP7wJv073f//q6ICQn/qjno5WPqkk96icCWO9Xlzx1AZg2oJtkRqT6GCAEH7EP9P82cnsBn6hj7Iz+fJIR1cAeyCvZtVxEV27O3TFIxtAwBSIV2sJGJD079BGvLIYy+AAA==) 62% 50%/cover}
+.vigia .tela{background:url(data:image/webp;base64,UklGRkgBAABXRUJQVlA4IDwBAADQBgCdASocABgAPt1orFEopaQiqAgBEBuJbACdMuz8n2M5IZa95pIkcL/FK8h6F8XJ9rEldxKDWBQr0ujDPugA/vQjhf1ZEeypMVDe86uheQGWR6pQdQ/+CemZcOTbxim2LH62NDGkJgUdl/yBp0PwQzBIVWhyMQ6uL1fqD2Ese/+QDUAgIeI9jgBn9gv1UIokLV+1v+aHtrJemskHWoj600GQSdulbHvoeP9ng216rTGLP6p28m7Jk3UhdzNlI55y1iUjnZxZjtoyvyGhlwzFSe0GSPLvnwyr+m4vLaEfeP8z3fBlaXEun6IdbVttVY7uwcuH78/85d0COdpP+0wonu947i5+SL4MUwloXnJeMSCjguzVk64lWGK7hEelr/lU/5KHvIkf9b0VbFixrJ6iRDur4mmhjDANaMAA) 50%/cover}
+.espera{background:url(data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAQBgCdASocABwAPt1orFEopaQiqAgBEBuJYgC7M47vXg2tQHrs7hMRTOAWQmDYN6S9Pvtbslt1ZaAA/vRQF+T0IiaEAgujNMwSDPFK5GPAlE5LkmDmC8XhiAiRCgDTJoRZlhxh7q+utsG+Xr33FeBUnWCwSM3W7STTGBT7pRuThifj+y3nwxjAWs1m60LAVdsdceUcL1tkjX+Y/Uovw7dXJDrKqjNpTwKNLUpyErm8JcPsBzmKzv7uNjTO2oU2/UgmWgDaGfGLgAAA) 50%/cover;text-shadow:0 1px 10px #000,0 0 3px #000}
+.espera.foto{background-image:url(img/pista.webp)}
 /* história */
 .historia{padding:clamp(90px,14vw,190px) var(--lado);display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:clamp(36px,7vw,120px);align-items:start}
 .retrato{position:sticky;top:calc(var(--topo) + 24px);max-height:calc(100svh - var(--topo) - 48px);aspect-ratio:846/1080;overflow:hidden;clip-path:polygon(34px 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%,0 34px)}
@@ -139,7 +147,7 @@ h1{font-size:clamp(60px,11.4vw,214px);line-height:.92;margin-left:-.04em}
 /* vigileye */
 .vigia{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr)}
 .comando{align-content:center}
-.vigia .tela{overflow:hidden;position:relative;aspect-ratio:900/760;background:#0b0620}
+.vigia .tela{overflow:hidden;position:relative;aspect-ratio:900/760}
 .vigia canvas{position:absolute;inset:0;width:100%;height:100%}
 .soa{position:absolute;inset:auto 0 0;padding:14px;text-align:center;font:700 clamp(26px,3.4vw,46px)/1 Chakra,sans-serif;background:#ff3f6c;color:#23030f;transform:translateY(105%);transition:transform .25s cubic-bezier(.2,.9,.2,1)}
 .vigia.alarme .soa{transform:none}
@@ -259,7 +267,7 @@ h2,h3{line-height:1.25}
   <h3><span class="mb v" data-t="KRON AI">KRON AI</span></h3>
   <div class="palco vem">
     <div class="leitor">
-      <div class="estante"><img src="img/prateleira.webp" alt="薬の箱が並ぶ薬局の棚" width="1600" height="1060" loading="lazy"><img class="lida" src="img/prateleira-lida.webp" alt="" width="1600" height="1060" loading="lazy"><div class="feixe"></div><input type="range" min="0" max="100" value="0" aria-label="棚の上でスキャナーを動かす"></div>
+      <div class="estante"><picture><source media="(max-width:860px)" srcset="img/prateleira-celular.webp"><img src="img/prateleira.webp" alt="薬の箱が並ぶ薬局の棚" width="1600" height="1060" loading="lazy"></picture><picture><source media="(max-width:860px)" srcset="img/prateleira-lida-celular.webp"><img class="lida" src="img/prateleira-lida.webp" alt="" width="1600" height="1060" loading="lazy"></picture><div class="feixe"></div><input type="range" min="0" max="100" value="0" aria-label="棚の上でスキャナーを動かす"></div>
       <ul class="lotes" aria-label="スキャナーが見つけた期限間近のロット">
         <li data-x="22" style="--l:#ff5f8f"><b>ジピロン 500mg</b><b>28日</b><small>ロット B228</small><small>至急</small></li>
         <li data-x="44" style="--l:#ff7a2e"><b>アモキシシリン 500mg</b><b>52日</b><small>ロット A901</small><small>注意</small></li>
@@ -275,7 +283,7 @@ h2,h3{line-height:1.25}
 </article>
 
 <article class="degelo" id="degelo" data-cor="#0d0620" style="--cor:#ff4a4a">
-  <a class="capa" href="https://degelo-jogo.pages.dev" aria-label="ブラウザでDegeloをプレイ"><img src="img/degelo.webp" data-parado="img/degelo-parado.webp" alt="ゲーム「Degelo」のカバー。手前にフードをかぶった男、後ろにうつむく男" width="1000" height="470" loading="lazy"></a>
+  <a class="capa" href="https://degelo-jogo.pages.dev" aria-label="ブラウザでDegeloをプレイ"><picture><source media="(max-width:860px)" srcset="img/degelo-parado-celular.webp"><img src="img/degelo-parado.webp" alt="ゲーム「Degelo」のカバー。手前にフードをかぶった男、後ろにうつむく男" width="1000" height="470" loading="lazy"></picture></a>
   <div class="texto"><h3><span class="mb v" data-t="Degelo">Degelo</span></h3>
   <div class="lado2" style="margin-top:24px"><p class="dica">スマホのブラウザでインストールなしで遊べます。イヤホンをつけると、いい意味でずっとひどいことになります</p><div><p style="margin-top:0">監督とプログラミングを担当しているホラーゲームです。押し入れの奥から出てきたVHSテープのような映像にしています。第1章はカナダの観測基地、第2章は私の地元に近いコパカバーナのマンションが舞台です</p><p style="margin-top:20px">iPhone 11で動かすことにこだわった結果、ゲーム本体より苦労しました。スマホのチップが直接読める形式にテクスチャを圧縮し、カメラに映らないものは描画しないようにしています。JavaScriptとThree.js製で、今のところポルトガル語と中国語に対応しています</p><div class="acoes"><a class="botao" href="https://degelo-jogo.pages.dev">プレイする</a></div></div></div></div>
 </article>
@@ -343,7 +351,9 @@ h2,h3{line-height:1.25}
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],R=document.documentElement,lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* ---------- movimento: a pessoa pode desligar ---------- */
 const quieto=matchMedia('(prefers-reduced-motion:reduce)');let anda=!quieto.matches;try{const g=localStorage.getItem('movimento');if(g)anda=g=='1'}catch(e){}
-const bp=$('.pausa');function aplica(){R.classList.toggle('parado',!anda);bp.setAttribute('aria-pressed',String(!anda));const t=anda?'アニメーションを停止':'アニメーションを再開';bp.setAttribute('aria-label',t);bp.title=t;const d=$('.degelo img');d.dataset.vivo=d.dataset.vivo||d.getAttribute('src');const q=anda?d.dataset.vivo:d.dataset.parado;if(d.getAttribute('src')!=q)d.src=q;if(!anda)MB.forEach(m=>poe(m,0,0));liga()}
+/* a capa do Degelo nasce parada e só vira animação depois que o arquivo inteiro chegou */
+let fita=null;const cel=matchMedia('(max-width:860px)').matches,capa=()=>{const d=$('.degelo .capa img'),o=$('source',d.parentNode);if(!fita)return;d.dataset.parada=d.dataset.parada||(cel?'img/degelo-parado-celular.webp':'img/degelo-parado.webp');if(o)o.remove();const q=anda?fita:d.dataset.parada;if(d.getAttribute('src')!=q)d.src=q};
+const bp=$('.pausa');function aplica(){R.classList.toggle('parado',!anda);bp.setAttribute('aria-pressed',String(!anda));const t=anda?'アニメーションを停止':'アニメーションを再開';bp.setAttribute('aria-label',t);bp.title=t;capa();if(!anda)MB.forEach(m=>poe(m,0,0));liga()}
 bp.onclick=()=>{anda=!anda;try{localStorage.setItem('movimento',anda?'1':'0')}catch(e){}aplica()};
 /* ---------- rastro de movimento nas palavras: várias exposições da mesma letra ---------- */
 const NG=9,MB=$$('.mb').map(e=>{const g=[];for(let i=0;i<NG;i++){const c=document.createElement('i');c.textContent=e.dataset.t;c.setAttribute('aria-hidden','true');e.append(c);g.push(c)}return{e,g,v:e.classList.contains('v'),k:0,on:0}});
@@ -393,12 +403,23 @@ function segura(b,ini,fim){let on=0;const a=()=>{if(!on){on=1;ini()}},z=()=>{if(
  segura(b,()=>{if(foi)zera();ap=1;clearTimeout(tm);b.classList.add('aperta');tx.data='そのまま長押し';liga()},()=>{ap=0;b.classList.remove('aperta');if(!foi){r.textContent='2秒たつ前に離したので、何も送信されていません。誤操作を防ぐための仕組みです';tx.data='長押しで助けを呼ぶ';liga()}});
  tarefa(c,dt=>{if(foi)return 0;h=lim(h+(ap?dt/2:-dt*2.2),0,1);b.style.setProperty('--h',h);if(h>=1){foi=1;c.classList.add('foi');tx.data='送信しました';r.textContent='アプリなら、この5人に今、彼女の位置情報が届いたところです';if(navigator.vibrate)try{navigator.vibrate([60,40,120])}catch(_){}tm=setTimeout(zera,9000)}return ap||h>0},1)}
 const traz=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(Error(u));document.head.append(s)});
-/* carrega as peças pesadas só quando a pessoa está chegando nelas */
-const perto=(e,f)=>{const o=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:'900px'});o.observe(e)};
+/* fila de carregamento. O navegador do Instagram abre sem nada guardado, e com tudo baixando junto a página ficava preta.
+   Primeiro as fotos leves, na ordem da página. Depois as peças pesadas, uma de cada vez, começando pela que está mais perto da tela */
+const foto=(u,n=0)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>n<3?setTimeout(()=>foto(u,n+1).then(ok,no),800*(n+1)):no(Error(u));i.src=u+(n?'?t='+n:'')});
+const PES=[];let leves=0,ocupada=0;
+const anda1=()=>{if(!leves||ocupada)return;const dist=e=>{const b=e.getBoundingClientRect();return b.top>innerHeight?b.top-innerHeight:b.bottom<0?-b.bottom:0};let m=null;for(const q of PES)if((q.d=dist(q.e))<q.m&&(!m||q.d+q.pe<m.d+m.pe))m=q;if(!m)return;PES.splice(PES.indexOf(m),1);ocupada=1;Promise.resolve().then(m.f).catch(()=>{}).then(()=>{ocupada=0;anda1()})};
+const perto=(e,f,m=900,pe=0)=>{PES.push({e,f,m,pe});anda1()};let espAnda=0;addEventListener('scroll',()=>{if(!espAnda)espAnda=setTimeout(()=>{espAnda=0;anda1()},160)},{passive:true});
+const primeira=foto('vigia/n0.webp');primeira.catch(()=>{});
+(async()=>{const pronta=i=>i.complete&&i.naturalWidth?0:new Promise(ok=>{i.addEventListener('load',ok,{once:true});i.addEventListener('error',ok,{once:true});setTimeout(ok,9000)});
+ await pronta($('.abre .cena img'));
+ for(const i of $$('.estante img,.degelo .capa img')){i.loading='eager';i.addEventListener('error',()=>{const n=+(i.dataset.n||0)+1;if(n<4){i.dataset.n=n;setTimeout(()=>{const o=$('source',i.parentNode),u=(o&&cel?o.srcset:i.getAttribute('src')).split('?')[0];if(o)o.remove();i.src=u+'?t='+n},900*n)}});await pronta(i)}
+ await foto('img/pista.webp').then(()=>{const q=$('.espera');if(q)q.classList.add('foto')},()=>{});leves=1;anda1()})();
+/* a animação da capa é a peça que menos faz falta: vai por último e não baixa em economia de dados */
+if(!(navigator.connection&&navigator.connection.saveData))perto($('.degelo .capa'),async()=>{const u=cel?'img/degelo-celular.webp':'img/degelo.webp';await foto(u);fita=u;capa()},300,600);
 /* ---------- VigilEye ---------- */
 {const c=$('.vigia'),cv=$('canvas',c),x=cv.getContext('2d'),W=900,H=760,m=$('.medida',c),tr=$('.trilho',c),[no,nu]=$$('span',m),si=$('.sinal',c),av=$('.aviso',c),bm=$('.minha',c),A0=av.textContent;let J=null,IM={},g=null,ge='o',q=0,f=0,limpo=0,ult='',us='',pis=2.2,vid=null,malha=null,PT=null,md=null,ca=null,viu=0,ocup=0;
  const MAX={o:7,b:9,c:9},nm=(g,i)=>i?g+i:'n0';
- perto(c,async()=>{try{J=await fetch('vigia/pontos.json').then(r=>r.json());const L=Object.keys(J);const um=k=>new Promise(ok=>{const i=new Image();i.onload=()=>{IM[k]=i;if(k=='n0'){pinta();liga()}ok()};i.onerror=ok;i.src='vigia/'+k+'.webp'});await um('n0');for(let i=0;i<L.length;i+=4)await Promise.all(L.slice(i,i+4).filter(k=>k!='n0').map(um));liga()}catch(e){av.textContent='運転手を読み込めませんでした。ページを再読み込みしてください'}});
+ perto(c,async()=>{try{J=await fetch('vigia/pontos.json').then(r=>r.json());const L=Object.keys(J);const um=async k=>{IM[k]=await foto('vigia/'+k+'.webp')};IM.n0=await primeira.catch(()=>foto('vigia/n0.webp'));pinta();liga();for(let i=0;i<L.length;i+=4)await Promise.all(L.slice(i,i+4).filter(k=>k!='n0').map(k=>um(k).catch(()=>{})));liga()}catch(e){av.textContent='運転手を読み込めませんでした。ページを再読み込みしてください'}});
  const ds=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H),olho=e=>(ds(e[1],e[5])+ds(e[2],e[4]))/2/ds(e[0],e[3]),boca=b=>ds(b[1],b[3])/ds(b[0],b[2]);
  const mist=(a,b,t)=>{const r={};for(const k in a)r[k]=a[k].map((p,i)=>[p[0]+(b[k][i][0]-p[0])*t,p[1]+(b[k][i][1]-p[1])*t]);return r};
  function risca(P,k){x.lineWidth=2.5;x.strokeStyle=k;x.fillStyle='#fff';for(const n of['e','d','boca']){x.beginPath();P[n].forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*W,p[1]*H));x.closePath();x.stroke()}x.globalAlpha=.45;x.beginPath();for(const[a,b]of[[P.e[0],P.nariz[0]],[P.d[0],P.nariz[0]],[P.nariz[0],P.queixo[0]]]){x.moveTo(a[0]*W,a[1]*H);x.lineTo(b[0]*W,b[1]*H)}x.stroke();x.globalAlpha=1;for(const n in P)for(const p of P[n]){x.beginPath();x.arc(p[0]*W,p[1]*H,4.2,0,7);x.fill()}}
